@@ -1,10 +1,16 @@
 import React from 'react'
-import ErrorContainer from './components/systems/ErrorContainer'
+import { Login } from './pages/Login'
+import { Home } from './pages/Home'
+import Adminlayout from './layout/AdminLayout'
+import { Route, Routes } from 'react-router-dom'
 
 export default function App() {
   return (
-    <div className='text-red-300'>
-      test
-    </div>
+    <Routes>
+      <Route element={<Adminlayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Home />} />
+      </Route>
+    </Routes>
   )
 }
