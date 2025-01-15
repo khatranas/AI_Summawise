@@ -4,8 +4,9 @@ import { Cookies } from 'react-cookie';
 // Create a cookies instance
 const cookies = new Cookies();
 
+
 const axiosService = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_SERVICE_URL,
+  baseURL: import.meta.env.VITE_API_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',

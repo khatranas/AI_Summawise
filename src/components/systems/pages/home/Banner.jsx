@@ -1,7 +1,18 @@
 import { Button } from "antd";
 import React from 'react'
+import { Login } from "../../../../modules/api/api";
 
 export const Banner = () => {
+    const Test = async () => {
+     const payload = {
+       email: "string123123@yopmail.com",
+       password: "string"
+     }
+    const handleLogin = await Login.login(payload)
+    console.log("🚀 ~ Test ~ handleLogin:", handleLogin)
+
+    }
+
     return (
         <div className="grid grid-cols-2 gap-8 items-center">
             <div>
@@ -25,6 +36,9 @@ export const Banner = () => {
                     alt="banner"
                 />
             </div>
+            <Button onClick={Test} >
+                sd
+            </Button>
         </div>
     )
 }
