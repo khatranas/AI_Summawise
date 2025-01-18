@@ -17,11 +17,10 @@ export const Banner = () => {
     return (
         <div className="grid grid-cols-2 gap-8 items-center">
             <div>
-                <h2 className="text-3xl font-bold">SummaWise</h2>
+                <h2 className="text-6xl font-bold">SummaWise</h2>
                 <div className="flex flex-col justify-center">
-                    <h2 className="text-6xl font-bold my-4 leading-tight">
-                        Ôn tập cấp tốc <br />
-                        <span className="block">cho kì thi</span>
+                    <h2 className="text-5xl font-bold my-4 leading-tight">
+                        Ôn tập cấp tốc cho kì thi<br />
                     </h2>
                     <p className="mt-2 text-gray-600">Khám phá kho đề ôn tập chỉ với 1.000đ/ngày</p>
                 </div>
