@@ -1,7 +1,7 @@
 import axiosService from "../../network/axiosService.service"
 
-export const Login = {
-    login: async (payload: { email: string, password: string }) => {
+export const axiosApi = {
+    login: async (payload: any) => {
         return await axiosService.post('/auth/login', payload)
     }
 }
