@@ -23,6 +23,7 @@ export const SignUp = () => {
             };
             const response = await axiosApi.register(payload);
             console.log('Đăng ký thành công:', response.data);
+            navigate('/login');
         } catch (error) {
             console.error('Đăng ký lỗi:', error);
             setErrorMessage('Có lỗi xảy ra, vui lòng thử lại.');
