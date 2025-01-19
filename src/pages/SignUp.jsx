@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import iconEyeInvisible from '../assets/icons/eye-invisibles.svg';
 import iconEye from '../assets/icons/eye.svg';
 import Button from '../Button';
+import { axiosApi } from '../modules/api/api';
 
-export const SingUp = () => {
+export const SignUp = () => {
     const navigate = useNavigate();
 
     const [toggleShowPassword, setToggleShowPassword] = useState(false);
@@ -13,14 +14,21 @@ export const SingUp = () => {
     const [password, setPassword] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
-    const handleSingUp = async () => {
+    const handleSignUp = async () => {
         try {
-            navigate('/login');
+            const payload = {
+                email: email,
+                password:password,
+                name: name,
+            };
+            const response = await axiosApi.register(payload);
+            console.log('Đăng ký thành công:', response.data);
         } catch (error) {
             console.error('Đăng ký lỗi:', error);
             setErrorMessage('Có lỗi xảy ra, vui lòng thử lại.');
         }
     };
+    
 
     return (
         <div className="bg-gray-50 dark:bg-gray-900">
@@ -97,7 +105,7 @@ export const SingUp = () => {
                             <p className="text-sm text-red-500">{errorMessage}</p>
                         )}
                         <Button
-                            onClick={handleSingUp}
+                            onClick={handleSignUp}
                             className="w-full text-white rounded-lg text-sm px-5 py-2.5 text-center bg-primaryColor"
                         >
                             Đăng ký
@@ -118,4 +126,4 @@ export const SingUp = () => {
     );
 };
 
-export default SingUp;
+export default SignUp;

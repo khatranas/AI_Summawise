@@ -1,40 +1,37 @@
-import React, { useState } from 'react';
-import iconEyeInvisible from '../assets/icons/eye-invisibles.svg';
-import iconEye from '../assets/icons/eye.svg';
-import Button from '../Button';
-import { useNavigate } from 'react-router-dom';
-import { axiosApi } from '../modules/api/api';
+import  { useState } from "react";
+import iconEyeInvisible from "../assets/icons/eye-invisibles.svg";
+import iconEye from "../assets/icons/eye.svg";
+import Button from "../Button";
+import { useNavigate } from "react-router-dom";
+import { axiosApi } from "../modules/api/api";
+import Cookies from 'js-cookie'; 
 
 export const Login = () => {
     const navigate = useNavigate();
     const [toggleShowPassword, setToggleShowPassword] = useState(false);
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleLogin = async () => {
         try {
-            // let payload = {
-            //     email: email,
-            //     password: password
-            // }
-            // const response = await axiosApi.login(payload);
-            // console.log('🚀 Login Response:', response);
-            // if (response) {
-            navigate('/');
-            // } else {
-            //     setErrorMessage('Đăng nhập thất bại. Kiểm tra thông tin và thử lại.');
-            // }
+            const payload = {
+                email: email,
+                password: password,
+            };
+            const response = await axiosApi.login(payload);
+            Cookies.set('accessToken', response.data.access_token, { path: '/' });
+            // Cookies.set('refreshToken', response.data.refreshToken, { path: '/' });
+            navigate("/"); 
         } catch (error) {
-            console.error('Login error:', error);
-            const errorDetail = error.response?.data?.message || 'Có lỗi xảy ra. Vui lòng thử lại.';
-            setErrorMessage(errorDetail);
+            console.error("Đăng nhập lỗi:", error);
+            setErrorMessage("Có lỗi xảy ra, vui lòng thử lại.");
         }
     };
 
     const handleSingUp = () => {
-        navigate('/singup');
-    }
+        navigate("/singup");
+    };
 
     return (
         <div className="bg-gray-50 dark:bg-gray-900">
@@ -70,7 +67,7 @@ export const Login = () => {
                                 Password
                             </label>
                             <input
-                                type={toggleShowPassword ? 'text' : 'password'}
+                                type={toggleShowPassword ? "text" : "password"}
                                 name="password"
                                 id="password"
                                 value={password}
@@ -85,7 +82,7 @@ export const Login = () => {
                             >
                                 <img
                                     src={toggleShowPassword ? iconEyeInvisible : iconEye}
-                                    alt={toggleShowPassword ? 'Hide password' : 'Show password'}
+                                    alt={toggleShowPassword ? "Hide password" : "Show password"}
                                 />
                             </div>
                         </div>
@@ -99,13 +96,13 @@ export const Login = () => {
                             Đăng nhập
                         </Button>
                         <p className="text-sm font-light flex text-gray-500 dark:text-gray-400">
-                            Bạn chưa có tài khoản?{' '}
-                            <p
+                            Bạn chưa có tài khoản?{" "}
+                            <span
                                 onClick={handleSingUp}
-                                className="font-medium ml-2 text-center text-primaryColor hover:underline dark:text-primaryColor"
+                                className="font-medium ml-2 text-center text-primaryColor hover:underline dark:text-primaryColor cursor-pointer"
                             >
                                 Đăng ký
-                            </p>
+                            </span>
                         </p>
                     </div>
                 </div>
