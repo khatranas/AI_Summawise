@@ -30,7 +30,7 @@ export const Login = () => {
     };
 
     const handleSingUp = () => {
-        navigate("/singup");
+        navigate("/signup");
     };
 
     return (

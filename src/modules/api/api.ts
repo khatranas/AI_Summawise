@@ -10,5 +10,12 @@ export const axiosApi = {
         name: string 
     }) => {
         return await axiosService.post('/auth/sign-up', payload)
+    },
+    summarizeText: async (payload: {
+        text: string,
+        language: string,
+    }
+    ) => {
+        return await axiosService.post('/summarizer', payload)
     }
 }
