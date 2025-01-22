@@ -33,22 +33,26 @@ export const SummaryText = () => {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen">
-            <div className="w-[95%] h-[95vh] p-10 rounded-lg bg-white">
-                <h2 className="text-center text-xl text-primaryColor font-semibold mb-10">Tóm Tắt Văn Bản</h2>
-                <div className="grid grid-cols-1 md:grid-cols-[50%,50%] gap-8 px-6">
-                    <div className="flex flex-col">
-                    <h2 className="text-center text-xl text-primaryColor font-semibold mb-10">Vui lòng nhập văn bản</h2>
-
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-50 via-white to-gray-100">
+            <div className="w-[95%] max-w-5xl h-auto p-8 md:p-10 rounded-lg shadow-xl bg-white">
+                <h2 className="text-center text-2xl md:text-3xl font-bold text-primaryColor mb-10">
+                    Tóm Tắt Văn Bản
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+                    {/* Input Section */}
+                    <div className="flex flex-col bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 className="text-lg font-semibold text-primaryColor mb-4">
+                            Vui lòng nhập văn bản
+                        </h3>
                         <textarea
                             value={inputText}
                             onChange={(e) => setInputText(e.target.value)}
-                            className="w-full h-40 p-4 mb-6 border border-primaryColor rounded-md"
+                            className="w-full h-40 p-4 mb-6 border border-gray-300 rounded-md focus:ring-2 focus:ring-primaryColor focus:outline-none"
                             placeholder="Nhập văn bản cần tóm tắt tại đây..."
                         />
-                        <div className="mb-6 flex space-x-3  justify-between">
+                        <div className="flex items-center justify-between space-x-4">
                             <select
-                                className="px-2 py-2 border border-primaryColor text-primaryColor rounded-md inline-flex justify-center items-center w-auto"
+                                className="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-primaryColor focus:outline-none"
                                 value={language}
                                 onChange={(e) => setLanguage(e.target.value)}
                             >
@@ -60,24 +64,25 @@ export const SummaryText = () => {
                             </select>
                             <Button
                                 onClick={handleSummarize}
-                                className="px-2 py-2 bg-primaryColor text-white rounded-md inline-flex justify-center items-center w-auto"
+                                className="px-4 py-2 bg-primaryColor text-white rounded-md shadow-md hover:bg-primaryDark transition"
                             >
                                 Tóm tắt văn bản
                             </Button>
                         </div>
                     </div>
 
-                    <div className="flex flex-col mr-6">
+                    {/* Output Section */}
+                    <div className="flex flex-col bg-gray-50 p-6 rounded-lg shadow-sm">
                         {summary ? (
                             <div>
-                                <h3 className="text-lg mb-2 flex items-center justify-between">
+                                <h3 className="text-lg font-semibold text-primaryColor mb-4 flex items-center justify-between">
                                     Văn bản đã tóm tắt:
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         width="32"
                                         height="32"
                                         viewBox="0 0 24 24"
-                                        className="text-primaryColor w-5 h-5 cursor-pointer"
+                                        className="text-primaryColor w-5 h-5 cursor-pointer hover:text-primaryDark"
                                         onClick={handleClearSummary}
                                     >
                                         <path
@@ -86,24 +91,15 @@ export const SummaryText = () => {
                                         />
                                     </svg>
                                 </h3>
-                                <div className="p-5 max-h-[70vh] overflow-y-auto border border-primaryColor rounded-xl">
-                                    <p className="mt-2">{summary}</p>
+                                <div className="p-5 max-h-[70vh] overflow-y-auto border border-gray-300 rounded-lg bg-white">
+                                    <p className="text-gray-700">{summary}</p>
                                 </div>
                             </div>
                         ) : (
-                            <ol className="list-decimal border-l-2 border-primaryColor space-y-4">
-                                <li className="pl-4 py-2 flex items-center">
-                                    <span className="inline-block w-6 h-6 bg-primaryColor text-white text-center rounded-full mr-3">1</span>
-                                    Nhập dữ liệu hoặc dán dữ liệu vào ô bên trái
-                                </li>
-                                <li className="pl-4 py-2 flex items-center">
-                                    <span className="inline-block w-6 h-6 bg-primaryColor text-white text-center rounded-full mr-3">2</span>
-                                    Chọn tùy chọn: tóm tắt ngắn gọn hay tóm tắt ý chính
-                                </li>
-                                <li className="pl-4 py-2 flex items-center">
-                                    <span className="inline-block w-6 h-6 bg-primaryColor text-white text-center rounded-full mr-3">3</span>
-                                    Bấm nút Tóm tắt văn bản và tận hưởng kết quả
-                                </li>
+                            <ol className="list-decimal pl-6 space-y-4 text-gray-600">
+                                <li>Nhập dữ liệu hoặc dán dữ liệu vào ô bên trái</li>
+                                <li>Chọn tùy chọn: tóm tắt ngắn gọn hay tóm tắt ý chính</li>
+                                <li>Bấm nút Tóm tắt văn bản và tận hưởng kết quả</li>
                             </ol>
                         )}
                     </div>
