@@ -18,7 +18,7 @@ export const SignUp = () => {
         try {
             const payload = {
                 email: email,
-                password:password,
+                password: password,
                 name: name,
             };
             const response = await axiosApi.register(payload);
@@ -29,15 +29,20 @@ export const SignUp = () => {
             setErrorMessage('Có lỗi xảy ra, vui lòng thử lại.');
         }
     };
-    
+
 
     return (
-        <div className="bg-gray-50 dark:bg-gray-900">
-            <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-                <a className="flex items-center mb-6 text-4xl font-bold text-primaryColor dark:text-white">
+        <div className="relative h-screen bg-gray-50 dark:bg-gray-900">
+            <img
+                src="https://afamilycdn.com/150157425591193600/2020/2/20/1-1582158100730799166516.jpg"
+                alt="logo"
+                className="absolute inset-0 object-cover w-full h-full"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 py-8">
+                <a className="flex items-center mb-6 text-4xl font-bold text-white dark:text-white">
                     Đăng Ký
                 </a>
-                <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+                <div className="w-full bg-white rounded-lg shadow dark:border sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
                     <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                         <div>
                             <label
@@ -113,17 +118,18 @@ export const SignUp = () => {
                         </Button>
                         <p className="text-sm font-light flex text-gray-500 dark:text-gray-400">
                             Bạn đã có tài khoản?{' '}
-                            <p
+                            <span
                                 onClick={() => navigate('/login')}
-                                className="font-medium ml-2 text-center text-primaryColor hover:underline dark:text-primaryColor"
+                                className="font-medium ml-2 text-center text-primaryColor hover:underline dark:text-primaryColor cursor-pointer"
                             >
                                 Đăng nhập
-                            </p>
+                            </span>
                         </p>
                     </div>
                 </div>
             </div>
         </div>
+
     );
 };
 

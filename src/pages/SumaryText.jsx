@@ -33,7 +33,7 @@ export const SummaryText = () => {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-50 via-white to-gray-100">
+        <div className="flex items-center justify-center min-h-screen bg-[#f5f3f3]">
             <div className="w-[95%] max-w-5xl h-auto p-8 md:p-10 rounded-lg shadow-xl bg-white">
                 <h2 className="text-center text-2xl md:text-3xl font-bold text-primaryColor mb-10">
                     Tóm Tắt Văn Bản
@@ -71,7 +71,6 @@ export const SummaryText = () => {
                         </div>
                     </div>
 
-                    {/* Output Section */}
                     <div className="flex flex-col bg-gray-50 p-6 rounded-lg shadow-sm">
                         {summary ? (
                             <div>

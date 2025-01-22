@@ -1,10 +1,11 @@
-import  { useState } from "react";
+import { useState } from "react";
 import iconEyeInvisible from "../assets/icons/eye-invisibles.svg";
 import iconEye from "../assets/icons/eye.svg";
 import Button from "../Button";
 import { useNavigate } from "react-router-dom";
 import { axiosApi } from "../modules/api/api";
-import Cookies from 'js-cookie'; 
+import Cookies from 'js-cookie';
+import logoLogin from '../assets/image/logoLogin.webp'
 
 export const Login = () => {
     const navigate = useNavigate();
@@ -22,7 +23,7 @@ export const Login = () => {
             const response = await axiosApi.login(payload);
             Cookies.set('accessToken', response.data.access_token, { path: '/' });
             // Cookies.set('refreshToken', response.data.refreshToken, { path: '/' });
-            navigate("/"); 
+            navigate("/");
         } catch (error) {
             console.error("Đăng nhập lỗi:", error);
             setErrorMessage("Có lỗi xảy ra, vui lòng thử lại.");
@@ -34,12 +35,17 @@ export const Login = () => {
     };
 
     return (
-        <div className="bg-gray-50 dark:bg-gray-900">
-            <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-                <a className="flex items-center mb-6 text-4xl font-bold text-primaryColor dark:text-white">
+        <div className="relative h-screen bg-gray-50 dark:bg-gray-900">
+            <img
+                src="https://afamilycdn.com/150157425591193600/2020/2/20/1-1582158100730799166516.jpg"
+                alt="logo"
+                className="absolute inset-0 object-cover w-full h-full"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 py-8">
+                <a className="flex items-center mb-6 text-4xl font-bold text-white dark:text-white">
                     Đăng nhập
                 </a>
-                <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
+                <div className="w-full bg-white rounded-lg shadow dark:border sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
                     <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                         <div>
                             <label
