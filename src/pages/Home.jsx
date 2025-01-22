@@ -4,7 +4,7 @@ import { Header } from '../components/systems/pages/home/Header'
 
 export const Home = () => {
     return (
-        <div className='h-screen bg-white p-4'>
+        <div className='h-screen bg-white'>
             <Header />
             <Banner />
         </div>

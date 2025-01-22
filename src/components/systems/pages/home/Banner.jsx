@@ -15,7 +15,7 @@ export const Banner = () => {
     // }
 
     return (
-        <div className="grid grid-cols-2 gap-8 items-center">
+        <div className="grid grid-cols-2 gap-8 items-center p-4">
             <div>
                 <h2 className="text-6xl font-bold">SummaWise</h2>
                 <div className="flex flex-col justify-center">
@@ -30,8 +30,8 @@ export const Banner = () => {
             </div>
             <div className="flex justify-center">
                 <img
-                    className="w-full h-full object-contain"
-                    src="https://trangnguyen.edu.vn/assets/hero-45-43113725.png"
+                    className="w-full h-full object-contain rounded-md"
+                    src="https://cdn.s99.vn/ss1/prod/product/e3fb25f77ed8e4b57082480b637c5c16.jpg"
                     alt="banner"
                 />
             </div>
