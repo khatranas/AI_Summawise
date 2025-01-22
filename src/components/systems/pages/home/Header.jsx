@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const Header = () => {
@@ -10,6 +10,7 @@ export const Header = () => {
     };
 
     const handleLoginClick = () => {
+        localStorage.removeItem('accessToken');
         navigate('/login');
     };
 
@@ -24,20 +25,21 @@ export const Header = () => {
             {isDropdownOpen && (
                 <div className="absolute right-5 mt-[50px] w-40 bg-white shadow-md rounded-lg border border-gray-300">
                     <ul className="text-sm">
-                        <li>
-                            <div
-                                onClick={handleLoginClick}
-                                className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
-                            >
-                                Đăng nhập
-                            </div>
-                        </li>
+                        
                         <li>
                             <div
                                 onClick={handleAccountInfoClick}
                                 className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
                             >
                                 Thông tin tài khoản
+                            </div>
+                        </li>
+                        <li>
+                            <div
+                                onClick={handleLoginClick}
+                                className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
+                            >
+                                Đăng xuất
                             </div>
                         </li>
                     </ul>
