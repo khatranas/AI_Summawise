@@ -28,18 +28,18 @@ export const Header = () => {
                         <ul className="text-sm">
                             <li>
                                 <div
-                                    onClick={handleLoginClick}
-                                    className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
-                                >
-                                    Đăng nhập
-                                </div>
-                            </li>
-                            <li>
-                                <div
                                     onClick={handleAccountInfoClick}
                                     className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
                                 >
                                     Thông tin tài khoản
+                                </div>
+                            </li>
+                            <li>
+                                <div
+                                    onClick={handleLoginClick}
+                                    className="block px-4 py-2 text-black hover:text-white hover:bg-primaryColor w-full text-left"
+                                >
+                                    Đăng xuất
                                 </div>
                             </li>
                         </ul>

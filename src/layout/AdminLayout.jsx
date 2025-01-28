@@ -14,9 +14,11 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen flex flex-auto flex-shrink-0 antialiased bg-gray-50 text-gray-800">
+      {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full border-r bg-white transition-all ${isMenuOpen ? "w-64" : "w-16"
-          }`}
+        className={`fixed top-0 left-0 h-full border-r bg-white transition-all duration-300 ease-in-out ${
+          isMenuOpen ? "w-64" : "w-16"
+        }`}
       >
         <div className="flex items-center justify-between px-4 py-4">
           {isMenuOpen && <img src={Logo} alt="logo" className="h-11" />}
@@ -63,8 +65,9 @@ export default function AdminLayout() {
             <li>
               <a
                 href="/"
-                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${isMenuOpen ? "pl-4" : "justify-center"
-                  }`}
+                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${
+                  isMenuOpen ? "pl-4" : "justify-center"
+                }`}
               >
                 <img src={Home} alt="home" className="w-6 h-6" />
                 {isMenuOpen && (
@@ -77,8 +80,9 @@ export default function AdminLayout() {
             <li>
               <a
                 href="/summaryText"
-                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${isMenuOpen ? "pl-4" : "justify-center"
-                  }`}
+                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${
+                  isMenuOpen ? "pl-4" : "justify-center"
+                }`}
               >
                 <img src={Sumary} alt="summary" className="w-5 h-5" />
                 {isMenuOpen && (
@@ -91,8 +95,9 @@ export default function AdminLayout() {
             <li>
               <a
                 href="/generateQuestions"
-                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${isMenuOpen ? "pl-4" : "justify-center"
-                  }`}
+                className={`relative flex items-center h-11 focus:outline-none hover:bg-gray-50 text-gray-600 hover:text-gray-800 border-l-4 border-transparent hover:border-primaryColor pr-6 ${
+                  isMenuOpen ? "pl-4" : "justify-center"
+                }`}
               >
                 <img src={GenQuestion} alt="generate questions" className="w-5 h-5" />
                 {isMenuOpen && (
@@ -106,9 +111,11 @@ export default function AdminLayout() {
         </div>
       </div>
 
+      {/* Main content */}
       <div
-        className={`flex-grow transition-all ${isMenuOpen ? "ml-64" : "ml-16"
-          } bg-[#f3f2f2]`}
+        className={`flex-grow transition-all duration-300 ease-in-out ${
+          isMenuOpen ? "ml-64" : "ml-16"
+        } bg-[#f3f2f2]`}
       >
         <Outlet />
       </div>

@@ -5,7 +5,6 @@ import Button from "../Button";
 import { useNavigate } from "react-router-dom";
 import { axiosApi } from "../modules/api/api";
 import Cookies from 'js-cookie';
-import logoLogin from '../assets/image/logoLogin.webp'
 
 export const Login = () => {
     const navigate = useNavigate();

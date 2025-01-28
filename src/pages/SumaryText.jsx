@@ -57,7 +57,7 @@ export const SummaryText = () => {
                                 onChange={(e) => setLanguage(e.target.value)}
                             >
                                 {optionNationality.map((lang) => (
-                                    <option key={lang.code} value={lang.code}>
+                                    <option key={lang.code} value={lang.name}>
                                         {lang.name}
                                     </option>
                                 ))}
@@ -97,7 +97,7 @@ export const SummaryText = () => {
                         ) : (
                             <ol className="list-decimal pl-6 space-y-4 text-gray-600">
                                 <li>Nhập dữ liệu hoặc dán dữ liệu vào ô bên trái</li>
-                                <li>Chọn tùy chọn: tóm tắt ngắn gọn hay tóm tắt ý chính</li>
+                                <li>Chọn tùy chọn: lựa chọn ngôn ngữ đầu ra cho văn bản cần tóm tắt</li>
                                 <li>Bấm nút Tóm tắt văn bản và tận hưởng kết quả</li>
                             </ol>
                         )}
