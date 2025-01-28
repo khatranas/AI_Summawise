@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primaryColor: '#F04D46',
+        primaryColor: '#3289FF',
       },
       fontFamily: {
         sans: ['Be Vietnam Pro', 'sans-serif']

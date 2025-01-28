@@ -6,18 +6,20 @@ import { SummaryText } from './pages/SumaryText'
 import { GenerateQuestions } from './pages/GenerateQuestions'
 import { Profile } from './pages/InfoUser'
 import SignUp from './pages/SignUp'
+import Test from './pages/Test'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Adminlayout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="*" element={<Home />} />
         <Route path="/summaryText" element={<SummaryText />} />
         <Route path="/generateQuestions" element={<GenerateQuestions />} />
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/info" element={<Profile />} />
+      <Route path="/test" element={<Test />} />
     </Routes>
   )
 }
