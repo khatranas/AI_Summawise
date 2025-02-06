@@ -14,11 +14,11 @@ export default function App() {
       <Route element={<Adminlayout />}>
         <Route path="*" element={<Home />} />
         <Route path="/summaryText" element={<SummaryText />} />
-        <Route path="/generateQuestions" element={<GenerateQuestions />} />
+        {/* <Route path="/generateQuestions" element={<GenerateQuestions />} /> */}
+        <Route path="/info" element={<Profile />} />
       </Route>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<SignUp />} />
-      <Route path="/info" element={<Profile />} />
       <Route path="/test" element={<Test />} />
     </Routes>
   )
