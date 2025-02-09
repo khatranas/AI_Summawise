@@ -1,136 +1,132 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import iconEyeInvisible from '../assets/icons/eye-invisibles.svg';
-import iconEye from '../assets/icons/eye.svg';
-import Button from '../Button';
-import { axiosApi } from '../modules/api/api';
+import { useNavigate } from "react-router-dom";
+import { axiosApi } from "../modules/api/api";
+import { toast } from "react-toastify";
+import { useForm } from "react-hook-form";
+import TextInput from "../common/Input/TextInput";
+import ButtonMUI from "../common/Button/Button";
 
 export const SignUp = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [toggleShowPassword, setToggleShowPassword] = useState(false);
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
-    const handleSignUp = async () => {
-        try {
-            const payload = {
-                email: email,
-                password: password,
-                name: name,
-            };
-            const response = await axiosApi.register(payload);
-            console.log('Đăng ký thành công:', response.data);
-            navigate('/login');
-        } catch (error) {
-            console.error('Đăng ký lỗi:', error);
-            setErrorMessage('Có lỗi xảy ra, vui lòng thử lại.');
-        }
-    };
+  const onSubmit = async (data) => {
+    if (data.password !== data.confirmPassword) {
+      toast.error("Mật khẩu nhập lại không khớp");
+      return;
+    }
 
+    try {
+      const response = await axiosApi.register({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+      });
+      console.log(response);
 
-    return (
-        <div className="relative h-screen bg-gray-50 dark:bg-gray-900">
-            <img
-                src="https://afamilycdn.com/150157425591193600/2020/2/20/1-1582158100730799166516.jpg"
-                alt="logo"
-                className="absolute inset-0 object-cover w-full h-full"
+      toast.success("Đăng ký thành công!");
+      navigate("/login");
+    } catch (error) {
+      const errorMessage = error.response?.data?.message;
+      toast.error(errorMessage ?? "Đăng ký thất bại, vui lòng thử lại.");
+    }
+  };
+
+  return (
+    <div className="w-full px-[120px] m-auto">
+      <div className="flex justify-center items-center">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="w-full space-y-[30px]"
+        >
+          <h1 className="text-[32px] font-semibold text-gray-800">
+            Đăng ký sử dụng miễn phí
+          </h1>
+          <div className="flex justify-between space-x-[20px] mt-[60px]">
+            <TextInput
+              control={control}
+              name="name"
+              type="text"
+              label="Họ và tên"
+              className="w-full"
+              placeholder="Nhập họ và tên ..."
+              required
+              error={errors.name}
+              noteMessage={errors.name?.message}
+              containerClassName="w-full"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 py-8">
-                <a className="flex items-center mb-6 text-4xl font-bold text-white dark:text-white">
-                    Đăng Ký
-                </a>
-                <div className="w-full bg-white rounded-lg shadow dark:border sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-                    <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-                        <div>
-                            <label
-                                htmlFor="name"
-                                className="block mb-2 text-sm font-medium text-black"
-                            >
-                                Tên
-                            </label>
-                            <input
-                                type="text"
-                                name="name"
-                                id="name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                placeholder="Nguyen Van B"
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label
-                                htmlFor="email"
-                                className="block mb-2 text-sm font-medium text-black"
-                            >
-                                Email
-                            </label>
-                            <input
-                                type="email"
-                                name="email"
-                                id="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                placeholder="nguyenvana@gmail.com"
-                                required
-                            />
-                        </div>
-                        <div className="relative">
-                            <label
-                                htmlFor="password"
-                                className="block mb-2 text-sm font-medium text-black"
-                            >
-                                Password
-                            </label>
-                            <input
-                                type={toggleShowPassword ? 'text' : 'password'}
-                                name="password"
-                                id="password"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                placeholder="••••••••"
-                                className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                required
-                            />
-                            <div
-                                className="absolute right-3 top-10 w-6 cursor-pointer"
-                                onClick={() => setToggleShowPassword(!toggleShowPassword)}
-                            >
-                                <img
-                                    src={toggleShowPassword ? iconEyeInvisible : iconEye}
-                                    alt={toggleShowPassword ? 'Hide password' : 'Show password'}
-                                />
-                            </div>
-                        </div>
-                        {errorMessage && (
-                            <p className="text-sm text-red-500">{errorMessage}</p>
-                        )}
-                        <Button
-                            onClick={handleSignUp}
-                            className="w-full text-white rounded-lg text-sm px-5 py-2.5 text-center bg-primaryColor"
-                        >
-                            Đăng ký
-                        </Button>
-                        <p className="text-sm font-light flex text-gray-500 dark:text-gray-400">
-                            Bạn đã có tài khoản?{' '}
-                            <span
-                                onClick={() => navigate('/login')}
-                                className="font-medium ml-2 text-center text-primaryColor hover:underline dark:text-primaryColor cursor-pointer"
-                            >
-                                Đăng nhập
-                            </span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <TextInput
+              control={control}
+              name="email"
+              type="email"
+              label="Email"
+              containerClassName="w-full"
+              placeholder="Nhập email của bạn ..."
+              required
+              error={errors.email}
+              noteMessage={errors.email?.message}
+            />
+          </div>
+          <div className="flex justify-between space-x-[20px]">
+            <TextInput
+              control={control}
+              name="password"
+              type="password"
+              label="Mật khẩu"
+              containerClassName="w-full"
+              placeholder="Nhập mật khẩu của bạn ..."
+              required
+              error={errors.password}
+              noteMessage={errors.password?.message}
+            />
 
-    );
+            <TextInput
+              control={control}
+              name="confirmPassword"
+              type="password"
+              label="Nhập lại mật khẩu"
+              containerClassName="w-full"
+              placeholder="Nhập lại mật khẩu ..."
+              required
+              error={errors.confirmPassword}
+              noteMessage={errors.confirmPassword?.message}
+            />
+          </div>
+          <ButtonMUI
+            option="primary"
+            size="large"
+            className="w-full !mt-[40px] !py-[13px]"
+            type="submit"
+          >
+            Đăng ký
+          </ButtonMUI>
+
+          <div className="flex items-center justify-center text-center text-[14px] mt-[24px] font-semibold m-auto">
+            <div className="text-[14px] text-gray-800">
+              Bạn đã có tài khoản?
+            </div>
+            <div
+              className="ml-[5px] text-blueText font-semibold cursor-pointer"
+              onClick={() => navigate("/login")}
+            >
+              Đăng nhập ngay
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 };
 
 export default SignUp;

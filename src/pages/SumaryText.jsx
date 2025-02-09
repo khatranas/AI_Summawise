@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Button from '../Button';
+import Button from '../common/Button';
 import { optionNationality } from '../utils/const';
 import { axiosApi } from '../modules/api/api';
 

@@ -13,7 +13,7 @@ import { FingerPrintIcon } from "@heroicons/react/24/solid";
 import { PageTitle, Footer } from "@/widgets/layout";
 import { FeatureCard, TeamCard } from "@/widgets/cards";
 import { featuresData, teamData, contactData } from "@/data";
-import Button from "../Button";
+import Button from "../common/Button";
 import channel4_profile from '../assets/img/channel4_profile.jpg'
 import bg from '../assets/img/bg.webp'
 export function Home() {

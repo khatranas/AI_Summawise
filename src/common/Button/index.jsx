@@ -1,6 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { cn } from "../utils";
+import { cn } from "../../utils";
 import Ripple from "react-ripplejs";
 
 const Button = ({
