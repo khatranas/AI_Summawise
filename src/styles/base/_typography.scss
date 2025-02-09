@@ -1,0 +1,65 @@
+button {
+	&.primaryBtn {
+		border-radius: 50px;
+		background-color: #2c80ff;
+		color: white !important;
+		box-shadow: 0px 8px 30px 0px rgba(44, 128, 255, 0.3);
+		&:hover {
+			background-color: #0050c8;
+			box-shadow: 0px 8px 30px 0px rgba(44, 128, 255, 0.3);
+		}
+		&:disabled {
+			background-color: #2c80ff66;
+			box-shadow: none;
+		}
+	}
+	&.secondaryBtn {
+		border-radius: 50px;
+		background-color: white !important;
+		color: #2c80ff;
+		box-shadow:
+			0px 1px 2px -1px rgba(26, 59, 108, 0.1),
+			0px 1px 3px 0px rgba(26, 59, 108, 0.1);
+		&:hover {
+			color: #0050c8;
+		}
+		&:disabled {
+			color: #232d3a59;
+		}
+	}
+	&.tertiaryBtn {
+		border-radius: 50px;
+		border: 1px solid #2c80ff;
+		background-color: white;
+		color: #2c80ff !important;
+		&:hover {
+			border: 1px solid #0050c8;
+			color: #0050c8;
+		}
+		&:disabled {
+			border: 1px solid #abccff;
+			color: #abccff !important;
+		}
+	}
+	&.dangerBtn {
+		border-radius: 50px;
+		border: 1px solid #e21d12;
+		background-color: white;
+		color: #ca150c !important;
+		&:hover {
+			color: white !important;
+			background-color: #e21d12;
+		}
+		&:focus {
+			background-color: #e21d1214;
+			color: #ca150c;
+			border: 1px solid #fff;
+			box-shadow: 0px 0px 0px 2px rgba(44, 128, 255, 0.3);
+		}
+		&:disabled {
+			border: none;
+			background-color: white;
+			color: #232d3a59;
+		}
+	}
+}

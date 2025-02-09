@@ -1,13 +1,14 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter as Router } from "react-router-dom";
-import "./assets/css/tailwindcss.css";
+import "./styles/main.scss";
 import App from "./App";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
+
     <Router>
       <App />
       <ToastContainer
@@ -22,5 +23,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         pauseOnHover
       />
     </Router>
+
   </React.StrictMode>
 );
