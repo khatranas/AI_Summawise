@@ -11,27 +11,27 @@ export default function AdminLayout() {
           <NavLink to="/" className="flex items-center space-x-2">
             <img src={logo} alt="Logo" className="h-16 w-auto" />
             <div className="flex flex-col">
-              <strong className="text-lg font-bold text-blue-600">Summawise</strong>
+              <strong className="text-lg font-bold text-primaryColor">Summawise</strong>
               <small className="text-gray-500">Học cùng AI</small>
             </div>
           </NavLink>
           <div className="hidden lg:flex flex-1 justify-start space-x-6 text-gray-700 text-lg ml-10">
-            <NavLink to="/" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
+            <NavLink to="/" className={({ isActive }) => (isActive ? "text-primaryColor font-semibold" : "hover:text-primaryColor")}>
               Trang chủ
             </NavLink>
-            <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
+            <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-primaryColor font-semibold" : "hover:text-primaryColor")}>
               Tóm tắt văn bản
             </NavLink>
-            <NavLink to="/info" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
+            <NavLink to="/info" className={({ isActive }) => (isActive ? "text-primaryColor font-semibold" : "hover:text-primaryColor")}>
               Thông tin cá nhân
             </NavLink>
           </div>
 
           <div className="ml-auto flex space-x-4">
-            <NavLink to="/signup" className="text-blue-600 border border-blue-600 px-4 py-2 rounded-lg hover:bg-blue-600 hover:text-white">
+            <NavLink to="/sign-up" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
               Đăng ký
             </NavLink>
-            <NavLink to="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+            <NavLink to="/login" className="bg-primaryColor text-white px-4 py-2 rounded-lg hover:bg-blue-700">
               Đăng nhập
             </NavLink>
           </div>
