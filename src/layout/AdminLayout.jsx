@@ -1,55 +1,46 @@
-import { Outlet, Link } from "react-router-dom"; // Sử dụng Link để tạo các đường dẫn
-import Logo from "../assets/image/sumawise.png";
+import { Outlet, NavLink } from "react-router-dom";
+import logo from "../assets/image/sumawise.png";
+import Footer from "../components/systems/pages/home/Footer";
 
 export default function AdminLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-800">
-      <div className="bg-white shadow-md fixed w-full z-10">
-        <div className="container mx-auto p-4 flex justify-between items-center">
-          <img src={Logo} alt="Logo" className="h-10" />
-          <div className="flex space-x-4">
-            <Link
-              to="/"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
+      {/* Navbar Fixed */}
+      <div className="fixed top-0 left-0 w-full z-50 bg-white shadow-md">
+        <div className="container mx-auto flex items-center justify-between py-2">
+          <NavLink to="/" className="flex items-center space-x-2">
+            <img src={logo} alt="Logo" className="h-16 w-auto" />
+            <div className="flex flex-col">
+              <strong className="text-lg font-bold text-blue-600">Summawise</strong>
+              <small className="text-gray-500">Học cùng AI</small>
+            </div>
+          </NavLink>
+          <div className="hidden lg:flex flex-1 justify-start space-x-6 text-gray-700 text-lg ml-10">
+            <NavLink to="/" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
               Trang chủ
-            </Link>
-            <Link
-              to="/summaryText"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
+            </NavLink>
+            <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
               Tóm tắt văn bản
-            </Link>
-            {/* <Link
-              to="/generateQuestions"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
-              Tạo câu hỏi ôn tập
-            </Link> */}
-            <Link
-              to="/info"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
+            </NavLink>
+            <NavLink to="/info" className={({ isActive }) => (isActive ? "text-blue-600 font-semibold" : "hover:text-blue-600")}>
               Thông tin cá nhân
-            </Link>
-            <Link
-              to="/login"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
-              Đăng nhập
-            </Link>
-            <Link
-              to="/signup"
-              className="text-gray-600 hover:text-gray-800 focus:text-primaryColor focus:outline-none"
-            >
+            </NavLink>
+          </div>
+
+          <div className="ml-auto flex space-x-4">
+            <NavLink to="/signup" className="text-blue-600 border border-blue-600 px-4 py-2 rounded-lg hover:bg-blue-600 hover:text-white">
               Đăng ký
-            </Link>
+            </NavLink>
+            <NavLink to="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+              Đăng nhập
+            </NavLink>
           </div>
         </div>
       </div>
-      <div className="mt-0 container mx-auto w-full">
+      <div className="mt-20 container mx-auto w-full">
         <Outlet />
       </div>
+      <Footer />
     </div>
   );
 }

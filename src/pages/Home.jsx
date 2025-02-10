@@ -7,18 +7,18 @@ import {
     IconButton,
     Input,
     Textarea,
-    Checkbox,
 } from "@material-tailwind/react";
 import { FingerPrintIcon } from "@heroicons/react/24/solid";
-import { PageTitle, Footer } from "@/widgets/layout";
+import { PageTitle } from "@/widgets/layout";
 import { FeatureCard, TeamCard } from "@/widgets/cards";
 import { featuresData, teamData, contactData } from "@/data";
 import Button from "../common/Button";
 import channel4_profile from '../assets/img/channel4_profile.jpg'
 import bg from '../assets/img/bg.webp'
+
 export function Home() {
     return (
-        <>
+        <div>
             <div className="relative flex h-screen content-center items-center justify-center">
                 <img src={bg} className="absolute top-0 h-full w-full bg-cover bg-center" />
                 <div className="absolute top-0 h-full w-full bg-[#3289FF]/20 bg-cover bg-center" />
@@ -169,10 +169,7 @@ export function Home() {
                     </form>
                 </div>
             </section>
-            <div className="bg-white">
-                <Footer />
-            </div>
-        </>
+        </div>
     );
 }
 
