@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../../../../assets/image/sumawise.png";
 
@@ -31,16 +31,14 @@ export function Navbar() {
                 </div>
 
                 {/* Buttons */}
-                <div className="ml-auto flex space-x-4">
+                {/* <div className="ml-auto flex space-x-4">
                     <NavLink to="/signup" className="text-blue-600 border border-blue-600 px-4 py-2 rounded-lg hover:bg-blue-600 hover:text-white">
                         Đăng ký
                     </NavLink>
                     <NavLink to="/login" className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
                         Đăng nhập
                     </NavLink>
-                </div>
-
-                {/* Mobile Toggle Button */}
+                </div> */}
                 <button className="lg:hidden ml-4" onClick={() => setIsOpen(!isOpen)}>
                     <span className="text-gray-700 text-2xl">☰</span>
                 </button>

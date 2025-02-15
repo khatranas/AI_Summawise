@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { axiosApi } from "../modules/api/api";
 import { optionNationality } from "../utils/const";
+import ReactTypingEffect from 'react-typing-effect';
 
 export default function TextSummarizer() {
     const [language, setLanguage] = useState("vi");
@@ -10,19 +11,20 @@ export default function TextSummarizer() {
     const [showInstructions, setShowInstructions] = useState(true);
 
     const handleSummarize = async () => {
+
         if (!inputText.trim()) {
             alert('Vui lòng nhập văn bản để tóm tắt!');
             return;
         }
 
         try {
-            console.log('Tóm tắt văn bản');
             const response = await axiosApi.summarizeText({
                 text: inputText,
                 language: language,
             });
+            console.log('Kết quả tóm tắt:', response);
 
-            setSummary(response?.summary || 'Không có kết quả tóm tắt.');
+            setSummary(response || 'Không có kết quả tóm tắt.');
             setShowInstructions(false);
         } catch (error) {
             console.error('Lỗi khi tóm tắt văn bản:', error);
@@ -65,7 +67,7 @@ export default function TextSummarizer() {
                                     onChange={(e) => setLanguage(e.target.value)}
                                 >
                                     {optionNationality.map((lang) => (
-                                        <option key={lang.code} value={lang.code}>
+                                        <option key={lang.name} value={lang.name}>
                                             {lang.name}
                                         </option>
                                     ))}
@@ -112,7 +114,14 @@ export default function TextSummarizer() {
                                         </svg>
                                     </div>
                                     <div className="border rounded p-3 bg-gray-100 text-gray-800">
-                                        {summary}
+                                        {summary ? (
+                                            <ReactTypingEffect
+                                                text={summary}
+                                                speed={5} // Tốc độ gõ
+                                                eraseDelay={1000000} // Không xóa sau khi gõ xong
+                                                typingDelay={500} // Độ trễ trước khi bắt đầu gõ
+                                            />
+                                        ) : null}
                                     </div>
                                 </div>
                             )}
