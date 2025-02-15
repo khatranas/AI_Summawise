@@ -48,12 +48,12 @@ export const SignUp = () => {
       <div className="flex justify-center items-center">
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="w-full space-y-[30px]"
+          className="w-[60%] space-y-[40px]"
         >
           <h1 className="text-[32px] font-semibold text-gray-800">
             Đăng ký sử dụng miễn phí
           </h1>
-          <div className="flex justify-between space-x-[20px] mt-[60px]">
+          <div className="flex-col mt-[60px] space-y-[20px]">
             <TextInput
               control={control}
               name="name"
@@ -77,8 +77,6 @@ export const SignUp = () => {
               error={errors.email}
               noteMessage={errors.email?.message}
             />
-          </div>
-          <div className="flex justify-between space-x-[20px]">
             <TextInput
               control={control}
               name="password"
@@ -103,21 +101,20 @@ export const SignUp = () => {
               noteMessage={errors.confirmPassword?.message}
             />
           </div>
-          <ButtonMUI
-            option="primary"
+          <Button
             size="large"
-            className="w-full !mt-[40px] !py-[13px]"
+            className="w-full !mt-[40px] !py-[13px] bg-primaryColor text-white rounded-3xl"
             type="submit"
           >
             Đăng ký
-          </ButtonMUI>
+          </Button>
 
           <div className="flex items-center justify-center text-center text-[14px] mt-[24px] font-semibold m-auto">
             <div className="text-[14px] text-gray-800">
               Bạn đã có tài khoản?
             </div>
             <div
-              className="ml-[5px] text-blueText font-semibold cursor-pointer"
+              className="ml-[5px] text-primaryColor font-semibold cursor-pointer"
               onClick={() => navigate("/login")}
             >
               Đăng nhập ngay
