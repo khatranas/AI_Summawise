@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { axiosApi } from "../modules/api/api";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
+import { axiosApi } from "../network/api/api";
 
 export  const Login = () => {
   const navigate = useNavigate();
@@ -19,6 +19,10 @@ export  const Login = () => {
       password: ""
     }
   });
+
+  const forgotPassWord = () => {
+    navigate("/forgot-password");
+  }
 
   const onSubmit = async (data) => {
     try {
@@ -68,7 +72,7 @@ export  const Login = () => {
         <ButtonMUI option="primary" size="large" className="w-full !mt-[40px] !py-[13px] " type="submit">
           Đăng nhập
         </ButtonMUI>
-        <div className="ml-auto text-right text-[14px] font-[700] text-gray-800">
+        <div onClick={forgotPassWord} className="ml-auto text-right text-[14px] font-[700] text-gray-800 cursor-pointer">
             Quên mật khẩu ? 
         </div>
         <div className="flex items-center justify-center text-center text-[14px] mt-[24px] font-semibold m-auto">

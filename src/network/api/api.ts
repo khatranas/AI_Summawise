@@ -1,4 +1,4 @@
-import axiosService from "../../network/axiosService.service"
+import axiosService from "../axiosService.service"
 
 export const axiosApi = {
     login: async (payload: any) => {
@@ -17,5 +17,10 @@ export const axiosApi = {
     }
     ) => {
         return await axiosService.post('/summarizer', payload)
-    }
+    },
+    refreshToken: async (payload: {
+        refreshToken: string
+    }) => {
+        return await axiosService.post('/auth/refresh-token', payload)
+    },
 }

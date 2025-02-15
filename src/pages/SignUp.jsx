@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
-import { axiosApi } from "../modules/api/api";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
+import { axiosApi } from "../network/api/api";
 
 export const SignUp = () => {
   const navigate = useNavigate();

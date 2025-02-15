@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { axiosApi } from "../modules/api/api";
 import { optionNationality } from "../utils/const";
 import ReactTypingEffect from 'react-typing-effect';
+import { axiosApi } from "../network/api/api";
 
 export default function TextSummarizer() {
     const [language, setLanguage] = useState("vi");
