@@ -86,51 +86,51 @@ export default teamData;
 
 export const reviews = [
   {
-    name: "Nguyễn Văn A",
-    course: "AI Cơ Bản",
+    name: "Hoàng Minh Khang",
+    course: "Tóm tắt tài liệu AI",
     review:
-      "Khóa học rất dễ hiểu, giảng viên tận tình. Sau khóa học, tôi có thể tự tạo mô hình AI đơn giản.",
-    rating: 4,
+      "Tính năng tóm tắt rất chuẩn xác, giúp tôi tiết kiệm thời gian khi ôn tập.",
+    rating: 5,
     image: user1,
   },
   {
-    name: "Trần Thị B",
-    course: "Machine Learning Nâng Cao",
+    name: "Ngọc Anh Thư",
+    course: "Tạo câu hỏi ôn tập",
     review:
-      "Nội dung phong phú, thực hành nhiều. Tôi đã áp dụng được AI vào dự án của mình.",
-    rating: 5,
+      "AI tạo câu hỏi bám sát nội dung, giúp tôi hệ thống lại kiến thức một cách dễ dàng.",
+    rating: 4,
     image: user2,
   },
   {
-    name: "Phạm Văn C",
-    course: "Deep Learning Ứng Dụng",
+    name: "Trần Gia Huy",
+    course: "Luyện thi thông minh",
     review:
-      "Khóa học chuyên sâu nhưng rất thực tế. Tôi đã triển khai mô hình AI vào công việc.",
-    rating: 1,
+      "Ứng dụng rất hữu ích, giúp tôi chuẩn bị cho kỳ thi mà không cần tốn quá nhiều công sức.",
+    rating: 5,
     image: user3,
   },
   {
-    name: "Lê Thị D",
-    course: "Xử Lý Ngôn Ngữ Tự Nhiên",
+    name: "Phạm Khánh Linh",
+    course: "Tóm tắt sách giáo khoa",
     review:
-      "Khóa học rất bổ ích, giúp tôi hiểu rõ hơn về NLP và ứng dụng thực tế.",
-    rating: 2,
+      "Tóm tắt đầy đủ ý chính, rất phù hợp cho học sinh cần nắm bắt nội dung nhanh.",
+    rating: 4,
     image: user4,
   },
   {
-    name: "Lê Thị E",
-    course: "Xử Lý Ngôn Ngữ Tự Nhiên",
+    name: "Nguyễn Tuấn Kiệt",
+    course: "Luyện đề tự động",
     review:
-      "Khóa học rất bổ ích, giúp tôi hiểu rõ hơn về NLP và ứng dụng thực tế.",
+      "AI giúp tôi tạo bộ đề luyện tập sát với đề thi thực tế, quá tuyệt vời!",
     rating: 5,
     image: user1,
   },
   {
-    name: "Lê Thị F",
-    course: "Xử Lý Ngôn Ngữ Tự Nhiên",
+    name: "Lê Thanh Trúc",
+    course: "Tóm tắt báo cáo khoa học",
     review:
-      "Khóa học rất bổ ích, giúp tôi hiểu rõ hơn về NLP và ứng dụng thực tế.",
-    rating: 5,
+      "Tính năng này giúp tôi rút ngắn thời gian nghiên cứu mà vẫn nắm rõ nội dung chính.",
+    rating: 4,
     image: user2,
   },
 ];

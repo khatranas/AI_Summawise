@@ -42,7 +42,7 @@ export function Home() {
                     </div>
                 </div>
             </section>
-            <section className="py-10">
+            {/* <section className="py-10">
                 <div className="container mx-auto text-center">
                     <Typography.Title level={2}>Học viên của chúng tôi</Typography.Title>
                     <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -53,52 +53,55 @@ export function Home() {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
-            {/* <section id="categories-section" className="py-24 bg-neutral-100">
+            <section id="ai-question-generator" className="py-24 bg-neutral-100">
                 <div className="container mx-auto text-center">
-                    <h2 className="text-3xl font-bold mb-10">Khám phá các khóa học <span className="text-blue-600">Học cùng AI</span></h2>
+                    <h2 className="text-3xl font-bold mb-10">
+                        Khám phá các công cụ tạo câu hỏi bằng <span className="text-blue-600">AI</span>
+                    </h2>
 
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 px-6">
                         <div className="bg-white shadow-lg rounded-lg p-6 text-center">
-                            <i className="bi bi-code text-4xl text-blue-500"></i>
-                            <p className="mt-4 text-lg font-semibold">Lập trình AI</p>
-                            <span className="block text-sm text-gray-500">500 học viên</span>
+                            <i className="bi bi-file-earmark-text text-4xl text-blue-500"></i>
+                            <p className="mt-4 text-lg font-semibold">Trắc nghiệm tự động</p>
+                            <span className="block text-sm text-gray-500">Tạo đề thi nhanh chóng</span>
                         </div>
 
                         <div className="bg-white shadow-lg rounded-lg p-6 text-center">
-                            <i className="bi bi-graph-up text-4xl text-green-500"></i>
-                            <p className="mt-4 text-lg font-semibold">Phân tích dữ liệu</p>
-                            <span className="block text-sm text-gray-500">320 học viên</span>
+                            <i className="bi bi-chat-square-dots text-4xl text-green-500"></i>
+                            <p className="mt-4 text-lg font-semibold">Câu hỏi mở</p>
+                            <span className="block text-sm text-gray-500">Tạo câu hỏi sáng tạo</span>
                         </div>
 
                         <div className="bg-white shadow-lg rounded-lg p-6 text-center">
-                            <i className="bi bi-chat-dots text-4xl text-purple-500"></i>
-                            <p className="mt-4 text-lg font-semibold">Chatbot & NLP</p>
-                            <span className="block text-sm text-gray-500">280 học viên</span>
+                            <i className="bi bi-bar-chart text-4xl text-purple-500"></i>
+                            <p className="mt-4 text-lg font-semibold">Phân tích đề thi</p>
+                            <span className="block text-sm text-gray-500">Tối ưu nội dung kiểm tra</span>
                         </div>
 
                         <div className="bg-white shadow-lg rounded-lg p-6 text-center">
-                            <i className="bi bi-brush text-4xl text-red-500"></i>
-                            <p className="mt-4 text-lg font-semibold">Thiết kế đồ họa AI</p>
-                            <span className="block text-sm text-gray-500">150 học viên</span>
+                            <i className="bi bi-lightbulb text-4xl text-red-500"></i>
+                            <p className="mt-4 text-lg font-semibold">Gợi ý câu trả lời</p>
+                            <span className="block text-sm text-gray-500">Hỗ trợ học tập thông minh</span>
                         </div>
 
                         <div className="bg-white shadow-lg rounded-lg p-6 text-center">
-                            <i className="bi bi-gear text-4xl text-yellow-500"></i>
-                            <p className="mt-4 text-lg font-semibold">Tự động hóa</p>
-                            <span className="block text-sm text-gray-500">210 học viên</span>
+                            <i className="bi bi-robot text-4xl text-yellow-500"></i>
+                            <p className="mt-4 text-lg font-semibold">Tạo câu hỏi theo chủ đề</p>
+                            <span className="block text-sm text-gray-500">Phù hợp mọi lĩnh vực</span>
                         </div>
                     </div>
                 </div>
-            </section> */}
+            </section>
+
 
             <section className="reviews-section py-20 bg-gray-100">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-10">
-                        <h2 className="text-3xl font-bold text-gray-800">Đánh giá từ học viên</h2>
+                        <h2 className="text-3xl font-bold text-gray-800">Đánh giá từ người dùng</h2>
                         <p className="text-gray-600 mt-2">
-                            Những nhận xét chân thực từ người học về khóa học AI của chúng tôi.
+                            Những nhận xét chân thực từ người dùng về website của chúng tôi.
                         </p>
                     </div>
                     <Carousel autoplay dots={true} slidesToShow={3} responsive={[{ breakpoint: 1024, settings: { slidesToShow: 2 } }, { breakpoint: 640, settings: { slidesToShow: 1 } }]}>
@@ -113,7 +116,6 @@ export function Home() {
                                         />
                                         <div>
                                             <h4 className="font-semibold text-gray-800">{review.name}</h4>
-                                            <p className="text-sm text-gray-500">Học viên khóa "{review.course}"</p>
                                         </div>
                                     </div>
                                     <p className="text-gray-700">"{review.review}"</p>
@@ -132,9 +134,9 @@ export function Home() {
                 <div className="container mx-auto px-6 relative">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div className="text-primaryColor">
-                            <h2 className="text-3xl font-bold mb-4">Cộng đồng học tập cùng AI</h2>
+                            <h2 className="text-3xl font-bold mb-4">Cộng đồng học tập bằng AI</h2>
                             <p className="text-lg">
-                                Tham gia ngay cộng đồng học tập AI để nâng cao kỹ năng, khám phá các công nghệ mới và phát triển sự nghiệp trong lĩnh vực trí tuệ nhân tạo.
+                                Tham gia ngay cộng đồng học tập bằng AI để nâng cao kỹ năng, khám phá các công nghệ mới và phát triển sự nghiệp trong lĩnh vực trí tuệ nhân tạo.
                             </p>
                             <p className="mt-2 text-black">
                                 Đã có{" "}
@@ -142,7 +144,7 @@ export function Home() {
                                     <CountUp start={22000} end={25000} duration={3} separator="," />
                                     +
                                 </span>{" "}
-                                học viên tham gia.
+                                người dùng tham gia.
                             </p>
                         </div>
                         <div className="flex flex-col lg:flex-row items-center lg:items-start lg:justify-end space-y-4 lg:space-y-0 lg:space-x-4">

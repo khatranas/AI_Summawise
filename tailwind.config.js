@@ -36,7 +36,7 @@ module.exports = {
         grayScaleContrast30: '#BDC0C4',
         grayBorder: '#BCC1CA',
         grayBg: '#F5F5F5',
-        primary: '#BC2649',
+        primary: '#FF6600',
         primaryHover: '#A4082C',
         primary50: '#BC264980',
         primary10: '#BC26491A',

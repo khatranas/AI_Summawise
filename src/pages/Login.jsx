@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
+import { axiosApi } from "../network/api/api";
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -23,14 +24,31 @@ export const Login = () => {
     navigate("/forgot-password");
   }
 
+  // const onSubmit = async (data) => {
+  //   try {
+  //     const response = await axiosApi.login({
+  //       email: data.email,
+  //       password: data.password
+  //     });
+  //     Cookies.set("accessToken", response.data.access_token, { path: "/" });
+  //     navigate("/");
+  //     toast.success("Đăng nhập thành công");
+  //   } catch (error) {
+  //     const errorMessage = error.response?.data?.message;
+  //     toast.error(errorMessage ?? "Đăng nhập thất bại");
+  //   }
+  // };
+
   const onSubmit = async (data) => {
     try {
       const response = await axiosApi.login({
         email: data.email,
         password: data.password
       });
-      console.log("response", response)
+
       Cookies.set("accessToken", response.data.access_token, { path: "/" });
+      const profileResponse = await axiosApi.getProfile({ refreshToken: response.data.refresh_token });
+      localStorage.setItem("user", JSON.stringify(profileResponse.data));
       navigate("/");
       toast.success("Đăng nhập thành công");
     } catch (error) {
@@ -38,7 +56,6 @@ export const Login = () => {
       toast.error(errorMessage ?? "Đăng nhập thất bại");
     }
   };
-
 
   return (
     <div className="w-full px-[120px] m-auto" >
@@ -73,12 +90,12 @@ export const Login = () => {
           <ButtonMUI option="primary" size="large" className="w-full !mt-[40px] !py-[13px] " type="submit">
             Đăng nhập
           </ButtonMUI>
-          <div className="ml-auto text-right text-[14px] font-[700] text-gray-800">
+          <div onClick={forgotPassWord} className="ml-auto text-right text-[14px] font-[700] text-gray-800 cursor-pointer">
             Quên mật khẩu ?
           </div>
           <div className="flex items-center justify-center text-center text-[14px] mt-[24px] font-semibold m-auto">
             <div className="text-[14px] text-gray-800">Bạn chưa có tài khoản?</div>
-            <div className="ml-[5px] text-blueText font-semibold cursor-pointer" onClick={() => navigate("/sign-up")}>
+            <div className="ml-[5px] text-primaryColor font-semibold cursor-pointer" onClick={() => navigate("/sign-up")}>
               Đăng ký ngay
             </div>
           </div>

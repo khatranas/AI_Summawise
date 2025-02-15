@@ -1,6 +1,9 @@
 import axios from 'axios';
 import { Cookies } from 'react-cookie';
 
+
+
+
 // Create a cookies instance
 const cookies = new Cookies();
 
@@ -13,6 +16,7 @@ const axiosService = axios.create({
     Authorization: `Bearer ${cookies.get('accessToken')}`,
   },
 });
+
 
 axiosService.interceptors.response.use(
   (response) => {
@@ -40,7 +44,7 @@ axiosService.interceptors.response.use(
         );
 
         // Update the access token in the cookie
-        const newAccessToken = response?.data?.data?.acceptToken;
+        const newAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRyYW5AZ21haWwuY29tIiwic3ViIjoiNjc4ZjJhNzAzOWE2NTQyNzEwNDY0MzIwIiwiaWF0IjoxNzM3NTU0ODYzLCJleHAiOjE3Mzc1NTU3NjN9.azZJUiogcHoHS1Pgn5aRLlObvLS7Xo8rVtSPC0rjJ2M"
 
         if (newAccessToken) {
           cookies.set('accessTokenKforce', newAccessToken, { path: '/' }); // Set new access token

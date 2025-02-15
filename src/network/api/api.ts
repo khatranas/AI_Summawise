@@ -7,9 +7,12 @@ export const axiosApi = {
     register: async (payload: {
         email: string,
         password: string,
-        name: string 
+        name: string
     }) => {
         return await axiosService.post('/auth/sign-up', payload)
+    },
+    forgotPassword: async (payload: any) => {
+        return await axiosService.post('/auth/forgot-password', payload)
     },
     summarizeText: async (payload: {
         text: string,
@@ -22,5 +25,13 @@ export const axiosApi = {
         refreshToken: string
     }) => {
         return await axiosService.post('/auth/refresh-token', payload)
+    },
+    postProfile: async (payload: {
+        refreshToken: string
+    }) => {
+        return await axiosService.post('/users', payload)
+    },
+    getProfile: async (params: { refreshToken: string }) => {
+        return await axiosService.get('/users', { params });
     },
 }

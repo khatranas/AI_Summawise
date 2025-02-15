@@ -5,13 +5,11 @@ import logo from "../assets/image/sumawise.png";
 import Footer from "../components/systems/pages/home/Footer";
 
 export default function AdminLayout() {
-  // Giả lập trạng thái đăng nhập (true: đã đăng nhập, false: chưa đăng nhập)
   const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const userEmail = "khatran@gmail.com"; // Giả lập email user
+  const userEmail = "khatran@gmail.com";
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
-      {/* Navbar Fixed */}
       <div className="fixed top-0 left-0 w-full z-50 bg-white shadow-lg">
         <div className="container mx-auto flex items-center justify-between py-2">
           <NavLink to="/" className="flex items-center space-x-2">
@@ -27,18 +25,19 @@ export default function AdminLayout() {
             <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-primaryColor " : "hover:text-neutral-400")}>
               Tóm tắt văn bản
             </NavLink>
-            {/* <NavLink to="/info" className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-neutral-400")}>
-              Thông tin cá nhân
-            </NavLink> */}
           </div>
 
-          {/* Nếu chưa đăng nhập */}
           {!isAuthenticated ? (
-            <NavLink to="/login" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
-              Đăng nhập
-            </NavLink>
+            <>
+              <NavLink to="/sign-up" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+                Đăng kí
+              </NavLink>
+              <NavLink to="/login" className="ml-3 text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+                Đăng nhập
+              </NavLink>
+            </>
+
           ) : (
-            /* Nếu đã đăng nhập, hiển thị dropdown */
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-1 focus:outline-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
@@ -71,7 +70,7 @@ export default function AdminLayout() {
                     {({ active }) => (
                       <button
                         onClick={() => {
-                          setIsAuthenticated(false); // Đăng xuất
+                          setIsAuthenticated(false);
                         }}
                         className={`block w-full text-left px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
                       >
@@ -85,7 +84,6 @@ export default function AdminLayout() {
           )}
         </div>
       </div>
-
       <Outlet />
       <Footer />
     </div>
