@@ -2,7 +2,7 @@ import logo from "../../../../assets/image/sumawise.png";
 
 const Footer = () => {
     return (
-        <footer className="bg-white text-primaryColor border-t border-primaryColor">
+        <footer className="bg-white text-primaryColor border-t-4 border-primaryColor">
             <div className="container mx-auto px-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8  py-10">
                 <div>
                     <div className="flex items-center mb-4">
@@ -41,13 +41,8 @@ const Footer = () => {
                 </div>
             </div>
 
-            <div className="border-t bg-primaryColor border-white py-3 flex flex-col items-center text-center text-white text-sm">
-                <p>Bản quyền © Summawise 2025</p>
-                <div className="flex justify-center space-x-4 mt-2">
-                    <a href="#" className="hover:text-primaryColor">Chính sách bảo mật</a>
-                    <span>|</span>
-                    <a href="#" className="hover:text-primaryColor">Điều khoản sử dụng</a>
-                </div>
+            <div className="border-t-4 border-primaryColor py-3 flex flex-col items-center text-center text-primaryColor text-sm">
+                <p>Bản quyền thuộc © Summawise 2025</p>
             </div>
         </footer>
     );

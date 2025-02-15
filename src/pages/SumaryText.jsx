@@ -38,8 +38,8 @@ export default function TextSummarizer() {
     const wordCount = summary ? summary.split(/\s+/).filter(Boolean).length : 0;
 
     return (
-        <div className="container mx-auto min-h-screen flex items-center justify-center px-4">
-            <div className="w-full max-w-full">
+        <div className="h-screen flex items-center justify-center bg-gray-100">
+            <div className="w-full max-w-6xl h-auto bg-white p-8 rounded-lg shadow-md">
                 <h1 className="text-center text-3xl font-bold text-gray-800">
                     Công cụ tóm tắt văn bản bằng AI
                 </h1>
@@ -49,7 +49,8 @@ export default function TextSummarizer() {
                 </p>
 
                 <div className="bg-white shadow-md rounded-lg p-6 mt-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-[65%_35%] gap-6">
+                        {/* Vùng nhập liệu */}
                         <div>
                             <textarea
                                 value={inputText}
@@ -83,12 +84,13 @@ export default function TextSummarizer() {
                             </div>
                         </div>
 
+                        {/* Vùng hiển thị kết quả */}
                         <div className="border-l pl-6">
                             {showInstructions ? (
                                 <div className="text-gray-600 text-sm">
-                                    <p className="mb-3">🔹 Nhập dữ liệu vào ô bên trái</p>
-                                    <p className="mb-3">🔹 Chọn tùy chọn: tóm tắt ngắn gọn hay tóm tắt ý chính</p>
-                                    <p>🔹 Bấm nút <strong>Tóm Tắt</strong> và tận hưởng kết quả</p>
+                                    <p className="mb-3">1. Nhập dữ liệu vào ô bên trái</p>
+                                    <p className="mb-3">2. Chọn tùy chọn: tóm tắt ngắn gọn hay tóm tắt ý chính</p>
+                                    <p>3. Bấm nút <strong className="text-primaryColor">Tóm Tắt</strong> và tận hưởng kết quả</p>
                                 </div>
                             ) : (
                                 <div>
@@ -121,5 +123,6 @@ export default function TextSummarizer() {
                 </div>
             </div>
         </div>
+
     );
 }

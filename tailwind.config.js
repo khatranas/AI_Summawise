@@ -10,7 +10,7 @@ module.exports = {
         sans: ['Be Vietnam Pro', 'sans-serif']
       },
       colors: {
-        primaryColor: '#3289FF',
+        primaryColor: '#FF6600	',
         contrast100: '#232D3A',
         contrast90: '#232D3AE5',
         contrast80: '#232D3ACC',
