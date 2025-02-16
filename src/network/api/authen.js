@@ -15,10 +15,10 @@ export const checkoutAPI = api.injectEndpoints({
 			}),
 		}),
 		getVerifyToken: builder.query({
-			query: (params) => ({
+			query: ({token}) => ({
 				url: `${AppConfig.apiBase}auth/verify-email`,
 				method: 'GET',
-				params,
+				params: token ? { token } : {}, //
 			}),
 		}),
 		getProfile: builder.query({
