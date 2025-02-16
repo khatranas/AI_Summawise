@@ -11,17 +11,24 @@ import { useGetVerifyTokenQuery } from "../network/api/authen";
 export const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const token = searchParams.get("token"); 
-
-  // Call API to verify token
-  const { data } = useGetVerifyTokenQuery(token, { skip: !token });
-
+  const token = searchParams.get("token")?.trim() || null;
+  
+  // Kiểm tra token hợp lệ
+  if (!token || token.length <= 5) {
+    console.warn("Token không hợp lệ");
+  }
+  
+  const { data } = useGetVerifyTokenQuery(
+    { token },
+    { skip: !token || token.length <= 5 }
+  );
+  
   useEffect(() => {
     if (data) {
       toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
     }
   }, [data]);
-
+  
   const {
     control,
     handleSubmit,
