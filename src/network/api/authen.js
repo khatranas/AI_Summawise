@@ -13,12 +13,27 @@ export const checkoutAPI = api.injectEndpoints({
 				method: 'GET',
 				params,
 			}),
-		})
+		}),
+		getVerifyToken: builder.query({
+			query: (params) => ({
+				url: `${AppConfig.apiBase}auth/verify-email`,
+				method: 'GET',
+				params,
+			}),
+		}),
+		getProfile: builder.query({
+			query: (params) => ({
+				url: `${AppConfig.apiBase}users/me`,
+				method: 'GET',
+				params,
+			}),
+		}),
 	}),
 	overrideExisting: false,
 });
 
 export const {
 	useGetTestQuery,
-
+	useGetVerifyTokenQuery,
+	useGetProfileQuery
 } = checkoutAPI;

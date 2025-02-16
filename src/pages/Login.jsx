@@ -1,13 +1,29 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
 import { axiosApi } from "../network/api/api";
+import { useGetVerifyTokenQuery } from '../network/api/authen'
+import { useEffect } from "react";
 
 export const Login = () => {
   const navigate = useNavigate();
+
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token"); 
+ 
+  
+    const { data } = useGetVerifyTokenQuery(token, { skip: !token });
+
+    useEffect(() => {
+      if (data) {
+        toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
+      }
+    }, [data]);
+
+  
 
   const {
     control,
@@ -24,20 +40,6 @@ export const Login = () => {
     navigate("/forgot-password");
   }
 
-  // const onSubmit = async (data) => {
-  //   try {
-  //     const response = await axiosApi.login({
-  //       email: data.email,
-  //       password: data.password
-  //     });
-  //     Cookies.set("accessToken", response.data.access_token, { path: "/" });
-  //     navigate("/");
-  //     toast.success("Đăng nhập thành công");
-  //   } catch (error) {
-  //     const errorMessage = error.response?.data?.message;
-  //     toast.error(errorMessage ?? "Đăng nhập thất bại");
-  //   }
-  // };
 
   const onSubmit = async (data) => {
     try {
