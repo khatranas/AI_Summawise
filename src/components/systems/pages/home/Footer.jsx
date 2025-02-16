@@ -9,11 +9,11 @@ const Footer = () => {
                         <img src={logo} alt="Logo" className="w-12 h-12" />
                         <div className="ml-3">
                             <strong className="text-xl">Summawise</strong>
-                            <p className="text-sm text-gray-500">Học tập cùng AI</p>
+                            <p className="text-sm text-gray-500">Tiết kiệm hơn với AI</p>
                         </div>
                     </div>
                     <p className="mb-2"><i className="bi-globe mr-2"></i><a href="#" className="text-gray-500 hover:text-primaryColor">www.summawise.com</a></p>
-                    <p className="mb-2"><i className="bi-telephone mr-2"></i><a href="tel:0123-456-789" className="text-gray-500 hover:text-primaryColor">0123-456-789</a></p>
+                    <p className="mb-2"><i className="bi-telephone mr-2"></i><a href="tel:0123-456-789" className="text-gray-500 hover:text-primaryColor">0845089756</a></p>
                     <p><i className="bi-envelope mr-2"></i><a href="mailto:info@summawise.com" className="text-gray-500 hover:text-primaryColor">info@summawise.com</a></p>
                 </div>
 
@@ -31,13 +31,13 @@ const Footer = () => {
                     <ul className="space-y-2">
                         <li><a href="/summaryText" className="text-gray-500 hover:text-primaryColor">Tóm tắt văn bản</a></li>
                         <li><a href="#" className="text-gray-500 hover:text-primaryColor">Tạo câu hỏi trắc nghiệm</a></li>
-                        <li><a href="#" className="text-gray-500 hover:text-primaryColor">Công cụ học tập AI</a></li>
+                        <li><a href="#" className="text-gray-500 hover:text-primaryColor">Công cụ bằng AI</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h6 className="text-lg font-semibold mb-4">Nhận thông báo</h6>
-                    <p className="text-gray-500 mb-4">Cập nhật nhanh chóng các công cụ học tập AI mới nhất</p>
+                    <p className="text-gray-500 mb-4">Cập nhật nhanh chóng các thông tin mới nhất từ Summawise</p>
                 </div>
             </div>
 

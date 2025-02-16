@@ -51,6 +51,7 @@ export default function AdminLayout() {
               <strong className="text-2xl font-bold text-primaryColor">Summawise</strong>
             </div>
           </NavLink>
+
           <div className="hidden lg:flex flex-1 justify-start space-x-6 text-lg ml-16 font-sans">
             <NavLink to="/" className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-neutral-400")}>
               Trang chủ
@@ -60,17 +61,7 @@ export default function AdminLayout() {
             </NavLink>
           </div>
 
-          {!isAuthenticated ? (
-            <>
-              <NavLink to="/sign-up" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
-                Đăng kí
-              </NavLink>
-              <NavLink to="/login" className="ml-3 text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
-                Đăng nhập
-              </NavLink>
-            </>
-
-          ) : (
+          {isAuthenticated ? (
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-1 focus:outline-none">
               <Avatar sx={{ bgcolor: stringToColor(name) }}>
@@ -95,10 +86,7 @@ export default function AdminLayout() {
                 <Menu.Items className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
                   <Menu.Item>
                     {({ active }) => (
-                      <NavLink
-                        to="/info"
-                        className={`block px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
-                      >
+                      <NavLink to="/info" className={`block px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}>
                         Tài khoản của tôi
                       </NavLink>
                     )}
@@ -117,6 +105,15 @@ export default function AdminLayout() {
                 </Menu.Items>
               </Transition>
             </Menu>
+          ) : (
+            <>
+              <NavLink to="/sign-up" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+                Đăng kí
+              </NavLink>
+              <NavLink to="/login" className="ml-3 text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+                Đăng nhập
+              </NavLink>
+            </>
           )}
         </div>
       </div>

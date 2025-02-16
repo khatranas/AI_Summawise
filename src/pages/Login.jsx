@@ -2,28 +2,25 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
+import { useEffect } from "react";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
 import { axiosApi } from "../network/api/api";
-import { useGetVerifyTokenQuery } from '../network/api/authen'
-import { useEffect } from "react";
+import { useGetVerifyTokenQuery } from "../network/api/authen";
 
 export const Login = () => {
   const navigate = useNavigate();
-
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token"); 
- 
-  
-    const { data } = useGetVerifyTokenQuery(token, { skip: !token });
 
-    useEffect(() => {
-      if (data) {
-        toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
-      }
-    }, [data]);
+  // Call API to verify token
+  const { data } = useGetVerifyTokenQuery(token, { skip: !token });
 
-  
+  useEffect(() => {
+    if (data) {
+      toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
+    }
+  }, [data]);
 
   const {
     control,
@@ -38,8 +35,7 @@ export const Login = () => {
 
   const forgotPassWord = () => {
     navigate("/forgot-password");
-  }
-
+  };
 
   const onSubmit = async (data) => {
     try {
@@ -48,11 +44,11 @@ export const Login = () => {
         password: data.password
       });
 
+      console.log("🚀 ~ Logged-in user email:", response.data.user.email);
+
       Cookies.set("accessToken", response.data.access_token, { path: "/" });
-      const profileResponse = await axiosApi.getProfile({ refreshToken: response.data.refresh_token });
-      localStorage.setItem("user", JSON.stringify(profileResponse.data));
-      navigate("/");
       toast.success("Đăng nhập thành công");
+      navigate("/");
     } catch (error) {
       const errorMessage = error.response?.data?.message;
       toast.error(errorMessage ?? "Đăng nhập thất bại");
@@ -60,10 +56,11 @@ export const Login = () => {
   };
 
   return (
-    <div className="w-full px-[120px] m-auto" >
-      <div className="flex justify-center items-center ">
+    <div className="w-full px-[120px] m-auto min-h-screen flex items-center justify-center">
+      <div className="w-full p-6">
         <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-[30px]">
-          <h1 className="text-[40px] font-semibold text-gray-800">Đăng nhập</h1>
+          <h1 className="text-[40px] font-semibold text-gray-800 text-center">Đăng nhập</h1>
+
           <TextInput
             control={control}
             name="email"
@@ -86,24 +83,24 @@ export const Login = () => {
             required
             error={errors.password}
             noteMessage={errors.password?.message}
-
           />
 
-          <ButtonMUI option="primary" size="large" className="w-full !mt-[40px] !py-[13px] " type="submit">
+          <ButtonMUI option="primary" size="large" className="w-full !mt-4 !py-3" type="submit">
             Đăng nhập
           </ButtonMUI>
-          <div onClick={forgotPassWord} className="ml-auto text-right text-[14px] font-[700] text-gray-800 cursor-pointer">
-            Quên mật khẩu ?
+
+          <div onClick={forgotPassWord} className="text-right text-sm font-semibold text-gray-800 cursor-pointer">
+            Quên mật khẩu?
           </div>
-          <div className="flex items-center justify-center text-center text-[14px] mt-[24px] font-semibold m-auto">
-            <div className="text-[14px] text-gray-800">Bạn chưa có tài khoản?</div>
-            <div className="ml-[5px] text-primaryColor font-semibold cursor-pointer" onClick={() => navigate("/sign-up")}>
+
+          <div className="flex items-center justify-center text-sm font-semibold text-gray-800">
+            <span>Bạn chưa có tài khoản?</span>
+            <span className="ml-2 text-primaryColor font-semibold cursor-pointer" onClick={() => navigate("/sign-up")}>
               Đăng ký ngay
-            </div>
+            </span>
           </div>
         </form>
       </div>
-
     </div>
   );
 };

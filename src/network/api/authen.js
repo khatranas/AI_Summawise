@@ -2,7 +2,7 @@ import { api } from '../baseApi';
 
 
 const AppConfig = {
-	apiBase:  import.meta.env.VITE_API_URL,
+	apiBase: import.meta.env.VITE_API_URL,
 };
 
 export const checkoutAPI = api.injectEndpoints({

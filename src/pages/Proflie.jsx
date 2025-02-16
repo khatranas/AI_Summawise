@@ -3,43 +3,24 @@ import { Upload, message } from "antd";
 import { LoadingOutlined, PlusOutlined } from "@ant-design/icons";
 import { useForm } from "react-hook-form";
 import Button from "../common/Button";
+import { useGetProfileQuery } from "../network/api/profile";
 import { axiosApi } from "../network/api/api";
 
 export function Profile() {
-    const { register, handleSubmit, setValue } = useForm();
-    const [unit, setUnit] = useState("");
-    const [joinDate, setJoinDate] = useState("");
+    const { register, handleSubmit } = useForm();
     const [isEditable, setIsEditable] = useState(false);
     const [imageUrl, setImageUrl] = useState(null);
     const [loading, setLoading] = useState(false);
-
-    useEffect(() => {
-        const fetchProfile = async () => {
-            try {
-                const response = await axiosApi.get("/profile");
-                const data = response.data;
-                setValue("name", data.name);
-                setValue("email", data.email);
-                setValue("password", "");
-                setUnit(data.unit);
-                setJoinDate(data.joinDate);
-                setImageUrl(data.avatar);
-            } catch (error) {
-                message.error("Lỗi khi lấy thông tin hồ sơ");
-            }
-        };
-        fetchProfile();
-    }, [setValue]);
+    const { data } = useGetProfileQuery();
 
     const handleEdit = () => setIsEditable(true);
-
     const handleSave = async (data) => {
         try {
-            const response = await axiosApi.profile({
+            const response = await axiosApi.postProfile({
                 name: data.name,
-                email: data.email,
                 password: data.password,
             });
+            console.log('response', response)
             message.success("Thông tin hồ sơ đã được cập nhật!");
             setIsEditable(false);
         } catch (error) {
@@ -92,6 +73,7 @@ export function Profile() {
                                     {...register("name")}
                                     disabled={!isEditable}
                                     className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
+                                    defaultValue={data?.name}
                                 />
                             </div>
                             <div>
@@ -100,6 +82,7 @@ export function Profile() {
                                     {...register("email")}
                                     disabled={!isEditable}
                                     className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
+                                    defaultValue={data?.email}
                                 />
                             </div>
                             <div>
@@ -109,9 +92,11 @@ export function Profile() {
                                     type="password"
                                     disabled={!isEditable}
                                     className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
+                                    defaultValue={data?.password}
+
                                 />
                             </div>
-                            <div>
+                            {/* <div>
                                 <label className="font-medium text-gray-600">Đơn vị học tập/ làm việc:</label>
                                 <input
                                     type="text"
@@ -120,12 +105,12 @@ export function Profile() {
                                     disabled={!isEditable}
                                     className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
                                 />
-                            </div>
+                            </div> */}
                             <div>
                                 <label className="font-medium text-gray-600">Ngày tham gia:</label>
                                 <input
                                     type="text"
-                                    value={joinDate}
+                                    value={data?.joinDate}
                                     disabled
                                     className="border rounded-lg px-3 py-2 w-full bg-gray-200 cursor-not-allowed"
                                 />
@@ -150,7 +135,7 @@ export function Profile() {
                                     </div>
                                 )}
                             </Upload>
-                            <h4 className="text-xl font-medium text-gray-900">{register.name}</h4>
+                            <h4 className="text-xl font-medium text-gray-900">{data?.name}</h4>
                             <span className="text-[#999]">Dung lượng file tối đa 1 MB <br /> Định dạng: .JPEG, .PNG</span>
                         </div>
                     </div>
