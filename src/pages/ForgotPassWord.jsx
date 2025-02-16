@@ -27,7 +27,6 @@ export default function ForgotPassWord() {
         name: data.name
       });
       console.log('response', response)
-      Cookies.set("accessToken", response.data.access_token, { path: "/login" });
       navigate("/login");
       toast.success("Mật khẩu mới đã được gửi đến email thành công");
     } catch (error) {

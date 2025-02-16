@@ -5,6 +5,8 @@ import { useForm } from "react-hook-form";
 import Button from "../common/Button";
 import { useGetProfileQuery } from "../network/api/profile";
 import { axiosApi } from "../network/api/api";
+import { formatDate } from "../utils/format";
+import { Avatar, Box } from "@mui/material";
 
 export function Profile() {
     const { register, handleSubmit } = useForm();
@@ -58,6 +60,22 @@ export function Profile() {
         return true;
     };
 
+    const stringToColor = (string) => {
+        let hash = 0;
+        for (let i = 0; i < string.length; i++) {
+            hash = string.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        let color = "#";
+        for (let i = 0; i < 3; i++) {
+            const value = (hash >> (i * 8)) & 0xff;
+            color += ("00" + value.toString(16)).slice(-2);
+        }
+        return color;
+    };
+
+    const name = data?.name || "";
+    const firstLetter = name.charAt(0).toUpperCase();
+
     return (
         <section className="relative bg-neutral-100 py-16 min-h-screen flex justify-center items-center">
             <div className="bg-white h-[70%] p-8 w-[70%] max-w-full mt-20">
@@ -110,7 +128,7 @@ export function Profile() {
                                 <label className="font-medium text-gray-600">Ngày tham gia:</label>
                                 <input
                                     type="text"
-                                    value={data?.joinDate}
+                                    value={formatDate(data?.joinDate)}
                                     disabled
                                     className="border rounded-lg px-3 py-2 w-full bg-gray-200 cursor-not-allowed"
                                 />
@@ -118,7 +136,7 @@ export function Profile() {
                         </div>
                         <div className="h-full border-l-2 border-neutral-100 mx-8"></div>
                         <div className="flex flex-col items-center gap-3">
-                            <Upload
+                            {/* <Upload
                                 name="avatar"
                                 listType="picture-circle"
                                 className="avatar-uploader"
@@ -134,9 +152,19 @@ export function Profile() {
                                         <div style={{ marginTop: 8 }}>Chọn Ảnh</div>
                                     </div>
                                 )}
-                            </Upload>
+                            </Upload> */}
+                            <Avatar sx={{ bgcolor: stringToColor(name), width: 70, height: 70 }}>
+                                <Box>
+                                    <Avatar sx={{ bgcolor: "white", color: stringToColor(name), width: 20, height: 20, fontSize: 12 }}>
+                                        {firstLetter}
+                                    </Avatar>
+                                </Box>
+                            </Avatar>
                             <h4 className="text-xl font-medium text-gray-900">{data?.name}</h4>
-                            <span className="text-[#999]">Dung lượng file tối đa 1 MB <br /> Định dạng: .JPEG, .PNG</span>
+                            <div className="flex">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="text-[#999] w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-check"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /><path d="M15 19l2 2l4 -4" /></svg>
+                                <span className="text-[#999] ml-1">Thành viên bạc</span>
+                            </div>
                         </div>
                     </div>
                     <div className="mt-10 flex justify-end space-x-4">

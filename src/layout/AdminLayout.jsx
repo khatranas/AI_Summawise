@@ -10,18 +10,18 @@ import { Avatar, Box } from "@mui/material";
 
 export default function AdminLayout() {
   const [isAuthenticated, setIsAuthenticated] = useState(true);
-  const [cookies,  removeCookie] = useCookies(['accessToken']);
+  const [cookies, removeCookie] = useCookies(['accessToken']);
 
-  
+
   const { data } = useGetProfileQuery();
   console.log("🚀 ~ Header ~ data:", data)
 
 
   const handleLogout = () => {
     localStorage.clear();
-  
+
     if (cookies.accessToken) {
-      removeCookie('accessToken', { path: '/login' }); 
+      removeCookie('accessToken', { path: '/login' });
     }
   };
 
@@ -38,8 +38,8 @@ export default function AdminLayout() {
     return color;
   };
 
-  const name = data?.name || "U"; // Nếu không có tên, dùng "U"
-  const firstLetter = name.charAt(0).toUpperCase(); // Lấy chữ cái đầu tiên
+  const name = data?.name || "U";
+  const firstLetter = name.charAt(0).toUpperCase();
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
@@ -64,13 +64,13 @@ export default function AdminLayout() {
           {isAuthenticated ? (
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-1 focus:outline-none">
-              <Avatar sx={{ bgcolor: stringToColor(name) }}>
-      <Box>
-        <Avatar sx={{ bgcolor: "white", color: stringToColor(name) }}>
-          {firstLetter}
-        </Avatar>
-      </Box>
-    </Avatar>
+                <Avatar sx={{ bgcolor: stringToColor(name) }}>
+                  <Box>
+                    <Avatar sx={{ bgcolor: "white", color: stringToColor(name) }}>
+                      {firstLetter}
+                    </Avatar>
+                  </Box>
+                </Avatar>
                 <span>{data?.name}</span>
               </Menu.Button>
 
@@ -94,7 +94,8 @@ export default function AdminLayout() {
                   <Menu.Item>
                     {({ active }) => (
                       <button
-                        onClick={() => {handleLogout(); setIsAuthenticated(false)
+                        onClick={() => {
+                          handleLogout(); setIsAuthenticated(false)
                         }}
                         className={`block w-full text-left px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
                       >
