@@ -9,7 +9,6 @@ import ButtonMUI from "../common/Button/Button";
 export default function ForgotPassWord() {
   const navigate = useNavigate();
 
-
   const {
     control,
     handleSubmit,
@@ -27,6 +26,7 @@ export default function ForgotPassWord() {
         email: data.email,
         name: data.name
       });
+      console.log('response', response)
       Cookies.set("accessToken", response.data.access_token, { path: "/login" });
       navigate("/login");
       toast.success("Mật khẩu mới đã được gửi đến email thành công");

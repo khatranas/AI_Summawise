@@ -41,7 +41,7 @@ export default function TextSummarizer() {
 
     return (
         <div className="h-screen flex items-center justify-center bg-gray-100">
-            <div className="w-full max-w-6xl h-auto bg-white p-8 rounded-lg shadow-md">
+            <div className="w-full max-w-6xl h-auto bg-white p-8 mt-24 rounded-lg shadow-md">
                 <h1 className="text-center text-3xl font-bold text-gray-800">
                     Công cụ tóm tắt văn bản bằng AI
                 </h1>
