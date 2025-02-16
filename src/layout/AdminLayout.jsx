@@ -1,15 +1,45 @@
 import { Outlet, NavLink } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
-import { Fragment } from "react";
-import Cookies from "js-cookie"; // ✅ Import Cookies để kiểm tra đăng nhập
+import { Fragment, useState } from "react";
 import logo from "../assets/image/sumawise.png";
 import Footer from "../components/systems/pages/home/Footer";
-import { useRecoilState } from "recoil";
-import { emailAtom } from "../network/recoil/Login";
+import { useCookies } from 'react-cookie';
+import { useGetProfileQuery } from "../network/api/authen";
+import { Avatar, Box } from "@mui/material";
+
 
 export default function AdminLayout() {
-  const [email, setEmail] = useRecoilState(emailAtom);
-  const isAuthenticated = !!Cookies.get("accessToken");
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [cookies,  removeCookie] = useCookies(['accessToken']);
+
+  
+  const { data } = useGetProfileQuery();
+  console.log("🚀 ~ Header ~ data:", data)
+
+
+  const handleLogout = () => {
+    localStorage.clear();
+  
+    if (cookies.accessToken) {
+      removeCookie('accessToken', { path: '/login' }); 
+    }
+  };
+
+  const stringToColor = (string) => {
+    let hash = 0;
+    for (let i = 0; i < string.length; i++) {
+      hash = string.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    let color = "#";
+    for (let i = 0; i < 3; i++) {
+      const value = (hash >> (i * 8)) & 0xff;
+      color += ("00" + value.toString(16)).slice(-2);
+    }
+    return color;
+  };
+
+  const name = data?.name || "U"; // Nếu không có tên, dùng "U"
+  const firstLetter = name.charAt(0).toUpperCase(); // Lấy chữ cái đầu tiên
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
@@ -34,10 +64,14 @@ export default function AdminLayout() {
           {isAuthenticated ? (
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-1 focus:outline-none">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M12 19.2c-2.5 0-4.71-1.28-6-3.2c.03-2 4-3.1 6-3.1s5.97 1.1 6 3.1a7.23 7.23 0 0 1-6 3.2M12 5a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m0-3A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10c0-5.53-4.5-10-10-10" />
-                </svg>
-                <span>{email}</span>
+              <Avatar sx={{ bgcolor: stringToColor(name) }}>
+      <Box>
+        <Avatar sx={{ bgcolor: "white", color: stringToColor(name) }}>
+          {firstLetter}
+        </Avatar>
+      </Box>
+    </Avatar>
+                <span>{data?.name}</span>
               </Menu.Button>
 
               <Transition
@@ -60,10 +94,7 @@ export default function AdminLayout() {
                   <Menu.Item>
                     {({ active }) => (
                       <button
-                        onClick={() => {
-                          Cookies.remove("accessToken");
-                          setEmail("");
-                          window.location.reload();
+                        onClick={() => {handleLogout(); setIsAuthenticated(false)
                         }}
                         className={`block w-full text-left px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
                       >

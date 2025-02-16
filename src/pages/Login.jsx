@@ -1,16 +1,26 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
+import { useEffect } from "react";
 import TextInput from "../common/Input/TextInput";
 import ButtonMUI from "../common/Button/Button";
 import { axiosApi } from "../network/api/api";
-import { useRecoilState } from "recoil";
-import { emailAtom } from "../network/recoil/Login";
+import { useGetVerifyTokenQuery } from "../network/api/authen";
 
 export const Login = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useRecoilState(emailAtom)
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token"); 
+
+  // Call API to verify token
+  const { data } = useGetVerifyTokenQuery(token, { skip: !token });
+
+  useEffect(() => {
+    if (data) {
+      toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
+    }
+  }, [data]);
 
   const {
     control,
@@ -33,8 +43,9 @@ export const Login = () => {
         email: data.email,
         password: data.password
       });
-      setEmail(response.data.user.email);
-      console.log('email', email)
+
+      console.log("🚀 ~ Logged-in user email:", response.data.user.email);
+
       Cookies.set("accessToken", response.data.access_token, { path: "/" });
       toast.success("Đăng nhập thành công");
       navigate("/");
@@ -49,6 +60,7 @@ export const Login = () => {
       <div className="w-full p-6">
         <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-[30px]">
           <h1 className="text-[40px] font-semibold text-gray-800 text-center">Đăng nhập</h1>
+
           <TextInput
             control={control}
             name="email"
