@@ -1,4 +1,4 @@
-import { Outlet, NavLink } from "react-router-dom";
+import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
 import { Fragment } from "react";
 import logo from "../assets/image/sumawise.png";
@@ -9,6 +9,8 @@ import { Avatar, Box } from "@mui/material";
 
 export default function AdminLayout() {
   const [cookies, removeCookie] = useCookies(['accessToken']);
+  const navigate = useNavigate();
+
 
   const { data } = useGetProfileQuery();
   console.log("🚀 ~ Header ~ data:", data)
@@ -18,6 +20,7 @@ export default function AdminLayout() {
     if (cookies.accessToken) {
       removeCookie('accessToken', { path: '/login' });
     }
+    navigate('/login');
   };
 
   const stringToColor = (string) => {
