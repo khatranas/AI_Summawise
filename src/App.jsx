@@ -3,11 +3,11 @@ import { Home } from './pages/Home'
 import Adminlayout from './layout/AdminLayout'
 import { Route, Routes } from 'react-router-dom'
 import TextSummarizer from './pages/SumaryText'
-import { Profile } from './pages/Proflie'
 import SignUp from './pages/SignUp'
 import AuthLayout from './layout/AuthLayout'
 import ForgotPassWord from './pages/ForgotPassWord'
 import { RecoilRoot } from 'recoil'
+import Profile from './pages/Proflie'
 import { ResultSignUp } from './pages/ResultSingUp'
 
 export default function App() {
