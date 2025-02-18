@@ -4,11 +4,11 @@ import Adminlayout from './layout/AdminLayout'
 import { Route, Routes } from 'react-router-dom'
 import TextSummarizer from './pages/SumaryText'
 import SignUp from './pages/SignUp'
-import Test from './pages/Test'
 import AuthLayout from './layout/AuthLayout'
 import ForgotPassWord from './pages/ForgotPassWord'
 import { RecoilRoot } from 'recoil'
 import Profile from './pages/Proflie'
+import { ResultSignUp } from './pages/ResultSingUp'
 
 export default function App() {
   return (
@@ -23,9 +23,8 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
           <Route path="/forgot-password" element={<ForgotPassWord />} />
-
+          <Route path="/resultSingUp" element={<ResultSignUp />} />
         </Route>
-        <Route path="/test" element={<Test />} />
       </Routes>
     </RecoilRoot>
 
