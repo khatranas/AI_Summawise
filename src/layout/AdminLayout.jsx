@@ -9,7 +9,6 @@ import { Avatar, Box } from "@mui/material";
 
 
 export default function AdminLayout() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [cookies, removeCookie] = useCookies(['accessToken']);
 
 
@@ -19,7 +18,6 @@ export default function AdminLayout() {
 
   const handleLogout = () => {
     localStorage.clear();
-
     if (cookies.accessToken) {
       removeCookie('accessToken', { path: '/login' });
     }
@@ -60,8 +58,7 @@ export default function AdminLayout() {
               Tóm tắt văn bản
             </NavLink>
           </div>
-
-          {isAuthenticated ? (
+          {data?.name ? (
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-1 focus:outline-none">
                 <Avatar sx={{ bgcolor: stringToColor(name) }}>
@@ -94,9 +91,7 @@ export default function AdminLayout() {
                   <Menu.Item>
                     {({ active }) => (
                       <button
-                        onClick={() => {
-                          handleLogout(); setIsAuthenticated(false)
-                        }}
+                        onClick={handleLogout()}
                         className={`block w-full text-left px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
                       >
                         Đăng xuất
