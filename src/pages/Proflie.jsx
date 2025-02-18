@@ -1,187 +1,178 @@
-import { useState, useEffect } from "react";
-import { Upload, message } from "antd";
-import { LoadingOutlined, PlusOutlined } from "@ant-design/icons";
-import { useForm } from "react-hook-form";
-import Button from "../common/Button";
-import { useGetProfileQuery } from "../network/api/profile";
-import { axiosApi } from "../network/api/api";
-import { formatDate } from "../utils/format";
-import { Avatar, Box } from "@mui/material";
+import { useState } from "react";
+import { Calendar, Mail, Package, User, Key } from "lucide-react";
+import { useGetProfileQuery } from "../network/api/authen";
+import moment from "moment/moment";
+import Avatar from "react-avatar";
+import { useUpdatePasswordMutation } from "../network/api/profile";
+import { toast } from "react-toastify";
+import ButtonMUI from "../common/Button/Button";
 
-export function Profile() {
-    const { register, handleSubmit } = useForm();
-    const [isEditable, setIsEditable] = useState(false);
-    const [imageUrl, setImageUrl] = useState(null);
-    const [loading, setLoading] = useState(false);
-    const { data } = useGetProfileQuery();
+export default function Profile() {
+  const { data } = useGetProfileQuery();
+  const [updatePassword] = useUpdatePasswordMutation();
 
-    const handleEdit = () => setIsEditable(true);
-    const handleSave = async (data) => {
-        try {
-            const response = await axiosApi.postProfile({
-                name: data.name,
-                password: data.password,
-            });
-            console.log('response', response)
-            message.success("Thông tin hồ sơ đã được cập nhật!");
-            setIsEditable(false);
-        } catch (error) {
-            message.error("Cập nhật thất bại, vui lòng thử lại.");
-        }
-    };
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
 
-    const handleChange = (info) => {
-        if (info.file.status === "uploading") {
-            setLoading(true);
-            return;
-        }
-        if (info.file.status === "done") {
-            const newImageUrl = URL.createObjectURL(info.file.originFileObj);
-            setImageUrl(newImageUrl);
-            setLoading(false);
-            message.success("Tải ảnh lên thành công!");
-        } else if (info.file.status === "error") {
-            setLoading(false);
-            message.error("Tải ảnh lên thất bại!");
-        }
-    };
+  // Các state cho form đổi mật khẩu
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-    const beforeUpload = (file) => {
-        const isJpgOrPng = file.type === "image/jpeg" || file.type === "image/png";
-        if (!isJpgOrPng) {
-            message.error("Bạn chỉ có thể tải lên file JPG hoặc PNG!");
-            return false;
-        }
-        const isLt1M = file.size / 1024 / 1024 < 1;
-        if (!isLt1M) {
-            message.error("Dung lượng ảnh phải nhỏ hơn 1MB!");
-            return false;
-        }
-        return true;
-    };
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (newPassword !== confirmPassword) {
+      toast.error("Mật khẩu mới không khớp");
+      return;
+    }
+    try {
+      await updatePassword({ oldPassword : currentPassword, newPassword }).unwrap().then(() => {
+        toast.success("Đổi mật khẩu thành công");
+        setShowPasswordModal(false);
+        setCurrentPassword("");
+        setNewPassword("");});
+      setShowPasswordModal(false);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
+  };
 
-    const stringToColor = (string) => {
-        let hash = 0;
-        for (let i = 0; i < string.length; i++) {
-            hash = string.charCodeAt(i) + ((hash << 5) - hash);
-        }
-        let color = "#";
-        for (let i = 0; i < 3; i++) {
-            const value = (hash >> (i * 8)) & 0xff;
-            color += ("00" + value.toString(16)).slice(-2);
-        }
-        return color;
-    };
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 sm:p-8 mt-[150px]">
+      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+        <div className="relative h-48 bg-gradient-to-r from-purple-400 to-pink-500">
+          <div className="absolute -bottom-12 left-8">
+            <Avatar
+              name={data?.name || "Jane Doe"}
+              size="96"
+              round={true}
+              src={data?.profileImage || "/placeholder.svg?height=96&width=96"}
+            />
+          </div>
+        </div>
 
-    const name = data?.name || "";
-    const firstLetter = name.charAt(0).toUpperCase();
-
-    return (
-        <section className="relative bg-neutral-100 py-16 min-h-screen flex justify-center items-center">
-            <div className="bg-white h-[70%] p-8 w-[70%] max-w-full mt-20">
-                <div className="font-medium text-2xl">Hồ sơ của tôi</div>
-                <div className="text-[#555]">Quản lý thông tin hồ sơ để bảo mật tài khoản</div>
-                <hr className="mt-5 mb-10" />
-                <form onSubmit={handleSubmit(handleSave)}>
-                    <div className="grid grid-cols-[70%_auto_30%] px-28 items-center">
-                        <div className="grid grid-cols-1 gap-8">
-                            <div>
-                                <label className="font-medium text-gray-600">Tên:</label>
-                                <input
-                                    {...register("name")}
-                                    disabled={!isEditable}
-                                    className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
-                                    defaultValue={data?.name}
-                                />
-                            </div>
-                            <div>
-                                <label className="font-medium text-gray-600">Email:</label>
-                                <input
-                                    {...register("email")}
-                                    disabled={!isEditable}
-                                    className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
-                                    defaultValue={data?.email}
-                                />
-                            </div>
-                            <div>
-                                <label className="font-medium text-gray-600">Mật khẩu:</label>
-                                <input
-                                    {...register("password")}
-                                    type="password"
-                                    disabled={!isEditable}
-                                    className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
-                                    defaultValue={data?.password}
-
-                                />
-                            </div>
-                            {/* <div>
-                                <label className="font-medium text-gray-600">Đơn vị học tập/ làm việc:</label>
-                                <input
-                                    type="text"
-                                    value={unit}
-                                    onChange={(e) => setUnit(e.target.value)}
-                                    disabled={!isEditable}
-                                    className="border rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primaryColor"
-                                />
-                            </div> */}
-                            <div>
-                                <label className="font-medium text-gray-600">Ngày tham gia:</label>
-                                <input
-                                    type="text"
-                                    value={formatDate(data?.joinDate)}
-                                    disabled
-                                    className="border rounded-lg px-3 py-2 w-full bg-gray-200 cursor-not-allowed"
-                                />
-                            </div>
-                        </div>
-                        <div className="h-full border-l-2 border-neutral-100 mx-8"></div>
-                        <div className="flex flex-col items-center gap-3">
-                            {/* <Upload
-                                name="avatar"
-                                listType="picture-circle"
-                                className="avatar-uploader"
-                                showUploadList={false}
-                                beforeUpload={beforeUpload}
-                                onChange={handleChange}
-                            >
-                                {imageUrl ? (
-                                    <img src={imageUrl} alt="avatar" className="w-28 h-28 rounded-full border-4 border-primaryColor" />
-                                ) : (
-                                    <div>
-                                        {loading ? <LoadingOutlined /> : <PlusOutlined />}
-                                        <div style={{ marginTop: 8 }}>Chọn Ảnh</div>
-                                    </div>
-                                )}
-                            </Upload> */}
-                            <Avatar sx={{ bgcolor: stringToColor(name), width: 70, height: 70 }}>
-                                <Box>
-                                    <Avatar sx={{ bgcolor: "white", color: stringToColor(name), width: 20, height: 20, fontSize: 12 }}>
-                                        {firstLetter}
-                                    </Avatar>
-                                </Box>
-                            </Avatar>
-                            <h4 className="text-xl font-medium text-gray-900">{data?.name}</h4>
-                            <div className="flex">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="text-[#999] w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-check"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /><path d="M15 19l2 2l4 -4" /></svg>
-                                <span className="text-[#999] ml-1">Thành viên bạc</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="mt-10 flex justify-end space-x-4">
-                        {!isEditable ? (
-                            <Button onClick={handleEdit} className="px-4 py-2 w-auto bg-primaryColor text-white rounded-lg hover:bg-blue-600 transition">
-                                Chỉnh sửa
-                            </Button>
-                        ) : (
-                            <button type="submit" className="px-4 py-2 w-auto bg-primaryColor text-white rounded-lg hover:bg-blue-600 transition">
-                                Lưu
-                            </button>
-                        )}
-                    </div>
-                </form>
+        <div className="p-8 pt-16 sm:flex">
+          <div className="sm:w-2/3 pr-8">
+            <h1 className="text-3xl font-bold text-gray-800">
+              {data?.name || "Jane Doe"}
+            </h1>
+            <p className="text-gray-600 mt-2">Senior Software Engineer</p>
+            <p className="text-gray-500 mt-4">
+              Thích đọc sách, chơi game và nghe nhạc. Đang học về Machine Learning và AI.
+            </p>
+            <div className="mt-6 flex flex-col space-y-4 text-gray-600">
+              <div className="flex items-center">
+                <User className="w-5 h-5 mr-2" />
+                <span>{data?.name || "Jane Doe"}</span>
+              </div>
+              <div className="flex items-center">
+                <Mail className="w-5 h-5 mr-2" />
+                <span>{data?.email || "example@example.com"}</span>
+              </div>
+              <div className="flex items-center">
+                <Calendar className="w-5 h-5 mr-2" />
+                <span>
+                  {data?.joinDate ? moment(data?.joinDate).format("DD/MM/YYYY") : "N/A"}
+                </span>
+              </div>
+              <div className="flex items-center">
+                <Package className="w-5 h-5 mr-2" />
+                <span>{data?.package === "free" ? "Gói miễn phí" : "Gói Premium"}</span>
+              </div>
             </div>
-        </section>
-    );
-}
+            <div className="flex space-x-[10px] mt-[20px]">
+              <div
+                className="flex items-center p-[8px_16px] hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
+                onClick={() => setShowPasswordModal(true)}
+              >
+                <Key className="w-5 h-5 mr-2" />
+                <span className="cursor-pointer">Đổi mật khẩu</span>
+              </div>
+            </div>
+          </div>
 
-export default Profile;
+          {/* Right column: Recent activity */}
+          <div className="sm:w-1/3 mt-8 sm:mt-0">
+            <h2 className="text-xl font-semibold text-gray-800 mb-4">Hoạt động gần đây</h2>
+            <div className="space-y-4">
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="font-medium text-gray-700">Nâng cấp gói Premium</h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Giúp sử dụng nhiều chức năng hơn, được ưu tiên sử dụng không phải ở hàng chờ
+                </p>
+              </div>
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="font-medium text-gray-700">Chia sẻ</h3>
+                <p className="text-sm text-gray-600 mt-1">Chia sẻ bài quiz chủ đề</p>
+              </div>
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="font-medium text-gray-700">Hẹn giờ làm bài tập</h3>
+                <p className="text-sm text-gray-600 mt-1">
+                  Đặt lịch hẹn lúc 8h tối thứ 7 hàng tuần
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Modal Đổi mật khẩu */}
+      {showPasswordModal && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+          <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+            <h2 className="text-2xl font-semibold mb-4">Đổi mật khẩu</h2>
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  Mật khẩu hiện tại
+                </label>
+                <input
+                  type="password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  Mật khẩu mới
+                </label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  Xác nhận mật khẩu mới
+                </label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+                />
+              </div>
+              <div className="flex justify-end space-x-4">
+                <ButtonMUI
+                    option="tertiary"
+                    onClick={() => setShowPasswordModal(false)}
+                >
+                    Hủy
+                </ButtonMUI>
+                <ButtonMUI
+                    type="submit"
+                    option="primary"
+                    isLoading={false}
+                >
+                    Lưu
+                </ButtonMUI>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

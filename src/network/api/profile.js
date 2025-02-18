@@ -26,16 +26,24 @@ export const profilePostAPI = api.injectEndpoints({
         updateProfile: builder.mutation({
             query: (data) => ({
                 url: `${AppConfig.apiBase}users`,
-                method: 'POST',
+                method: 'PATCH',
                 body: data,
             }),
             invalidatesTags: ['Profile'],
+        }),
+        updatePassword: builder.mutation({
+            query: (data) => ({
+                url: `${AppConfig.apiBase}auth/change-password`,
+                method: 'PUT',
+                body: data,
+            }),
         }),
     }),
     overrideExisting: false,
 });
 
 export const {
+    useUpdatePasswordMutation,
     useUpdateProfileMutation,
 } = profilePostAPI;
 
