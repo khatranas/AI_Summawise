@@ -1,20 +1,17 @@
 import { Outlet, NavLink } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import logo from "../assets/image/sumawise.png";
 import Footer from "../components/systems/pages/home/Footer";
 import { useCookies } from 'react-cookie';
 import { useGetProfileQuery } from "../network/api/authen";
 import { Avatar, Box } from "@mui/material";
 
-
 export default function AdminLayout() {
   const [cookies, removeCookie] = useCookies(['accessToken']);
 
-
   const { data } = useGetProfileQuery();
   console.log("🚀 ~ Header ~ data:", data)
-
 
   const handleLogout = () => {
     localStorage.clear();
@@ -54,7 +51,7 @@ export default function AdminLayout() {
             <NavLink to="/" className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-neutral-400")}>
               Trang chủ
             </NavLink>
-            <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-primaryColor " : "hover:text-neutral-400")}>
+            <NavLink to="/summaryText" className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-neutral-400")}>
               Tóm tắt văn bản
             </NavLink>
           </div>
@@ -83,7 +80,10 @@ export default function AdminLayout() {
                 <Menu.Items className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
                   <Menu.Item>
                     {({ active }) => (
-                      <NavLink to="/info" className={`block px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}>
+                      <NavLink
+                        to="/info"
+                        className={`block px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
+                      >
                         Tài khoản của tôi
                       </NavLink>
                     )}
@@ -91,7 +91,7 @@ export default function AdminLayout() {
                   <Menu.Item>
                     {({ active }) => (
                       <button
-                        onClick={handleLogout()}
+                        onClick={handleLogout}
                         className={`block w-full text-left px-4 py-2 text-sm ${active ? "bg-gray-100 text-primaryColor" : ""}`}
                       >
                         Đăng xuất
@@ -103,10 +103,16 @@ export default function AdminLayout() {
             </Menu>
           ) : (
             <>
-              <NavLink to="/sign-up" className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+              <NavLink
+                to="/sign-up"
+                className="text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white"
+              >
                 Đăng kí
               </NavLink>
-              <NavLink to="/login" className="ml-3 text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white">
+              <NavLink
+                to="/login"
+                className="ml-3 text-primaryColor border border-primaryColor px-4 py-2 rounded-lg hover:bg-primaryColor hover:text-white"
+              >
                 Đăng nhập
               </NavLink>
             </>
