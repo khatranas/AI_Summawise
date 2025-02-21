@@ -15,15 +15,13 @@ export default function TextSummarizer() {
         if (!inputText.trim()) {
             alert('Vui lòng nhập văn bản để tóm tắt!');
             return;
-        }
+        } trang
 
         try {
             const response = await axiosApi.summarizeText({
                 text: inputText,
                 language: language,
             });
-            console.log('Kết quả tóm tắt:', response);
-
             setSummary(response || 'Không có kết quả tóm tắt.');
             setShowInstructions(false);
         } catch (error) {
@@ -41,7 +39,7 @@ export default function TextSummarizer() {
 
     return (
         <div className="h-screen flex items-center justify-center bg-gray-100">
-            <div className="w-full max-w-6xl h-auto bg-white p-8 mt-24 rounded-lg shadow-md">
+            <div className="w-full max-w-6xl h-auto bg-white p-8 rounded-lg shadow-md">
                 <h1 className="text-center text-3xl font-bold text-gray-800">
                     Công cụ tóm tắt văn bản bằng AI
                 </h1>
@@ -119,9 +117,9 @@ export default function TextSummarizer() {
                                         {summary ? (
                                             <ReactTypingEffect
                                                 text={summary}
-                                                speed={5} // Tốc độ gõ
-                                                eraseDelay={1000000} // Không xóa sau khi gõ xong
-                                                typingDelay={500} // Độ trễ trước khi bắt đầu gõ
+                                                speed={5}
+                                                eraseDelay={1000000}
+                                                typingDelay={500}
                                             />
                                         ) : null}
                                     </div>

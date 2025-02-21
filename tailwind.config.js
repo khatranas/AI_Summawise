@@ -7,7 +7,7 @@ module.exports = {
     extend: {
 
       fontFamily: {
-        sans: ['Be Vietnam Pro', 'sans-serif']
+        sans: ['font-serif']
       },
       colors: {
         primaryColor: '#FF6600	',

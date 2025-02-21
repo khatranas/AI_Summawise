@@ -55,7 +55,7 @@ export const SignUp = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="w-full space-y-[30px]"
         >
-          <h1 className="text-[32px] font-semibold text-gray-800">
+          <h1 className="text-[32px] text-center font-semibold text-gray-800">
             Đăng ký sử dụng miễn phí
           </h1>
           <div className="flex justify-between space-x-[20px] mt-[60px]">

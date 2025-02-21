@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { axiosApi } from "../network/api/api";
-import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import TextInput from "../common/Input/TextInput";
@@ -16,7 +15,6 @@ export default function ForgotPassWord() {
   } = useForm({
     defaultValues: {
       email: "",
-      name: ""
     }
   });
 
@@ -24,7 +22,6 @@ export default function ForgotPassWord() {
     try {
       const response = await axiosApi.forgotPassword({
         email: data.email,
-        name: data.name
       });
       console.log('response', response)
       navigate("/login");
@@ -39,31 +36,18 @@ export default function ForgotPassWord() {
     <div className="w-full px-[120px] m-auto" >
       <div className="flex justify-center items-center ">
         <form onSubmit={handleSubmit(onSubmit)} className="w-full space-y-[30px]">
-          <h1 className="text-[40px] font-semibold text-gray-800">Quên mật khẩu</h1>
-
-          <TextInput
-            control={control}
-            name="name"
-            label="Tên tài khoản"
-            className="w-full"
-            placeholder="Nhập tên tài khoản của bạn ..."
-            required
-            error={errors.name}
-            noteMessage={errors.name?.message}
-          />
-
+          <h1 className="text-[40px] text-center font-semibold text-gray-800">Quên mật khẩu</h1>
           <TextInput
             control={control}
             name="email"
             type="email"
             label="Email"
             className="w-full"
-            placeholder="Nhập email của bạn ..."
+            placeholder="Nhập email của bạn..."
             required
             error={errors.email}
             noteMessage={errors.email?.message}
           />
-
 
           <ButtonMUI option="primary" size="large" className="w-full !mt-[40px] !py-[13px] " type="submit">
             Quên mật khẩu
