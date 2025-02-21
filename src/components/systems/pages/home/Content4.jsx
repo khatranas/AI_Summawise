@@ -3,43 +3,6 @@
 import { useState, useEffect, useRef } from "react"
 import { Users, BookOpen, FileText } from "lucide-react"
 
-const StatCard = ({ icon, title, value, duration = 2000, delay = 0, inView }) => {
-    const [count, setCount] = useState(0)
-
-    useEffect(() => {
-        if (!inView) return
-
-        let start = 0
-        const end = Number.parseInt(value)
-        if (start === end) return
-
-        const timer = setTimeout(() => {
-            const interval = setInterval(() => {
-                start += 1
-                setCount(start)
-                if (start === end) clearInterval(interval)
-            }, duration / end)
-
-            return () => clearInterval(interval)
-        }, delay)
-
-        return () => clearTimeout(timer)
-    }, [value, duration, delay, inView])
-
-    return (
-        <div
-            className={`bg-white rounded-lg shadow-lg p-6 flex items-center space-x-4 transition-all duration-1000 ease-out ${inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"
-                }`}
-        >
-            <div className="bg-primary rounded-full p-3">{icon}</div>
-            <div>
-                <h3 className="text-lg font-semibold text-gray-700">{title}</h3>
-                <p className="text-3xl font-bold text-primary">{count.toLocaleString()}</p>
-            </div>
-        </div>
-    )
-}
-
 const Content4 = () => {
     const [inView, setInView] = useState(false)
     const ref = useRef(null)
@@ -54,7 +17,7 @@ const Content4 = () => {
             },
             {
                 threshold: 0.1,
-            },
+            }
         )
 
         if (ref.current) {
@@ -69,25 +32,26 @@ const Content4 = () => {
     }, [])
 
     const stats = [
-        { icon: <Users className="w-6 h-6 text-white" />, title: "Số người tham gia", value: "10000" },
-        { icon: <BookOpen className="w-6 h-6 text-white" />, title: "Số lượng tạo bộ câu hỏi ôn tập", value: "5000" },
-        { icon: <FileText className="w-6 h-6 text-white" />, title: "Số lượng người tóm tắt văn bản", value: "3000" },
+        { icon: <Users className="w-24 h-24 text-primaryColor" />, title: "Người tham gia", value: "10000" },
+        { icon: <BookOpen className="w-24 h-24 text-primaryColor" />, title: "Câu hỏi ôn tập được tạo", value: "5000" },
+        { icon: <FileText className="w-24 h-24 text-primaryColor" />, title: "Số người đánh giá", value: "1000" },
     ]
 
     return (
-        <div ref={ref} className="py-20 overflow-hidden">
-            <div className="container mx-auto px-4">
-                <h2 className="text-3xl font-bold text-center text-gray-800 mb-8 font-serif">Thống kê của chúng tôi</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={ref} className="py-32 overflow-hidden text-primaryColor">
+            <div className="container mx-auto px-4 ">
+                <div className="flex flex-col md:flex-row justify-center items-center gap-40">
                     {stats.map((stat, index) => (
-                        <StatCard
+                        <div
                             key={index}
-                            icon={stat.icon}
-                            title={stat.title}
-                            value={stat.value}
-                            delay={index * 200}
-                            inView={inView}
-                        />
+                            className="flex flex-col items-center justify-center text-center"
+                        >
+                            <div className="mb-4">
+                                {stat.icon}
+                            </div>
+                            <div className="text-7xl font-bold">{stat.value}</div>
+                            <div className="text-4xl font-bold mt-2">{stat.title}</div>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -96,4 +60,3 @@ const Content4 = () => {
 }
 
 export default Content4
-

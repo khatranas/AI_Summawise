@@ -61,6 +61,12 @@ export default function AdminLayout() {
             >
               Tóm tắt văn bản
             </NavLink>
+            <NavLink
+              to="/uploadQuestion"
+              className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-primaryColor")}
+            >
+              Tạo câu hỏi ôn tập
+            </NavLink>
           </div>
 
           {data?.name ? (
@@ -123,9 +129,7 @@ export default function AdminLayout() {
         </div>
       </div>
 
-      {/* Content Container với padding-top để tránh bị che bởi header */}
       <div className="flex flex-col flex-1 pt-20">
-        {/* Outlet sẽ chiếm phần không gian còn lại */}
         <div className="flex-grow">
           <Outlet />
         </div>

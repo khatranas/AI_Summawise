@@ -19,9 +19,14 @@ export const Banner = () => {
             </video>
             <div className="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm"></div>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <h1 className="text-white text-8xl font-bold">SUMMAWISE</h1>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-8 mt-8">
-                    <div onClick={() => navigate('/summaryText')} className="hover:border-primaryColor flex flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-20 py-16">
+                <h1 className="text-white text-8xl font-bold transition-transform duration-500 transform hover:scale-105">
+                    SUMMAWISE
+                </h1>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-8 mt-10">
+                    <div
+                        onClick={() => navigate('/summaryText')}
+                        className="flex flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-28 py-20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:border-primaryColor"
+                    >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -42,7 +47,10 @@ export const Banner = () => {
                         </svg>
                         <p className="mt-4">TÓM TẮT VĂN BẢN</p>
                     </div>
-                    <div onClick={() => navigate('/generate')} className="flex hover:border-primaryColor flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-20 py-16">
+                    <div
+                        onClick={() => navigate('/generate')}
+                        className="flex flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-28 py-20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:border-primaryColor"
+                    >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -63,7 +71,10 @@ export const Banner = () => {
                         </svg>
                         <p className="mt-4">TẠO CÂU HỎI ÔN TẬP</p>
                     </div>
-                    <div onClick={() => navigate('/login')} className="flex hover:border-primaryColor flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-20 py-16">
+                    <div
+                        onClick={() => navigate('/login')}
+                        className="flex flex-col items-center justify-center text-white text-xl font-bold text-center border border-white px-36 py-20 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:border-primaryColor"
+                    >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -85,8 +96,6 @@ export const Banner = () => {
                     </div>
                 </div>
             </div>
-
         </div>
-
     )
 }

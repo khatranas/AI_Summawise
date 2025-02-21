@@ -7,13 +7,13 @@ const Content3 = () => {
     return (
         <div className="relative reviews-section py-20">
             <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat filter blur-lg"
+                className="absolute inset-0 bg-cover bg-black opacity-70"
                 style={{ backgroundImage: `url(${backgroundImage})` }}
             ></div>
-            <div className="absolute inset-0 bg-white opacity-10"></div>
+            <div className="absolute inset-0"></div>
             <div className="relative container mx-auto px-4">
-                <div className="text-center mb-10">
-                    <h2 className="text-4xl font-bold text-white font-serif">
+                <div className="text-center mb-5">
+                    <h2 className="text-6xl font-bold text-white font-serif">
                         Người dùng nói về chúng tôi
                     </h2>
                 </div>
@@ -29,9 +29,9 @@ const Content3 = () => {
                     {reviews.map((review, index) => (
                         <div
                             key={index}
-                            className="px-4 py-20 transform transition-transform duration-300 hover:-translate-y-2"
+                            className="px-5 py-20 transform transition-transform duration-300 hover:-translate-y-2"
                         >
-                            <div className="bg-white p-8 rounded-lg shadow-lg">
+                            <div className="bg-white p-10 rounded-lg shadow-lg">
                                 <div className="flex items-center mb-4">
                                     <img
                                         src={review.image}

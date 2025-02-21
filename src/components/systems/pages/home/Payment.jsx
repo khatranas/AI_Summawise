@@ -33,7 +33,7 @@ const plans = [
 
 export default function Payment() {
     return (
-        <div className="py-20 bg-neutral-200">
+        <div className="py-20 bg-neutral-100">
             <div className="container mx-auto">
                 <h2 className="text-3xl font-bold text-center mb-12">
                     Chọn Gói Cước Cho Tài Khoản Của Bạn
