@@ -71,13 +71,16 @@ export default function AdminLayout() {
 
           {data?.name ? (
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center space-x-1 focus:outline-none">
-                <Avatar sx={{ bgcolor: stringToColor(name) }}>
+              <Menu.Button className="flex items-center space-x-1 text-neutral-400 focus:outline-none">
+                <Avatar sx={{ bgcolor: stringToColor(name), border: "1px solid #FF6600" }}>
                   <Box>
-                    <Avatar sx={{ bgcolor: "white", color: stringToColor(name) }}>{firstLetter}</Avatar>
+                    <Avatar sx={{ bgcolor: "white", border: "1px solid #FF6600", color: stringToColor(name) }}>
+                      {firstLetter}
+                    </Avatar>
                   </Box>
                 </Avatar>
-                <span>{data?.name}</span>
+                <div className=" text-primaryColor px-1">{data?.email}</div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-bar-down"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 20l0 -10" /><path d="M12 20l4 -4" /><path d="M12 20l-4 -4" /><path d="M4 4l16 0" /></svg>
               </Menu.Button>
 
               <Transition
