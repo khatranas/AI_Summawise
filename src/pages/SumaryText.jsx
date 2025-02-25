@@ -21,7 +21,7 @@ import { FileText, Upload, XCircle } from 'lucide-react';
 const LANGUAGES = [
     { value: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
     { value: 'en', label: 'English', flag: '🇬🇧' },
-    { value: 'zh', label: '中文 (Chinese)', flag: '🇨🇳' },
+    // { value: 'zh', label: '中文 (Chinese)', flag: '🇨🇳' },
     { value: 'es', label: 'Español (Spanish)', flag: '🇪🇸' },
     { value: 'fr', label: 'Français (French)', flag: '🇫🇷' },
     { value: 'de', label: 'Deutsch (German)', flag: '🇩🇪' },

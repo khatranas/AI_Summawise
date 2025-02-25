@@ -24,10 +24,10 @@ export const {
 export const profilePostAPI = api.injectEndpoints({
     endpoints: (builder) => ({
         updateProfile: builder.mutation({
-            query: (data) => ({
-                url: `${AppConfig.apiBase}users`,
+            query: ({payload,uuid}) => ({
+                url: `${AppConfig.apiBase}users/${uuid}`,
                 method: 'PATCH',
-                body: data,
+                body: payload,
             }),
             invalidatesTags: ['Profile'],
         }),

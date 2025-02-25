@@ -1,22 +1,28 @@
 import { useState } from "react";
-import { Calendar, Mail, Package, User, Key } from "lucide-react";
+import { Calendar, Mail, Package, User, Key, PaintRoller } from "lucide-react";
 import { useGetProfileQuery } from "../network/api/authen";
 import moment from "moment/moment";
 import Avatar from "react-avatar";
-import { useUpdatePasswordMutation } from "../network/api/profile";
+import { useUpdatePasswordMutation, useUpdateProfileMutation } from "../network/api/profile";
 import { toast } from "react-toastify";
 import ButtonMUI from "../common/Button/Button";
 
 export default function Profile() {
-    const { data } = useGetProfileQuery();
+    const { data,refetch } = useGetProfileQuery();
+    console.log("🚀 ~ Profile ~ data:", data)
     const [updatePassword] = useUpdatePasswordMutation();
+    const [updateProfile] = useUpdateProfileMutation();
 
     const [showPasswordModal, setShowPasswordModal] = useState(false);
-
-    // Các state cho form đổi mật khẩu
+    const [showChangeProfileModal, setShowChangeProfileModal] = useState(false);
+    // State for password change
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    // State for profile update
+    const [name, setName] = useState(data?.name || "");
+    const [description, setDescription] = useState(data?.description || "");
 
     const handlePasswordSubmit = async (e) => {
         e.preventDefault();
@@ -32,6 +38,20 @@ export default function Profile() {
                 setNewPassword("");
             });
             setShowPasswordModal(false);
+        } catch (err) {
+            toast.error(err.data.message);
+        }
+    };
+
+    const handleProfileSubmit = async (e) => {
+        e.preventDefault();
+        const payload = { name, description };
+        try {
+            await updateProfile({ payload, uuid: data?._id }).unwrap().then(() => {
+                toast.success("Cập nhật thông tin cá nhân thành công");
+                refetch();
+                setShowChangeProfileModal(false);
+            });
         } catch (err) {
             toast.error(err.data.message);
         }
@@ -53,13 +73,8 @@ export default function Profile() {
 
                 <div className="p-8 pt-16 sm:flex">
                     <div className="sm:w-2/3 pr-8">
-                        <h1 className="text-3xl font-bold text-gray-800">
-                            {data?.name || "Jane Doe"}
-                        </h1>
-                        <p className="text-gray-600 mt-2">Senior Software Engineer</p>
-                        <p className="text-gray-500 mt-4">
-                            Thích đọc sách, chơi game và nghe nhạc. Đang học về Machine Learning và AI.
-                        </p>
+                        <h1 className="text-3xl font-bold text-gray-800">{data?.name || "Jane Doe"}</h1>
+                        <p className="text-gray-500 mt-4">{data?.description || "Thích đọc sách, chơi game và nghe nhạc."}</p>
                         <div className="mt-6 flex flex-col space-y-4 text-gray-600">
                             <div className="flex items-center">
                                 <User className="w-5 h-5 mr-2" />
@@ -71,9 +86,7 @@ export default function Profile() {
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="w-5 h-5 mr-2" />
-                                <span>
-                                    {data?.joinDate ? moment(data?.joinDate).format("DD/MM/YYYY") : "N/A"}
-                                </span>
+                                <span>{data?.joinDate ? moment(data?.joinDate).format("DD/MM/YYYY") : "N/A"}</span>
                             </div>
                             <div className="flex items-center">
                                 <Package className="w-5 h-5 mr-2" />
@@ -81,10 +94,11 @@ export default function Profile() {
                             </div>
                         </div>
                         <div className="flex space-x-[10px] mt-[20px]">
-                            <div
-                                className="flex items-center p-[8px_16px] hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer"
-                                onClick={() => setShowPasswordModal(true)}
-                            >
+                            <div className="flex items-center p-[8px_16px] hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer" onClick={() => setShowChangeProfileModal(true)}>
+                                <PaintRoller className="w-5 h-5 mr-2" />
+                                <span className="cursor-pointer">Đổi tài khoản</span>
+                            </div>
+                            <div className="flex items-center p-[8px_16px] hover:bg-gray-100 rounded-lg border border-gray-200 cursor-pointer" onClick={() => setShowPasswordModal(true)}>
                                 <Key className="w-5 h-5 mr-2" />
                                 <span className="cursor-pointer">Đổi mật khẩu</span>
                             </div>
@@ -97,9 +111,7 @@ export default function Profile() {
                         <div className="space-y-4">
                             <div className="bg-gray-50 p-4 rounded-lg">
                                 <h3 className="font-medium text-gray-700">Nâng cấp gói Premium</h3>
-                                <p className="text-sm text-gray-600 mt-1">
-                                    Giúp sử dụng nhiều chức năng hơn, được ưu tiên sử dụng không phải ở hàng chờ
-                                </p>
+                                <p className="text-sm text-gray-600 mt-1">Giúp sử dụng nhiều chức năng hơn, được ưu tiên sử dụng không phải ở hàng chờ</p>
                             </div>
                             <div className="bg-gray-50 p-4 rounded-lg">
                                 <h3 className="font-medium text-gray-700">Chia sẻ</h3>
@@ -107,9 +119,7 @@ export default function Profile() {
                             </div>
                             <div className="bg-gray-50 p-4 rounded-lg">
                                 <h3 className="font-medium text-gray-700">Hẹn giờ làm bài tập</h3>
-                                <p className="text-sm text-gray-600 mt-1">
-                                    Đặt lịch hẹn lúc 8h tối thứ 7 hàng tuần
-                                </p>
+                                <p className="text-sm text-gray-600 mt-1">Đặt lịch hẹn lúc 8h tối thứ 7 hàng tuần</p>
                             </div>
                         </div>
                     </div>
@@ -123,9 +133,7 @@ export default function Profile() {
                         <h2 className="text-2xl font-semibold mb-4">Đổi mật khẩu</h2>
                         <form onSubmit={handlePasswordSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">
-                                    Mật khẩu hiện tại
-                                </label>
+                                <label className="block text-sm font-medium text-gray-700">Mật khẩu hiện tại</label>
                                 <input
                                     type="password"
                                     value={currentPassword}
@@ -134,9 +142,7 @@ export default function Profile() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">
-                                    Mật khẩu mới
-                                </label>
+                                <label className="block text-sm font-medium text-gray-700">Mật khẩu mới</label>
                                 <input
                                     type="password"
                                     value={newPassword}
@@ -145,9 +151,7 @@ export default function Profile() {
                                 />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">
-                                    Xác nhận mật khẩu mới
-                                </label>
+                                <label className="block text-sm font-medium text-gray-700">Xác nhận mật khẩu mới</label>
                                 <input
                                     type="password"
                                     value={confirmPassword}
@@ -156,17 +160,47 @@ export default function Profile() {
                                 />
                             </div>
                             <div className="flex justify-end space-x-4">
-                                <ButtonMUI
-                                    option="tertiary"
-                                    onClick={() => setShowPasswordModal(false)}
-                                >
+                                <ButtonMUI option="tertiary" onClick={() => setShowPasswordModal(false)}>
                                     Hủy
                                 </ButtonMUI>
-                                <ButtonMUI
-                                    type="submit"
-                                    option="primary"
-                                    isLoading={false}
-                                >
+                                <ButtonMUI type="submit" option="primary" isLoading={false}>
+                                    Lưu
+                                </ButtonMUI>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Đổi thông tin cá nhân */}
+            {showChangeProfileModal && (
+                <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+                    <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+                        <h2 className="text-2xl font-semibold mb-4">Cập nhật thông tin cá nhân</h2>
+                        <form onSubmit={handleProfileSubmit} className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Tên</label>
+                                <input
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Mô tả</label>
+                                <textarea
+                                    value={description}
+                                    onChange={(e) => setDescription(e.target.value)}
+                                    className="mt-1 block w-full border border-gray-300 rounded-md p-2"
+                                    rows="4"
+                                />
+                            </div>
+                            <div className="flex justify-end space-x-4">
+                                <ButtonMUI option="tertiary" onClick={() => setShowChangeProfileModal(false)}>
+                                    Hủy
+                                </ButtonMUI>
+                                <ButtonMUI type="submit" option="primary" isLoading={false}>
                                     Lưu
                                 </ButtonMUI>
                             </div>
