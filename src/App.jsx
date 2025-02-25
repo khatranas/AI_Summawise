@@ -19,7 +19,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
           <Route path="/summaryText" element={<TextSummarizer />} />
           <Route path="/info" element={<Profile />} />
-          <Route path="/uploadQuestion" element={<UploadQuestion />} />
+          <Route path="/uploadFile" element={<UploadQuestion />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />

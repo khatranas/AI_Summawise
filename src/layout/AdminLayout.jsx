@@ -61,12 +61,12 @@ export default function AdminLayout() {
             >
               Tóm tắt văn bản
             </NavLink>
-            <NavLink
-              to="/uploadQuestion"
+            {/* <NavLink
+              to="/uploadFile"
               className={({ isActive }) => (isActive ? "text-primaryColor" : "hover:text-primaryColor")}
             >
               Tạo câu hỏi ôn tập
-            </NavLink>
+            </NavLink> */}
           </div>
 
           {data?.name ? (

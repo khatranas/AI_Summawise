@@ -1,7 +1,7 @@
 import { Carousel } from 'antd'
 import React from 'react'
 import { reviews } from '../../../../data/team-data'
-import backgroundImage from "../../../../assets/img/background-1.jpg"
+import backgroundImage from "../../../../assets/image/background_login.png"
 
 const Content3 = () => {
     return (

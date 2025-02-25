@@ -34,4 +34,9 @@ export const axiosApi = {
     getProfile: async (params: { refreshToken: string }) => {
         return await axiosService.get('/users', { params });
     },
+    uploadFileText: async (formData) => {
+        return await axiosService.post('/file-process/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        });
+    },
 }
