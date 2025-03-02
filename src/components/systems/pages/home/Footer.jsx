@@ -4,6 +4,8 @@ import { Globe, Phone, Mail } from "lucide-react"
 
 const Footer = () => {
     const navigate = useNavigate()
+    const year = new Date().getFullYear();
+
     return (
         <footer className="bg-gradient-to-b from-white to-gray-100 text-gray-600">
             <div className="border-t border-primaryColor mx-auto px-16 py-12">
@@ -86,7 +88,7 @@ const Footer = () => {
 
             <div className="border-t border-primaryColor py-6">
                 <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-gray-500 text-sm">Bản quyền thuộc © Summawise 2025</p>
+                    <p className="text-gray-500 text-sm">Bản quyền thuộc &copy; Summawise {year}</p>
                     <div className="flex space-x-6 mt-4 md:mt-0">
                         {["Facebook", "Twitter", "Instagram"].map((social) => (
                             <a key={social} href="#" className="text-gray-400 hover:text-primaryColor transition-colors duration-300">

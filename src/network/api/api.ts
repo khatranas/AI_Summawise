@@ -39,4 +39,7 @@ export const axiosApi = {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
     },
+    paymentAccount: async (payload) => {
+        return await axiosService.post('/payment/create-payment-url', payload)
+    },
 }

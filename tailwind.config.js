@@ -7,7 +7,7 @@ module.exports = {
     extend: {
 
       fontFamily: {
-        sans: ['font-serif']
+        sans: ['sans-serif'],
       },
       colors: {
         primaryColor: '#FF6600	',

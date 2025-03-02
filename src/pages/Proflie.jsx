@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import ButtonMUI from "../common/Button/Button";
 
 export default function Profile() {
-    const { data,refetch } = useGetProfileQuery();
+    const { data, refetch } = useGetProfileQuery();
     console.log("🚀 ~ Profile ~ data:", data)
     const [updatePassword] = useUpdatePasswordMutation();
     const [updateProfile] = useUpdateProfileMutation();
@@ -58,7 +58,7 @@ export default function Profile() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 -mb-52 mt-40 to-indigo-100 p-4">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 mt-40 to-indigo-100 p-4">
             <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
                 <div className="relative h-48 bg-gradient-to-r from-purple-400 to-primaryColor">
                     <div className="absolute -bottom-12 left-8">
@@ -71,10 +71,10 @@ export default function Profile() {
                     </div>
                 </div>
 
-                <div className="p-8 pt-16 sm:flex">
+                <div className="p-8 py-16 sm:flex">
                     <div className="sm:w-2/3 pr-8">
                         <h1 className="text-3xl font-bold text-gray-800">{data?.name || "Jane Doe"}</h1>
-                        <p className="text-gray-500 mt-4">{data?.description || "Thích đọc sách, chơi game và nghe nhạc."}</p>
+                        <p className="text-gray-500 mt-4">{data?.description}</p>
                         <div className="mt-6 flex flex-col space-y-4 text-gray-600">
                             <div className="flex items-center">
                                 <User className="w-5 h-5 mr-2" />

@@ -161,7 +161,7 @@ export default function TextSummarizer() {
     };
 
     return (
-        <Box className="min-h-screen bg-gray-100 p-8">
+        <Box className="min-h-screen bg-gray-100 p-20">
             <Paper elevation={3} className="max-w-6xl mx-auto p-8">
                 <Typography variant="h4" align="center" gutterBottom>
                     Công cụ tóm tắt văn bản bằng AI

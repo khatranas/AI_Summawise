@@ -9,7 +9,7 @@ import ForgotPassWord from './pages/ForgotPassWord'
 import { RecoilRoot } from 'recoil'
 import Profile from './pages/Proflie'
 import { ResultSignUp } from './pages/ResultSingUp'
-import UploadQuestion from './pages/GenerateQuestions'
+import Quiz from './pages/Quiz'
 
 export default function App() {
   return (
@@ -19,7 +19,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
           <Route path="/summaryText" element={<TextSummarizer />} />
           <Route path="/info" element={<Profile />} />
-          <Route path="/uploadFile" element={<UploadQuestion />} />
+          <Route path="/quiz" element={<Quiz />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />

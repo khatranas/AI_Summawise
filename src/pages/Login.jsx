@@ -12,23 +12,23 @@ export const Login = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token")?.trim() || null;
-  
+
   // Kiểm tra token hợp lệ
   if (!token || token.length <= 5) {
     console.warn("Token không hợp lệ");
   }
-  
+
   const { data } = useGetVerifyTokenQuery(
     { token },
     { skip: !token || token.length <= 5 }
   );
-  
+
   useEffect(() => {
     if (data) {
       toast.success("Xác nhận tài khoản thành công, mời tiếp tục sử dụng SummaWise!");
     }
   }, [data]);
-  
+
   const {
     control,
     handleSubmit,
@@ -50,9 +50,6 @@ export const Login = () => {
         email: data.email,
         password: data.password
       });
-
-      console.log("🚀 ~ Logged-in user email:", response.data.user.email);
-
       Cookies.set("accessToken", response.data.access_token, { path: "/" });
       toast.success("Đăng nhập thành công");
       navigate("/");
