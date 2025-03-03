@@ -39,7 +39,19 @@ export const axiosApi = {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
     },
+    uploadImgText: async (formData) => {
+        return await axiosService.post('/file-process/ocr', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        });
+    },
     paymentAccount: async (payload) => {
         return await axiosService.post('/payment/create-payment-url', payload)
     },
+    paymentAuthentic: async (payload) => {
+        return await axiosService.post('/payment/vnpay-callback', payload)
+    },
+    paymentHistory: async (_id) => {
+        return await axiosService.get(`/payment/history/${_id}`)
+    },
+
 }

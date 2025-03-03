@@ -133,28 +133,44 @@ export default function TextSummarizer() {
         return fileContent ? (fileContent.match(/[^\s\d\p{P}]+/gu) || []).length : 0;
     }, [fileContent]);
 
+    // Kiểm tra loại file hợp lệ
+    const allowedDocs = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+    const allowedImages = ["image/png", "image/jpeg", "image/jpg"];
+
+    // Hàm tạo FormData
+    const createFormData = (file, fieldName) => {
+        const formData = new FormData();
+        formData.append(fieldName, file);
+        formData.append("filename", file.name);
+        return formData;
+    };
+
     const handleFileUpload = async (event) => {
-        const file = event.target.files && event.target.files[0];
+        const file = event.target.files?.[0];
         if (!file) return;
 
-        if (!["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(file.type)) {
-            toast.warning("Chỉ chấp nhận file PDF hoặc DOC");
+        const isDoc = allowedDocs.includes(file.type);
+        const isImage = allowedImages.includes(file.type);
+        if (!isDoc && !isImage) {
+            toast.warning("Chỉ chấp nhận file PDF, DOC hoặc hình ảnh (PNG, JPG)");
             return;
         }
-
         setFileName(file.name);
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("filename", file.name);
-
         try {
-            const response = await axiosApi.uploadFileText(formData);
-            if (response) {
-                setFileContent(response.text);
-                toast.success('Chuyển đổi file thành văn bản thành công!');
+            const formData = createFormData(file, isDoc ? "file" : "image");
+            const response = isDoc
+                ? await axiosApi.uploadFileText(formData)
+                : await axiosApi.uploadImgText(formData);
+
+            if (response?.success) {
+                setFileContent(response.text || "");
+                toast.success(`Tải ${isDoc ? "file" : "hình ảnh"} lên thành công!`);
+            } else {
+                setFileContent(response.text || "");
+                toast.warning("Không thể trích xuất văn bản từ file.");
             }
         } catch (error) {
-            setFileContent('')
+            setFileContent("");
             console.error("Lỗi tải file:", error);
             toast.error("Không thể tải file. Vui lòng thử lại!");
         }
@@ -190,14 +206,14 @@ export default function TextSummarizer() {
                                         <p className="text-sm text-gray-500">
                                             <span className="font-semibold">Nhấn để tải lên</span> hoặc kéo và thả
                                         </p>
-                                        <p className="text-xs text-gray-500">Tập tin PDF hoặc DOC</p>
+                                        <p className="text-xs text-gray-500">Tập tin PDF, DOC hoặc hình ảnh (PNG, JPG, JPEG)</p>
                                     </div>
                                     <input
                                         id="dropzone-file"
                                         type="file"
                                         className="hidden"
                                         onChange={handleFileUpload}
-                                        accept=".pdf,.doc,.docx"
+                                        accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
                                     />
                                 </label>
                                 {fileName && (

@@ -1,16 +1,55 @@
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef } from "react";
 // import logo from "../assets/image/sumawise.png";
 import Footer from "../components/systems/pages/home/Footer";
 import { useCookies } from 'react-cookie';
 import { useGetProfileQuery } from "../network/api/authen";
 import { Avatar } from "@mui/material";
+import { toast } from "react-toastify";
+import { axiosApi } from "../network/api/api";
 
 export default function AdminLayout() {
   const [cookies, removeCookie] = useCookies(['accessToken']);
   const navigate = useNavigate();
   const { data } = useGetProfileQuery();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const hasCheckedPayment = useRef(false);
+
+  useEffect(() => {
+    const vnpTxnRef = searchParams.get("vnp_TxnRef");
+    const vnpSecureHash = searchParams.get("vnp_SecureHash");
+    const vnpAmount = searchParams.get("vnp_Amount");
+    const vnpOrderInfo = searchParams.get("vnp_OrderInfo");
+
+    if (vnpTxnRef && !hasCheckedPayment.current) {
+      hasCheckedPayment.current = true;
+      checkPaymentStatus({
+        vnp_TxnRef: vnpTxnRef,
+        vnp_ResponseCode: "00",
+        vnp_SecureHash: vnpSecureHash,
+        vnp_Amount: vnpAmount,
+        vnp_OrderInfo: vnpOrderInfo,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  const checkPaymentStatus = async (params) => {
+    try {
+      const response = await axiosApi.paymentAuthentic(params);
+      if (response?.success === true) {
+        toast.success("Thanh toán thành công");
+        setSearchParams({});
+        navigate("/")
+      } else {
+        toast.error("Thanh toán thất bại.");
+        navigate("/")
+      }
+    } catch {
+      toast.error("Đã xảy ra lỗi khi kiểm tra thanh toán.");
+    }
+  };
 
   const handleLogout = () => {
     localStorage.clear();
@@ -47,14 +86,48 @@ export default function AdminLayout() {
             </NavLink>
           </nav>
 
-          {/* User Profile & Auth */}
           {data?.name ? (
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-2 text-gray-700 hover:text-primaryColor transition">
-                {/* Avatar */}
-                <Avatar sx={{ bgcolor: "#FF6600", width: 40, height: 40, fontSize: "1.1rem" }}>
-                  {firstLetter}
-                </Avatar>
+                {data?.package == "premium" ? (
+                  <div className="relative inline-block">
+                    <Avatar
+                      sx={{
+                        bgcolor: "#FF6600",
+                        width: 50,
+                        height: 50,
+                        fontSize: "1.2rem",
+                        border: "3px solid gold",
+                      }}
+                    >
+                      {firstLetter}
+                    </Avatar>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="gold"
+                      className="absolute bottom-1 right-1 translate-x-1/4 translate-y-1/4 bg-white rounded-full p-0.5 shadow-md"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" />
+                    </svg>
+                  </div>
+                ) :
+                  (
+                    <Avatar
+                      sx={{
+                        bgcolor: "#FF6600",
+                        width: 50,
+                        height: 50,
+                        fontSize: "1.2rem",
+                        border: "3px solid gold",
+                      }}
+                    >
+                      {firstLetter}
+                    </Avatar>
+                  )}
                 <span className="font-semibold">{data?.email}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" className="-mt-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 20l-4-4h8l-4 4z" />

@@ -39,6 +39,11 @@ export default function Payment() {
     const navigate = useNavigate();
 
     const onSubmit = async (amount) => {
+        if (!data?._id) {
+            toast.error("Bạn phải đăng nhập tài khoản!");
+            return;
+        }
+
         if (amount === 0) {
             navigate("/sign-up");
             return;
@@ -47,17 +52,18 @@ export default function Payment() {
         try {
             const response = await axiosApi.paymentAccount({
                 amount,
-                orderInfo: data._id,
+                userId: data._id,
             });
+
             if (response?.paymentUrl) {
                 window.location.href = response.paymentUrl;
-                toast.success("Nâng cấp tài khoản thành công!");
             }
         } catch (error) {
             const errorMessage = error.response?.data?.message;
             toast.error(errorMessage ?? "Nâng cấp tài khoản thất bại, vui lòng thử lại.");
         }
     };
+
 
     return (
         <div className="py-20 bg-neutral-100">

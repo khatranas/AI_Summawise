@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Calendar, Mail, Package, User, Key, PaintRoller } from "lucide-react";
+import { Calendar, Mail, Package, User, Key, PaintRoller, CheckCircle, Clock, X } from "lucide-react";
 import { useGetProfileQuery } from "../network/api/authen";
 import moment from "moment/moment";
 import Avatar from "react-avatar";
 import { useUpdatePasswordMutation, useUpdateProfileMutation } from "../network/api/profile";
 import { toast } from "react-toastify";
 import ButtonMUI from "../common/Button/Button";
+import { axiosApi } from "../network/api/api";
 
 export default function Profile() {
     const { data, refetch } = useGetProfileQuery();
@@ -23,6 +24,10 @@ export default function Profile() {
     // State for profile update
     const [name, setName] = useState(data?.name || "");
     const [description, setDescription] = useState(data?.description || "");
+
+    // State for seen payment history
+    const [showHistoryModal, setShowHistoryModal] = useState(false);
+    const [history, setHistory] = useState([]);
 
     const handlePasswordSubmit = async (e) => {
         e.preventDefault();
@@ -57,8 +62,21 @@ export default function Profile() {
         }
     };
 
+    const handleHistory = async (_id) => {
+        setShowHistoryModal(true);
+        try {
+            const response = await axiosApi.paymentHistory(_id);
+            if (response) {
+                setHistory(response);
+            }
+        } catch {
+            toast.error("Đã xảy ra lỗi, hãy thử lại!");
+        }
+    };
+
+
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 mt-40 to-indigo-100 p-4">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 mt-20 to-indigo-100 p-4">
             <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
                 <div className="relative h-48 bg-gradient-to-r from-purple-400 to-primaryColor">
                     <div className="absolute -bottom-12 left-8">
@@ -105,12 +123,16 @@ export default function Profile() {
                         </div>
                     </div>
 
-                    {/* Right column: Recent activity */}
                     <div className="sm:w-1/3 mt-8 sm:mt-0">
                         <h2 className="text-xl font-semibold text-gray-800 mb-4">Hoạt động gần đây</h2>
                         <div className="space-y-4">
+                            <button
+                                onClick={() => handleHistory(data?._id)}
+                                className="p-4 w-full text-left text-gray-600 bg-gray-50 hover:bg-primaryColor hover:text-white transition rounded-lg font-medium shadow-md"
+                            >
+                                Xem lịch sử thanh toán
+                            </button>
                             <div className="bg-gray-50 p-4 rounded-lg">
-                                <h3 className="font-medium text-gray-700">Nâng cấp gói Premium</h3>
                                 <p className="text-sm text-gray-600 mt-1">Giúp sử dụng nhiều chức năng hơn, được ưu tiên sử dụng không phải ở hàng chờ</p>
                             </div>
                             <div className="bg-gray-50 p-4 rounded-lg">
@@ -205,6 +227,62 @@ export default function Profile() {
                                 </ButtonMUI>
                             </div>
                         </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Lịch sử thanh toán */}
+            {showHistoryModal && (
+                <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+                    <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl p-6">
+                        <div className="flex justify-between items-center mb-6">
+                            <h2 className="text-2xl font-semibold">Lịch sử thanh toán</h2>
+                            <button onClick={() => setShowHistoryModal(false)} className="text-gray-600 hover:text-red-600">
+                                <X className="w-6 h-6" />
+                            </button>
+                        </div>
+                        {history.length > 0 ? (
+                            <div className="overflow-x-auto">
+                                <table className="w-full border-collapse">
+                                    <thead>
+                                        <tr className="bg-gray-100 text-gray-700 text-left">
+                                            <th className="p-3">Mã đơn</th>
+                                            <th className="p-3">Số tiền</th>
+                                            <th className="p-3">Trạng thái</th>
+                                            <th className="p-3">Ngày tạo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {history.map((order) => (
+                                            <tr key={order.orderId} className="border-b hover:bg-gray-50">
+                                                <td className="p-3 text-gray-700 font-medium">{order.orderId}</td>
+                                                <td className="p-3 text-blue-600 font-semibold">
+                                                    {order.amount.toLocaleString()} Vnđ
+                                                </td>
+                                                <td className="p-3 flex items-center space-x-2">
+                                                    {order.status === "completed" ? (
+                                                        <span className="flex items-center text-green font-medium">
+                                                            <CheckCircle className="w-5 h-5 mr-1" />
+                                                            Thành công
+                                                        </span>
+                                                    ) : (
+                                                        <span className="flex items-center text-red font-medium">
+                                                            <Clock className="w-5 h-5 mr-1" />
+                                                            Thất bại
+                                                        </span>
+                                                    )}
+                                                </td>
+                                                <td className="p-3 text-gray-600">
+                                                    {moment(order.createdAt).format("DD/MM/YYYY HH:mm")}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : (
+                            <p className="text-center text-gray-500">Không có lịch sử thanh toán.</p>
+                        )}
                     </div>
                 </div>
             )}
