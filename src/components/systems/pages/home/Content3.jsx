@@ -1,5 +1,4 @@
 import { Carousel } from 'antd'
-import React from 'react'
 import { reviews } from '../../../../data/team-data'
 import backgroundImage from "../../../../assets/image/background_login.png"
 
@@ -44,7 +43,7 @@ const Content3 = () => {
                                         </h4>
                                     </div>
                                 </div>
-                                <p className="text-gray-700">"{review.review}"</p>
+                                <p className="text-gray-700">{review.review}</p>
                                 <div className="mt-4 text-yellow-500">
                                     {"★".repeat(review.rating) + "☆".repeat(5 - review.rating)}
                                 </div>

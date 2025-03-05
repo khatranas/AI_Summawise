@@ -1,9 +1,8 @@
-import React from 'react'
 import bg from '../../../../assets/img/bg.webp'
 
 export const Content1 = () => {
     return (
-        <div className="flex flex-col md:flex-row items-center gap-10 p-20 px-36 font-serif bg-white">
+        <div className="flex flex-col md:flex-row items-center gap-10 p-20 px-36 bg-white">
             <div className="p-10 flex-1 text-center italic">
                 <h2 className="text-7xl font-bold text-primaryColor">Về Chúng Tôi</h2>
                 <ul className="mt-10 text-xl text-left leading-relaxed text-gray-700 list-disc ml-6 space-y-4">

@@ -53,5 +53,10 @@ export const axiosApi = {
     paymentHistory: async (_id) => {
         return await axiosService.get(`/payment/history/${_id}`)
     },
-
+    generateQuiz: async (payload: any) => {
+        return await axiosService.post('/quiz/generate', payload, {
+            headers: { 'Content-Type': 'application/json' },
+            timeout: 30000
+        });
+    }
 }

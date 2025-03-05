@@ -1,19 +1,17 @@
-import React from 'react'
 import featuresData from '../../../../data/features-data'
-import { Card, Typography } from 'antd'
 
 export const Content2 = () => {
     return (
-        <div className="bg-neutral-200 p-20">
-            <div className="container mx-auto grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="bg-neutral-100 py-20 px-6">
+            <div className="container mx-auto grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {featuresData.map(({ title, description, icon }) => (
                     <div
                         key={title}
-                        className="shadow-md p-10 transform transition-transform duration-300 hover:-translate-y-2 bg-white hover:border hover:border-primaryColor rounded-lg text-center"
+                        className="shadow-lg p-8 bg-white rounded-xl text-center transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl border border-transparent hover:border-primaryColor"
                     >
-                        <img src={icon} alt={title} className=" w-20 h-20 mb-5 mx-auto" />
-                        <div className="text-2xl font-bold mb-5">{title}</div>
-                        <div>{description}</div>
+                        <img src={icon} alt={title} className="w-16 h-16 mb-4 mx-auto" />
+                        <h3 className="text-xl font-bold text-gray-800 mb-3">{title}</h3>
+                        <p className="text-gray-600">{description}</p>
                     </div>
                 ))}
             </div>
