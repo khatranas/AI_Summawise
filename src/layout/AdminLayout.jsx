@@ -1,4 +1,4 @@
-import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router-dom";
+import { Outlet, NavLink, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
 import { Fragment, useEffect, useRef } from "react";
 // import logo from "../assets/image/sumawise.png";
@@ -15,6 +15,7 @@ export default function AdminLayout() {
   const { data } = useGetProfileQuery();
   const [searchParams, setSearchParams] = useSearchParams();
   const hasCheckedPayment = useRef(false);
+  const location = useLocation();
 
   useEffect(() => {
     const vnpTxnRef = searchParams.get("vnp_TxnRef");
@@ -75,15 +76,40 @@ export default function AdminLayout() {
 
           {/* Navigation Links */}
           <nav className="hidden lg:flex space-x-8 text-lg font-semibold text-black">
-            <NavLink to="/" className="hover:text-primaryColor transition duration-300">
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+              }
+            >
               Trang chủ
             </NavLink>
-            <NavLink to="/summaryText" className="hover:text-primaryColor transition duration-300">
+            <NavLink
+              to="/summaryText"
+              className={({ isActive }) =>
+                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+              }
+            >
               Tóm tắt văn bản
             </NavLink>
-            <NavLink to="/quiz" className="hover:text-primaryColor transition duration-300">
+            <NavLink
+              to="/quiz"
+              className={({ isActive }) =>
+                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+              }
+            >
               Tạo câu hỏi ôn tập
             </NavLink>
+            {location.pathname === "/info" && (
+              <NavLink
+                to="/info"
+                className={({ isActive }) =>
+                  isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+                }
+              >
+                Tài khoản của tôi
+              </NavLink>
+            )}
           </nav>
 
           {data?.name ? (
@@ -168,13 +194,13 @@ export default function AdminLayout() {
             <div className="flex space-x-4">
               <NavLink
                 to="/sign-up"
-                className="px-5 py-2 rounded-lg border border-primaryColor text-primaryColor font-semibold hover:bg-primaryColor hover:text-white transition duration-300"
+                className="px-5 py-2 rounded-lg text-primaryColor font-semibold hover:bg-primaryColor hover:text-white transition duration-300"
               >
                 Đăng ký
               </NavLink>
               <NavLink
                 to="/login"
-                className="px-5 py-2 rounded-lg bg-primaryColor text-white font-semibold hover:bg-orange-600 transition duration-300"
+                className="px-5 py-2 rounded-lg bg-primaryColor text-white font-semibold"
               >
                 Đăng nhập
               </NavLink>

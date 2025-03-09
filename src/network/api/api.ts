@@ -58,5 +58,8 @@ export const axiosApi = {
             headers: { 'Content-Type': 'application/json' },
             timeout: 30000
         });
-    }
+    },
+    pricingGet: async () => {
+        return await axiosService.get(`/pricing`)
+    },
 }

@@ -1,8 +1,20 @@
 import Video from "../../../../assets/video/video.mp4";
 import { useNavigate } from "react-router-dom";
+import { useGetProfileQuery } from "../../../../network/api/authen";
+import { useCookies } from "react-cookie";
 
 export const Banner = () => {
     const navigate = useNavigate();
+    const { data } = useGetProfileQuery();
+    const [cookies, removeCookie] = useCookies(['accessToken']);
+
+    const handleLogout = () => {
+        localStorage.clear();
+        if (cookies.accessToken) {
+            removeCookie('accessToken', { path: '/' });
+        }
+        navigate('/login');
+    };
 
     return (
         <div className="relative w-full h-screen overflow-hidden flex items-center justify-center">
@@ -73,28 +85,50 @@ export const Banner = () => {
                         <p className="mt-4 text-xl font-semibold">TẠO CÂU HỎI ÔN TẬP</p>
                     </div>
 
-                    <div
-                        onClick={() => navigate("/login")}
-                        className="group flex flex-col items-center justify-center bg-white/10 border border-white/30 rounded-lg p-16 transition-all duration-300 hover:bg-primary hover:scale-105 hover:shadow-xl cursor-pointer"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="60"
-                            height="60"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="text-white group-hover:text-white transition-colors duration-300"
+                    {!data?.email ? (
+                        <div
+                            onClick={() => navigate("/login")}
+                            className="group flex flex-col items-center justify-center bg-white/10 border border-white/30 rounded-lg p-16 transition-all duration-300 hover:bg-primary hover:scale-105 hover:shadow-xl cursor-pointer"
                         >
-                            <path d="M9 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
-                            <path d="M3 12h13l-3 -3" />
-                            <path d="M13 15l3 -3" />
-                        </svg>
-                        <p className="mt-4 text-xl font-semibold">ĐĂNG NHẬP</p>
-                    </div>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="60"
+                                height="60"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white group-hover:text-white transition-colors duration-300"
+                            >
+                                <path d="M9 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+                                <path d="M3 12h13l-3 -3" />
+                                <path d="M13 15l3 -3" />
+                            </svg>
+                            <p className="mt-4 text-xl font-semibold">ĐĂNG NHẬP</p>
+                        </div>) : (<div
+                            onClick={handleLogout}
+                            className="group flex flex-col items-center justify-center bg-white/10 border border-white/30 rounded-lg p-16 transition-all duration-300 hover:bg-primary hover:scale-105 hover:shadow-xl cursor-pointer"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="60"
+                                height="60"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                className="text-white group-hover:text-white transition-colors duration-300"
+                            >
+                                <path d="M9 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2" />
+                                <path d="M3 12h13l-3 -3" />
+                                <path d="M13 15l3 -3" />
+                            </svg>
+                            <p className="mt-4 text-xl font-semibold">ĐĂNG XUẤT</p>
+                        </div>)}
                 </div>
             </div>
         </div>

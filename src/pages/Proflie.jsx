@@ -10,7 +10,6 @@ import { axiosApi } from "../network/api/api";
 
 export default function Profile() {
     const { data, refetch } = useGetProfileQuery();
-    console.log("🚀 ~ Profile ~ data:", data)
     const [updatePassword] = useUpdatePasswordMutation();
     const [updateProfile] = useUpdateProfileMutation();
 
@@ -73,7 +72,6 @@ export default function Profile() {
             toast.error("Đã xảy ra lỗi, hãy thử lại!");
         }
     };
-
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 mt-20 to-indigo-100 p-4">
@@ -250,6 +248,7 @@ export default function Profile() {
                                             <th className="p-3">Số tiền</th>
                                             <th className="p-3">Trạng thái</th>
                                             <th className="p-3">Ngày tạo</th>
+                                            <th className="p-3">Ngày hết hạn</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -274,6 +273,9 @@ export default function Profile() {
                                                 </td>
                                                 <td className="p-3 text-gray-600">
                                                     {moment(order.createdAt).format("DD/MM/YYYY HH:mm")}
+                                                </td>
+                                                <td className="p-3 text-gray-600">
+                                                    {order.completedAt ? moment(order.completedAt).add(1, 'year').format("DD/MM/YYYY HH:mm") : "--/--"}
                                                 </td>
                                             </tr>
                                         ))}

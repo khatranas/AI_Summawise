@@ -1,46 +1,61 @@
-import { Check } from "lucide-react";
 import { axiosApi } from "../../../../network/api/api";
 import { useGetProfileQuery } from "../../../../network/api/authen";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-
-const plans = [
-    {
-        name: "Explorer", // Thay cho Free
-        price: "0 VND",
-        features: [
-            "Tóm tắt văn bản",
-            "Tóm tắt 10 bài/ngày",
-            "Tạo 1 bộ câu hỏi",
-        ],
-    },
-    {
-        name: "Elite", // Thay cho Vip
-        price: "299.999 VND",
-        features: [
-            "Tóm tắt không giới hạn",
-            "Tạo bộ câu hỏi không giới hạn",
-            "Hỗ trợ ưu tiên",
-        ],
-    },
-    {
-        name: "Enterprise Plus", // Thay cho Doanh nghiệp
-        price: "699.999 VND",
-        features: [
-            "Tích hợp tùy chỉnh",
-            "Quản lý tài khoản chuyên dụng",
-            "Hỗ trợ qua điện thoại 24/7",
-        ],
-    },
-];
+import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 
 export default function Payment() {
     const { data } = useGetProfileQuery();
     const navigate = useNavigate();
+    const [plans, setPlans] = useState([]);
+
+    useEffect(() => {
+        getPricingPayment();
+    }, []);
+
+    const getPricingPayment = async () => {
+        try {
+            const response = await axiosApi.pricingGet();
+            if (response && Array.isArray(response)) {
+                const plansWithFeatures = response.map((plan) => {
+                    let features = [];
+                    if (plan.name === "Explorer") {
+                        features = [
+                            "Tóm tắt văn bản",
+                            "Tóm tắt 10 bài/ngày",
+                            "Tạo 1 bộ câu hỏi",
+                        ];
+                    } else if (plan.name === "Elite") {
+                        features = [
+                            "Tóm tắt không giới hạn",
+                            "Tạo bộ câu hỏi không giới hạn",
+                            "Hỗ trợ ưu tiên",
+                        ];
+                    } else if (plan.name === "Enterprise Plus") {
+                        features = [
+                            "Tích hợp tùy chỉnh",
+                            "Quản lý tài khoản chuyên dụng",
+                            "Hỗ trợ qua điện thoại 24/7",
+                        ];
+                    }
+                    return { ...plan, features };
+                });
+                setPlans(plansWithFeatures);
+            }
+        } catch (error) {
+            const errorMessage = error.response?.data?.message || "Lỗi tải dữ liệu";
+            toast.error(errorMessage);
+        }
+    };
 
     const onSubmit = async (amount) => {
         if (!data?._id) {
             toast.error("Bạn phải đăng nhập tài khoản!");
+            return;
+        }
+        if (data?.package !== "free") {
+            toast.error("Bạn đã có gói dịch vụ. Không thể mua thêm.");
             return;
         }
 
@@ -64,7 +79,6 @@ export default function Payment() {
         }
     };
 
-
     return (
         <div className="py-20 bg-neutral-100">
             <div className="container mx-auto">
@@ -73,10 +87,7 @@ export default function Payment() {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {plans.map((plan, index) => {
-                        const amount =
-                            plan.price !== "Tùy chỉnh"
-                                ? parseInt(plan.price.replace(/\D/g, ""), 10)
-                                : 0;
+                        const amount = plan.price;
 
                         return (
                             <div
@@ -85,7 +96,7 @@ export default function Payment() {
                             >
                                 <h3 className="text-2xl font-bold mb-4">{plan.name}</h3>
                                 <p className="text-4xl font-bold mb-6">
-                                    {plan.price}
+                                    {plan.price.toLocaleString()} VND
                                     <span className="text-sm font-normal text-gray-500">
                                         /tháng
                                     </span>
