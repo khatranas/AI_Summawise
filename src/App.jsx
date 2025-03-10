@@ -10,6 +10,7 @@ import { RecoilRoot } from 'recoil'
 import Profile from './pages/Proflie'
 import { ResultSignUp } from './pages/ResultSingUp'
 import Quiz from './pages/Quiz'
+import { ResultQuiz } from './pages/ResultQuiz'
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
           <Route path="/summaryText" element={<TextSummarizer />} />
           <Route path="/info" element={<Profile />} />
           <Route path="/quiz" element={<Quiz />} />
-          {/* <Route path="/paymentHistory" element={<PaymentHistory />} /> */}
+          <Route path="/result" element={<ResultQuiz />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />

@@ -11,12 +11,18 @@ import {
     Select,
     MenuItem,
     Paper,
-    CardContent
+    CardContent,
+    Slider,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle
 } from '@mui/material';
 import ReactTypingEffect from 'react-typing-effect';
 import { axiosApi } from '../network/api/api';
 import TextArea from '../common/Input/CustomTextArea';
-import { FileText, Upload, XCircle } from 'lucide-react';
+import { FileText, Upload, XCircle, Mic } from 'lucide-react';
 
 const LANGUAGES = [
     { value: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
@@ -51,12 +57,20 @@ const TEXT_LIMITS = {
     }
 };
 
+const VOICES = [
+    'alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'
+];
+
 export default function TextSummarizer() {
     const [summary, setSummary] = useState('');
     const [showInstructions, setShowInstructions] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
     const [fileName, setFileName] = useState("");
     const [fileContent, setFileContent] = useState("");
+    const [voice, setVoice] = useState('nova');
+    const [speed, setSpeed] = useState(1);
+    const [audioUrl, setAudioUrl] = useState('');
+    const [openDialog, setOpenDialog] = useState(false);
 
     const { control, handleSubmit, watch } = useForm({
         defaultValues: {
@@ -122,7 +136,8 @@ export default function TextSummarizer() {
         setSummary('');
         setShowInstructions(true);
         setFileName('');
-        setFileContent('')
+        setFileContent('');
+        setAudioUrl('');
     }
 
     const summaryWordCount = useMemo(() => {
@@ -176,9 +191,44 @@ export default function TextSummarizer() {
         }
     };
 
+    const handleReadText = async () => {
+        try {
+            const response = await axiosApi.readText({
+                text: summary,
+                voice: voice,
+                model: "tts-1",
+                format: "mp3",
+                speed: speed,
+                fileName: `${fileName || 'my-speech-file'}.mp3`
+            });
+            if (response && response.audioUrl) {
+                setAudioUrl(response.audioUrl);
+                toast.success('Tạo giọng đọc thành công!');
+            } else {
+                toast.error('Đã xảy ra lỗi. Vui lòng thử lại!');
+            }
+        } catch (error) {
+            console.error('Lỗi:', error);
+            toast.error('Đã xảy ra lỗi. Vui lòng thử lại!');
+        }
+    };
+
+    const handleOpenDialog = () => {
+        setOpenDialog(true);
+    };
+
+    const handleCloseDialog = () => {
+        setOpenDialog(false);
+    };
+
+    const handleConfirmReadText = () => {
+        handleReadText();
+        handleCloseDialog();
+    };
+
     return (
-        <Box className="min-h-screen bg-gray-100 p-20">
-            <Paper elevation={3} className="max-w-6xl mx-auto p-8">
+        <Box className="min-h-screen bg-gray-100 p-8">
+            <Paper elevation={3} className="max-w-8xl mx-auto p-8">
                 <Typography variant="h4" align="center" gutterBottom>
                     Công cụ tóm tắt văn bản bằng AI
                 </Typography>
@@ -188,7 +238,7 @@ export default function TextSummarizer() {
                 </Typography>
 
                 <form onSubmit={handleSubmit(handleSummarize)}>
-                    <Box className="grid grid-cols-1 md:grid-cols-[65%_35%] gap-6 mt-6">
+                    <Box className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                         <Box>
                             <div className="flex justify-between items-center w-full mb-4 text-primaryColor">
                                 <div className="font-serif font-semibold">Văn bản nguồn</div>
@@ -325,7 +375,6 @@ export default function TextSummarizer() {
                                     <Button
                                         type="submit"
                                         variant="contained"
-                                        // disabled={!content || !fileContent}
                                         startIcon={isLoading ? <CircularProgress size={20} /> : null}
                                         sx={{ whiteSpace: 'nowrap', flexShrink: 0, minWidth: 130, maxHeight: 55 }}
                                     >
@@ -334,42 +383,155 @@ export default function TextSummarizer() {
                                 </Box>
                             </div>
                         </Box>
-                        <Box className="border-l pl-6">
+                        <Box className="border-l-4 px-6 border-primaryColor pl-6 py-6 bg-gray-50 rounded-xl shadow-sm">
                             {showInstructions ? (
-                                <Box className="text-primaryColor mt-10">
-                                    <Typography variant="body4" paragraph>
-                                        1. Nhập dữ liệu vào ô bên trái
+                                <Box className="text-primaryColor space-y-4">
+                                    <Typography variant="h6" className="text-lg font-semibold">
+                                        Hướng dẫn tóm tắt
                                     </Typography>
-                                    <Typography variant="body4" paragraph>
-                                        2. Chọn tùy chọn tóm tắt phù hợp
-                                    </Typography>
-                                    <Typography variant="body4">
-                                        3. Bấm nút <strong>Tóm Tắt</strong> và đợi kết quả
-                                    </Typography>
+                                    <ul className="list-decimal list-inside space-y-2 text-gray-700 text-sm">
+                                        <li>Nhập dữ liệu vào ô bên trái</li>
+                                        <li>Chọn tùy chọn tóm tắt phù hợp</li>
+                                        <li>
+                                            Bấm nút <strong className="text-primaryColor">Tóm Tắt</strong> và đợi kết quả
+                                        </li>
+                                    </ul>
                                 </Box>
                             ) : (
-                                <Box>
-                                    <Box className="flex justify-between items-center mb-2">
-                                        <Typography variant="subtitle2">
+                                <Box className="space-y-6">
+                                    {/* Tiêu đề */}
+                                    <Box className="flex justify-between items-center">
+                                        <Typography variant="subtitle1" className="text-gray-800 font-semibold">
                                             Kết quả tóm tắt ({summaryWordCount} từ)
                                         </Typography>
-                                        <Button
-                                            onClick={handleClearSummary}
-                                            color="error"
-                                            size="small"
-                                        >
-                                            Xóa
-                                        </Button>
+                                        <div className="flex items-center space-x-2">
+                                            <Button
+                                                onClick={handleClearSummary}
+                                                color="error"
+                                                size="small"
+                                                variant="outlined"
+                                                className="hover:shadow-md"
+                                            >
+                                                Xóa
+                                            </Button>
+                                            <Mic
+                                                className="cursor-pointer text-primaryColor hover:text-indigo-700 transition duration-300"
+                                                size={24}
+                                                onClick={handleOpenDialog}
+                                            />
+                                        </div>
                                     </Box>
 
-                                    <Paper elevation={1} className="p-4">
-                                        {summary && (
+                                    <Box className="flex flex-col lg:flex-row gap-6">
+                                        {/* Giọng đọc */}
+                                        <Box className="flex-1 bg-white rounded-2xl shadow-md p-5 transition duration-300 hover:shadow-lg border border-gray-100">
+                                            <Typography className="text-gray-700 text-sm font-semibold mb-3">
+                                                Chọn giọng đọc
+                                            </Typography>
+                                            <FormControl fullWidth>
+                                                <Select
+                                                    value={voice}
+                                                    onChange={(e) => setVoice(e.target.value)}
+                                                    displayEmpty
+                                                    sx={{
+                                                        height: '48px',
+                                                        borderRadius: '12px',
+                                                        backgroundColor: '#F9FAFB',
+                                                        '& .MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: '#E5E7EB',
+                                                        },
+                                                        '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: '#4F46E5',
+                                                        },
+                                                        '& .MuiSelect-icon': {
+                                                            color: '#6B7280',
+                                                        },
+                                                    }}
+                                                >
+                                                    <MenuItem disabled value="">
+                                                        <em>Chọn giọng đọc</em>
+                                                    </MenuItem>
+                                                    {VOICES.map((voiceOption) => (
+                                                        <MenuItem key={voiceOption} value={voiceOption}>
+                                                            {voiceOption}
+                                                        </MenuItem>
+                                                    ))}
+                                                </Select>
+                                            </FormControl>
+                                        </Box>
+
+                                        {/* Tốc độ đọc */}
+                                        <Box className="flex-1 bg-white rounded-2xl shadow-md p-5 transition duration-300 hover:shadow-lg border border-gray-100">
+                                            <Typography className="text-gray-700 text-sm font-semibold mb-3">
+                                                Tốc độ đọc
+                                            </Typography>
+                                            <Slider
+                                                value={speed}
+                                                min={0.25}
+                                                max={4}
+                                                step={0.25}
+                                                onChange={(e, newValue) => setSpeed(newValue)}
+                                                valueLabelDisplay="on"
+                                                marks={[
+                                                    { value: 0.25, label: '0.25x' },
+                                                    { value: 1, label: '1x' },
+                                                    { value: 2, label: '2x' },
+                                                    { value: 4, label: '4x' },
+                                                ]}
+                                                sx={{
+                                                    color: '#4F46E5',
+                                                    height: 8,
+                                                    '& .MuiSlider-thumb': {
+                                                        height: 22,
+                                                        width: 22,
+                                                        backgroundColor: '#ffffff',
+                                                        border: '2px solid #4F46E5',
+                                                        '&:hover': {
+                                                            boxShadow: '0 0 0 8px rgba(79, 70, 229, 0.16)',
+                                                        },
+                                                    },
+                                                    '& .MuiSlider-track': {
+                                                        height: 8,
+                                                        borderRadius: 4,
+                                                    },
+                                                    '& .MuiSlider-rail': {
+                                                        height: 8,
+                                                        borderRadius: 4,
+                                                        opacity: 0.3,
+                                                    },
+                                                    '& .MuiSlider-markLabel': {
+                                                        fontSize: '0.75rem',
+                                                        color: '#6B7280',
+                                                    },
+                                                    '& .MuiSlider-valueLabel': {
+                                                        backgroundColor: '#4F46E5',
+                                                    },
+                                                }}
+                                            />
+                                        </Box>
+                                    </Box>
+
+
+                                    {/* Audio player */}
+                                    {audioUrl && (
+                                        <Box className="bg-white p-3 rounded-xl shadow-sm border border-gray-200">
+                                            <audio controls src={audioUrl} className="w-full" />
+                                        </Box>
+                                    )}
+
+                                    {/* Kết quả tóm tắt */}
+                                    <Paper elevation={2} className="p-5 rounded-xl shadow-md bg-white text-gray-700">
+                                        {summary ? (
                                             <ReactTypingEffect
                                                 text={[summary]}
-                                                speed={5}
+                                                speed={7}
                                                 eraseDelay={1000000}
                                                 typingDelay={500}
                                             />
+                                        ) : (
+                                            <Typography variant="body2" className="text-gray-400 italic">
+                                                Chưa có nội dung tóm tắt...
+                                            </Typography>
                                         )}
                                     </Paper>
                                 </Box>
@@ -378,6 +540,28 @@ export default function TextSummarizer() {
                     </Box>
                 </form>
             </Paper>
+
+            <Dialog
+                open={openDialog}
+                onClose={handleCloseDialog}
+                aria-labelledby="alert-dialog-title"
+                aria-describedby="alert-dialog-description"
+            >
+                <DialogTitle id="alert-dialog-title">{"Xác nhận giọng đọc"}</DialogTitle>
+                <DialogContent>
+                    <DialogContentText id="alert-dialog-description">
+                        Bạn có chắc chắn muốn chọn giọng đọc này không?
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={handleCloseDialog} color="primary">
+                        Hủy
+                    </Button>
+                    <Button onClick={handleConfirmReadText} color="primary" autoFocus>
+                        Đồng ý
+                    </Button>
+                </DialogActions>
+            </Dialog>
         </Box >
     );
 }

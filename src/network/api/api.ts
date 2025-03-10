@@ -62,4 +62,10 @@ export const axiosApi = {
     pricingGet: async () => {
         return await axiosService.get(`/pricing`)
     },
+    readText: async (payload: any) => {
+        return await axiosService.post('tts/generate', payload, {
+            headers: { 'Content-Type': 'application/json' },
+            timeout: 30000
+        });
+    },
 }

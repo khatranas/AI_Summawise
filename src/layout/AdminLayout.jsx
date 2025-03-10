@@ -100,6 +100,7 @@ export default function AdminLayout() {
             >
               Tạo câu hỏi ôn tập
             </NavLink>
+
             {location.pathname === "/info" && (
               <NavLink
                 to="/info"

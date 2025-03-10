@@ -5,7 +5,12 @@ export const emailAtom = atom<string>({
     default: ""
 });
 
-export const passwordAtom = atom<string>({
-    key: "passwordAtom",
-    default: ""
+export const questionsAtom = atom({
+    key: "questionsAtom",
+    default: []
+});
+
+export const selectedAnswersAtom = atom({
+    key: "selectedAnswersAtom",
+    default: {}
 });
