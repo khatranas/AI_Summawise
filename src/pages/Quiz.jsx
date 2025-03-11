@@ -88,7 +88,7 @@ export default function QuizApp() {
         }
     };
 
-    const handleSubmitQuiz = () => {
+    const handleSubmitQuiz = async () => {
         navigate('/result')
     };
 
@@ -163,7 +163,7 @@ export default function QuizApp() {
                             {currentQuestionIndex < questions.length - 1 ? (
                                 <Button
                                     onClick={nextQuestion}
-                                    className="bg-primaryColor text-white px-6 py-3 rounded-lg hover:bg-primaryColor/90"
+                                    className="bg-primaryColor text-white px-6 py-3 rounded-lg hover:!bg-white hover:!text-primaryColor hover:!border-primaryColor"
                                 >
                                     Tiếp theo
                                 </Button>
@@ -238,7 +238,7 @@ export default function QuizApp() {
                                     placeholder="Nhập hoặc dán nội dung vào đây..."
                                     value={textInput}
                                     onChange={(e) => setTextInput(e.target.value)}
-                                    className="w-full p-4 border rounded-lg focus:ring-2 focus:ring-primaryColor"
+                                    className="w-full p-4 !border-primaryColor"
                                 />
                             </div>
 
@@ -254,7 +254,7 @@ export default function QuizApp() {
                                 <Button
                                     onClick={handleGenerateQuiz}
                                     disabled={isLoading}
-                                    className="bg-primaryColor text-white px-8 py-4 rounded-lg hover:bg-primaryColor/90 disabled:opacity-50"
+                                    className="bg-primaryColor text-white px-8 p-6 rounded-lg hover:!bg-white hover:!text-primaryColor hover:!border-primaryColor"
                                 >
                                     {isLoading ? (
                                         <>

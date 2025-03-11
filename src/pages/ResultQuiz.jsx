@@ -3,29 +3,84 @@ import { useRecoilState, useRecoilValue } from "recoil";
 import { questionsAtom, selectedAnswersAtom } from "../network/recoil/Login";
 import { Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useGetProfileQuery } from "../network/api/authen";
+import { axiosApi } from "../network/api/api";
+import { toast } from "react-toastify";
+import { debounce } from "lodash";
+import { useCallback, useState } from "react";
+
 
 export const ResultQuiz = () => {
     const questions = useRecoilValue(questionsAtom);
     const [selectedAnswers, setSelectedAnswers] = useRecoilState(selectedAnswersAtom);
     const navigate = useNavigate();
+    const { data } = useGetProfileQuery();
+
+    const [isSending, setIsSending] = useState(false);
 
     const calculateScore = () => {
         return questions.reduce(
-            (score, q) =>
-                selectedAnswers[q.id] === q.correctAnswerId ? score + 1 : score,
+            (score, q) => (selectedAnswers[q.id] === q.correctAnswerId ? score + 1 : score),
             0
         );
     };
 
+    const handleSendResult = useCallback(
+        debounce(async () => {
+            if (isSending) return;
+
+            setIsSending(true);
+
+            const correctAnswers = calculateScore();
+            const incorrectAnswers = questions.length - correctAnswers;
+
+            if (!data?.email || !data?.name) {
+                toast.warning("Vui lòng đăng nhập để gửi kết quả!");
+                setIsSending(false);
+                return;
+            }
+
+            try {
+                await axiosApi.sendTestResult({
+                    email: data.email,
+                    name: data.name,
+                    correctAnswers,
+                    incorrectAnswers
+                });
+
+                toast.success("Gửi kết quả thành công!");
+            } catch (error) {
+                console.error("Lỗi gửi kết quả:", error);
+                toast.error("Đã xảy ra lỗi khi gửi kết quả. Vui lòng thử lại!");
+            } finally {
+                setIsSending(false);
+            }
+        }, 400),
+        [isSending]
+    );
+
     return (
         <div className="mt-12 mb-20 px-4 md:px-16 lg:px-32">
-            <div className="flex justify-end mb-8">
+            <div className="flex justify-end mb-8 gap-4">
                 <Button
                     variant="contained"
-                    onClick={() => { navigate("/quiz"); setSelectedAnswers({}) }}
-                    className="!bg-primaryColor hover:!bg-primaryColor-dark !text-white !font-semibold !rounded-lg !px-6 !py-3 !transition-all !duration-300 shadow-md"
+                    onClick={() => {
+                        navigate("/quiz");
+                        setSelectedAnswers({});
+                    }}
+                    className="!bg-primaryColor hover:!bg-lime-50 hover:!text-primaryColor !text-white !font-semibold !rounded-lg !px-6 !py-3 !transition-all !duration-300 shadow-md"
                 >
                     Quay lại bài quiz
+                </Button>
+
+                <Button
+                    variant="contained"
+                    onClick={handleSendResult}
+                    disabled={isSending} // Disable khi đang gửi
+                    className={`!bg-white hover:!bg-lime-50 !text-primaryColor !font-semibold !rounded-lg !px-6 !py-3 !transition-all !duration-300 shadow-md ${isSending ? "!opacity-50 cursor-not-allowed" : ""
+                        }`}
+                >
+                    {isSending ? "Đang gửi..." : "Gửi kết quả về mail"}
                 </Button>
             </div>
 
@@ -78,10 +133,7 @@ export const ResultQuiz = () => {
                                             key={option.id}
                                             className={`flex items-center p-5 rounded-xl border transition-all duration-300 text-lg font-medium ${statusStyle}`}
                                         >
-                                            <Radio
-                                                checked={isSelected}
-                                                disabled
-                                            />
+                                            <Radio checked={isSelected} disabled />
                                             <span className="ml-3">{option.text}</span>
                                         </div>
                                     );

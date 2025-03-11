@@ -111,6 +111,17 @@ export default function AdminLayout() {
                 Tài khoản của tôi
               </NavLink>
             )}
+
+            {location.pathname === "/result" && (
+              <NavLink
+                to="/result"
+                className={({ isActive }) =>
+                  isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+                }
+              >
+                Kết quả bài làm
+              </NavLink>
+            )}
           </nav>
 
           {data?.name ? (
