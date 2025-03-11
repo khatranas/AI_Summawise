@@ -22,7 +22,7 @@ import {
 import ReactTypingEffect from 'react-typing-effect';
 import { axiosApi } from '../network/api/api';
 import TextArea from '../common/Input/CustomTextArea';
-import { FileText, Upload, XCircle, Mic } from 'lucide-react';
+import { FileText, Upload, XCircle } from 'lucide-react';
 
 const LANGUAGES = [
     { value: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
@@ -71,6 +71,7 @@ export default function TextSummarizer() {
     const [speed, setSpeed] = useState(1);
     const [audioUrl, setAudioUrl] = useState('');
     const [openDialog, setOpenDialog] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     const { control, handleSubmit, watch } = useForm({
         defaultValues: {
@@ -192,6 +193,7 @@ export default function TextSummarizer() {
     };
 
     const handleReadText = async () => {
+        setLoading(true);
         try {
             const response = await axiosApi.readText({
                 text: summary,
@@ -210,6 +212,8 @@ export default function TextSummarizer() {
         } catch (error) {
             console.error('Lỗi:', error);
             toast.error('Đã xảy ra lỗi. Vui lòng thử lại!');
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -414,11 +418,17 @@ export default function TextSummarizer() {
                                             >
                                                 Xóa
                                             </Button>
-                                            <Mic
-                                                className="cursor-pointer text-primaryColor hover:text-indigo-700 transition duration-300"
-                                                size={24}
+                                            <Button
                                                 onClick={handleOpenDialog}
-                                            />
+                                                color="success"
+                                                size="small"
+                                                variant="outlined"
+                                                className="hover:shadow-md"
+                                                disabled={loading}
+                                            >
+                                                {loading ? 'Đang tạo...' : 'Chọn giọng'}
+                                            </Button>
+
                                         </div>
                                     </Box>
 
