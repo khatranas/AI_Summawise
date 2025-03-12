@@ -3,6 +3,7 @@ module.exports = {
     enabled: true,
     content: ['./src/**/*.{js,jsx,ts,tsx,vue}']
   },
+  darkMode: 'class',
   theme: {
     extend: {
 
@@ -10,6 +11,7 @@ module.exports = {
         sans: ['sans-serif'],
       },
       colors: {
+        primaryDark: '#CC5200',
         primaryColor: '#FF6600	',
         contrast100: '#232D3A',
         contrast90: '#232D3AE5',

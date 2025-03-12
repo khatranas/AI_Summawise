@@ -1,22 +1,46 @@
-import { Outlet, NavLink, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import {
+  Outlet,
+  NavLink,
+  useNavigate,
+  useSearchParams,
+  useLocation,
+} from "react-router-dom";
 import { Menu, Transition } from "@headlessui/react";
-import { Fragment, useEffect, useRef } from "react";
-// import logo from "../assets/image/sumawise.png";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Footer from "../components/systems/pages/home/Footer";
-import { useCookies } from 'react-cookie';
+import { useCookies } from "react-cookie";
 import { useGetProfileQuery } from "../network/api/authen";
 import { Avatar } from "@mui/material";
 import { toast } from "react-toastify";
 import { axiosApi } from "../network/api/api";
 
 export default function AdminLayout() {
-  const [cookies, removeCookie] = useCookies(['accessToken']);
+  const [cookies, setCookie, removeCookie] = useCookies([
+    "accessToken",
+    "darkMode",
+  ]);
   const navigate = useNavigate();
   const { data } = useGetProfileQuery();
   const [searchParams, setSearchParams] = useSearchParams();
-  const hasCheckedPayment = useRef(false);
   const location = useLocation();
+  const hasCheckedPayment = useRef(false);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [loadingPayment, setLoadingPayment] = useState(false);
 
+  useEffect(() => {
+    const dark = cookies.darkMode === "true";
+    setIsDarkMode(dark);
+    document.body.classList.toggle("dark", dark);
+  }, [cookies.darkMode]);
+
+  const toggleDarkMode = () => {
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    setCookie("darkMode", newMode.toString(), { path: "/" });
+    document.body.classList.toggle("dark", newMode);
+  };
+
+  // Handle Payment Checking
   useEffect(() => {
     const vnpTxnRef = searchParams.get("vnp_TxnRef");
     const vnpSecureHash = searchParams.get("vnp_SecureHash");
@@ -25,7 +49,7 @@ export default function AdminLayout() {
 
     if (vnpTxnRef && !hasCheckedPayment.current) {
       hasCheckedPayment.current = true;
-      checkPaymentStatus({
+      handleCheckPayment({
         vnp_TxnRef: vnpTxnRef,
         vnp_ResponseCode: "00",
         vnp_SecureHash: vnpSecureHash,
@@ -33,113 +57,96 @@ export default function AdminLayout() {
         vnp_OrderInfo: vnpOrderInfo,
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
-  const checkPaymentStatus = async (params) => {
+  const handleCheckPayment = async (params) => {
+    setLoadingPayment(true);
     try {
       const response = await axiosApi.paymentAuthentic(params);
-      if (response?.success === true) {
-        toast.success("Thanh toán thành công");
-        setSearchParams({});
-        navigate("/")
+      if (response?.success) {
+        toast.success("Thanh toán thành công!");
       } else {
         toast.error("Thanh toán thất bại.");
-        navigate("/")
       }
+      setSearchParams({});
+      navigate("/");
     } catch {
       toast.error("Đã xảy ra lỗi khi kiểm tra thanh toán.");
+    } finally {
+      setLoadingPayment(false);
     }
   };
 
   const handleLogout = () => {
     localStorage.clear();
-    if (cookies.accessToken) {
-      removeCookie('accessToken', { path: '/' });
-    }
-    navigate('/login');
+    removeCookie("accessToken", { path: "/" });
+    navigate("/login");
   };
 
-  const name = data?.name || "U";
-  const firstLetter = name.charAt(0).toUpperCase();
+  const firstLetter = data?.name?.[0]?.toUpperCase() || "U";
+
+  const navItems = [
+    { path: "/", label: "Trang chủ" },
+    { path: "/summaryText", label: "Tóm tắt văn bản" },
+    { path: "/quiz", label: "Tạo câu hỏi ôn tập" },
+  ];
+
+  if (location.pathname === "/info") {
+    navItems.push({ path: "/info", label: "Tài khoản của tôi" });
+  }
+
+  if (location.pathname === "/result") {
+    navItems.push({ path: "/result", label: "Kết quả bài làm" });
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-black">
+    <div className="min-h-screen flex flex-col bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
       {/* Header */}
-      <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-white/60 shadow-md border-b border-gray-200">
-        <div className="container mx-auto flex items-center justify-between py-4 px-7">
+      <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-white/60 dark:bg-gray-800/60 shadow-md border-b border-gray-200 dark:border-gray-700">
+        <div className="container mx-auto flex items-center justify-between py-4">
           {/* Logo */}
           <NavLink to="/" className="flex items-center space-x-3">
-            {/* <img src={logo} alt="Logo" className="h-16 w-auto" /> */}
-            <span className="text-3xl font-extrabold text-primaryColor tracking-wide">SUMMAWISE</span>
+            <span className="text-3xl font-extrabold text-primaryColor tracking-wide">
+              SUMMAWISE
+            </span>
           </NavLink>
 
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex space-x-8 text-lg font-semibold text-black">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
-              }
-            >
-              Trang chủ
-            </NavLink>
-            <NavLink
-              to="/summaryText"
-              className={({ isActive }) =>
-                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
-              }
-            >
-              Tóm tắt văn bản
-            </NavLink>
-            <NavLink
-              to="/quiz"
-              className={({ isActive }) =>
-                isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
-              }
-            >
-              Tạo câu hỏi ôn tập
-            </NavLink>
-
-            {location.pathname === "/info" && (
+          {/* Navigation */}
+          <nav className="hidden lg:flex space-x-8 text-lg font-semibold">
+            {navItems.map((item) => (
               <NavLink
-                to="/info"
+                key={item.path}
+                to={item.path}
                 className={({ isActive }) =>
-                  isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
+                  `${isActive
+                    ? "text-primaryColor border-b-2 border-primaryColor"
+                    : "hover:text-primaryColor"
+                  } transition duration-300`
                 }
               >
-                Tài khoản của tôi
+                {item.label}
               </NavLink>
-            )}
-
-            {location.pathname === "/result" && (
-              <NavLink
-                to="/result"
-                className={({ isActive }) =>
-                  isActive ? "text-primaryColor border-b-2 border-primaryColor" : "hover:text-primaryColor transition duration-300"
-                }
-              >
-                Kết quả bài làm
-              </NavLink>
-            )}
+            ))}
           </nav>
 
+          {/* User Info */}
           {data?.name ? (
             <Menu as="div" className="relative">
-              <Menu.Button className="flex items-center space-x-2 text-gray-700 hover:text-primaryColor transition">
-                {data?.package == "premium" ? (
-                  <div className="relative inline-block">
-                    <Avatar
-                      sx={{
-                        bgcolor: "#FF6600",
-                        width: 50,
-                        height: 50,
-                        fontSize: "1.2rem",
-                        border: "3px solid gold",
-                      }}
-                    >
-                      {firstLetter}
-                    </Avatar>
+              <Menu.Button className="flex items-center space-x-2 text-gray-700 dark:text-white hover:text-primaryColor transition">
+                <div className="relative inline-block">
+                  <Avatar
+                    sx={{
+                      bgcolor: "#FF6600",
+                      width: 50,
+                      height: 50,
+                      fontSize: "1.2rem",
+                      border: "3px solid gold",
+                    }}
+                  >
+                    {firstLetter}
+                  </Avatar>
+
+                  {data.package === "premium" && (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="18"
@@ -149,25 +156,23 @@ export default function AdminLayout() {
                       className="absolute bottom-1 right-1 translate-x-1/4 translate-y-1/4 bg-white rounded-full p-0.5 shadow-md"
                     >
                       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" />
+                      <path d="M8.243 7.34l-6.38 .925a1 1 0 0 0 -.44 1.684l4.622 4.499-1.09 6.355a1 1 0 0 0 1.464 .944l5.706 -3 5.693 3a1 1 0 0 0 1.352 -1.1l-1.091 -6.355 4.624 -4.5a1 1 0 0 0 -.633 -1.62l-6.38 -.926-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z" />
                     </svg>
-                  </div>
-                ) :
-                  (
-                    <Avatar
-                      sx={{
-                        bgcolor: "#FF6600",
-                        width: 50,
-                        height: 50,
-                        fontSize: "1.2rem",
-                        border: "3px solid gold",
-                      }}
-                    >
-                      {firstLetter}
-                    </Avatar>
                   )}
-                <span className="font-semibold">{data?.email}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" className="-mt-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                </div>
+
+                <span className="font-semibold">{data.email}</span>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="-mt-2"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <path d="M12 20l-4-4h8l-4 4z" />
                 </svg>
               </Menu.Button>
@@ -181,19 +186,29 @@ export default function AdminLayout() {
                 leaveFrom="transform opacity-100 scale-100"
                 leaveTo="transform opacity-0 scale-95"
               >
-                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl border">
+                <Menu.Items className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-xl border dark:border-gray-700">
                   <Menu.Item>
                     {({ active }) => (
-                      <NavLink to="/info" className={`block px-4 py-2 text-gray-700 font-semibold ${active ? "bg-gray-100 text-primaryColor" : ""}`}>
+                      <NavLink
+                        to="/info"
+                        className={`block px-4 py-2 font-semibold ${active
+                          ? "bg-gray-100 dark:bg-gray-700 text-primaryColor"
+                          : "text-gray-700 dark:text-white"
+                          }`}
+                      >
                         Tài khoản của tôi
                       </NavLink>
                     )}
                   </Menu.Item>
+
                   <Menu.Item>
                     {({ active }) => (
                       <button
                         onClick={handleLogout}
-                        className={`block w-full text-left px-4 py-2 text-gray-700 font-semibold ${active ? "bg-gray-100 text-primaryColor" : ""}`}
+                        className={`block w-full text-left px-4 py-2 font-semibold ${active
+                          ? "bg-gray-100 dark:bg-gray-700 text-primaryColor"
+                          : "text-gray-700 dark:text-white"
+                          }`}
                       >
                         Đăng xuất
                       </button>
@@ -206,23 +221,38 @@ export default function AdminLayout() {
             <div className="flex space-x-4">
               <NavLink
                 to="/sign-up"
-                className="px-5 py-2 rounded-lg text-primaryColor font-semibold hover:bg-primaryColor hover:text-white transition duration-300"
+                className="px-5 py-2 rounded-lg text-primaryColor font-semibold  hover:text-primaryDark"
               >
                 Đăng ký
               </NavLink>
               <NavLink
                 to="/login"
-                className="px-5 py-2 rounded-lg bg-primaryColor text-white font-semibold"
+                className="px-5 py-2 rounded-lg hover:bg-primaryDark bg-primaryColor text-white font-semibold"
               >
                 Đăng nhập
               </NavLink>
             </div>
           )}
+
+          <button
+            onClick={toggleDarkMode}
+            className="px-3 py-2 bg-gray-200 rounded-full text-black dark:bg-gray-600 dark:text-white transition"
+            aria-label="Toggle Dark Mode"
+          >
+            {isDarkMode ? "🌙" : "☀️"}
+          </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pt-16">
+      <main className="flex-1 mt-16 dark:text-black">
+        {loadingPayment && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+              Đang kiểm tra thanh toán...
+            </div>
+          </div>
+        )}
         <Outlet />
       </main>
 
