@@ -39,8 +39,13 @@ export const axiosApi = {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
     },
+    // uploadImgText: async (formData) => {
+    //     return await axiosService.post('/file-process/ocr', formData, {
+    //         headers: { 'Content-Type': 'multipart/form-data' }
+    //     });
+    // },
     uploadImgText: async (formData) => {
-        return await axiosService.post('/file-process/ocr', formData, {
+        return await axiosService.post('/ocr/image-to-text', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
     },
