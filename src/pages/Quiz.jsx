@@ -7,6 +7,7 @@ import { FileText, XCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { questionsAtom, selectedAnswersAtom } from "../network/recoil/Login";
 import { useRecoilState } from "recoil";
+import { usePostImgMutation } from "../network/api/service";
 
 export default function QuizApp() {
     const [questions, setQuestions] = useRecoilState(questionsAtom);
@@ -17,8 +18,10 @@ export default function QuizApp() {
     const [requestedQuestions, setRequestedQuestions] = useState(10);
     const [fileName, setFileName] = useState("");
     const [fileContent, setFileContent] = useState("");
+    const [updateIMG] = usePostImgMutation();
+    
     const navigate = useNavigate();
-
+``
     const handleSelect = (questionId, selectedOptionId) => {
         setSelectedAnswers((prev) => ({ ...prev, [questionId]: selectedOptionId }));
     };
@@ -49,13 +52,20 @@ export default function QuizApp() {
         setIsLoading(false);
     };
 
+    // Hàm tạo FormData
+    const createFormData = (file, fieldName) => {
+        const formData = new FormData();
+        formData.append(fieldName, file); // Ensure the field name is correct
+        return formData;
+    };
+
     const handleFileUpload = async (event) => {
         const file = event.target.files?.[0];
         if (!file) return;
-
+    
         const allowedDocs = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
         const allowedImages = ["image/png", "image/jpeg", "image/jpg"];
-
+    
         const isDoc = allowedDocs.includes(file.type);
         const isImage = allowedImages.includes(file.type);
         if (!isDoc && !isImage) {
@@ -64,23 +74,14 @@ export default function QuizApp() {
         }
         setFileName(file.name);
         try {
-            const formData = new FormData();
-            formData.append(isDoc ? "file" : "image", file);
-            formData.append("filename", file.name);
-
+            const formData = createFormData(file, "file"); 
+    
             const response = isDoc
                 ? await axiosApi.uploadFileText(formData)
-                : await axiosApi.uploadImgText(formData);
-
-            if (response?.success) {
-                const extractedText = response.text || "";
-                setFileContent(extractedText);
-                setTextInput(extractedText);
-                toast.success(`Tải ${isDoc ? "file" : "hình ảnh"} lên thành công!`);
-            } else {
-                setFileContent(response.text || "");
-                toast.warning("Không thể trích xuất văn bản từ file.");
-            }
+                : await updateIMG(formData).unwrap();
+    
+            setFileContent(response.text || "");
+            setTextInput(response.text || ""); // Set the text input with the response text
         } catch (error) {
             setFileContent("");
             console.error("Lỗi tải file:", error);

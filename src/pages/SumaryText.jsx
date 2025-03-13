@@ -23,6 +23,7 @@ import ReactTypingEffect from 'react-typing-effect';
 import { axiosApi } from '../network/api/api';
 import TextArea from '../common/Input/CustomTextArea';
 import { FileText, Upload, XCircle } from 'lucide-react';
+import { usePostImgMutation } from '../network/api/service';
 
 const LANGUAGES = [
     { value: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
@@ -73,6 +74,8 @@ export default function TextSummarizer() {
     const [openDialog, setOpenDialog] = useState(false);
     const [loading, setLoading] = useState(false);
 
+    const [updateIMG] =usePostImgMutation();
+
     const { control, handleSubmit, watch } = useForm({
         defaultValues: {
             content: '',
@@ -111,7 +114,7 @@ export default function TextSummarizer() {
             return;
         }
         setIsLoading(true);
-        setSummary('')
+        setSummary('');
         setShowInstructions(false);
 
         try {
@@ -139,7 +142,7 @@ export default function TextSummarizer() {
         setFileName('');
         setFileContent('');
         setAudioUrl('');
-    }
+    };
 
     const summaryWordCount = useMemo(() => {
         return summary ? (summary.match(/[^\s\d\p{P}]+/gu) || []).length : 0;
@@ -156,15 +159,14 @@ export default function TextSummarizer() {
     // Hàm tạo FormData
     const createFormData = (file, fieldName) => {
         const formData = new FormData();
-        formData.append(fieldName, file);
-        formData.append("filename", file.name);
+        formData.append(fieldName, file); // Ensure the field name is correct
         return formData;
     };
-
+    
     const handleFileUpload = async (event) => {
         const file = event.target.files?.[0];
         if (!file) return;
-
+    
         const isDoc = allowedDocs.includes(file.type);
         const isImage = allowedImages.includes(file.type);
         if (!isDoc && !isImage) {
@@ -173,18 +175,14 @@ export default function TextSummarizer() {
         }
         setFileName(file.name);
         try {
-            const formData = createFormData(file, isDoc ? "file" : "image");
+            const formData = createFormData(file, "file"); 
             const response = isDoc
                 ? await axiosApi.uploadFileText(formData)
-                : await axiosApi.uploadImgText(formData);
-
-            if (response?.success) {
-                setFileContent(response.text || "");
-                toast.success(`Tải ${isDoc ? "file" : "hình ảnh"} lên thành công!`);
-            } else {
-                setFileContent(response.text || "");
-                toast.warning("Không thể trích xuất văn bản từ file.");
-            }
+                : await updateIMG(formData).unwrap(); 
+    
+            console.log(response?.text);
+            setFileContent(response.text || "");
+    
         } catch (error) {
             setFileContent("");
             console.error("Lỗi tải file:", error);
@@ -520,7 +518,6 @@ export default function TextSummarizer() {
                                             />
                                         </Box>
                                     </Box>
-
 
                                     {/* Audio player */}
                                     {audioUrl && (
