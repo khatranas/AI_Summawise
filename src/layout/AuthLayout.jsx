@@ -1,10 +1,10 @@
-import { Outlet } from "react-router-dom";
-import Poster from "../assets/image/poster.png";
+import { Outlet } from 'react-router-dom'
+import Poster from '../assets/image/logo_login.png'
 
 export default function AuthLayout() {
   return (
     <div className="flex min-h-screen w-full">
-      <div className="w-1/2 bg-[#BFD7FA] flex items-center tablet:hidden overflow-hidden">
+      <div className="w-1/2 bg-white flex items-center tablet:hidden overflow-hidden">
         <img
           src={Poster}
           alt="poster"
@@ -15,5 +15,5 @@ export default function AuthLayout() {
         <Outlet />
       </div>
     </div>
-  );
+  )
 }

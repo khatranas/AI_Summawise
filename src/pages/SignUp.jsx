@@ -1,12 +1,12 @@
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import { useForm } from "react-hook-form";
-import TextInput from "../common/Input/TextInput";
-import ButtonMUI from "../common/Button/Button";
-import { axiosApi } from "../network/api/api";
+import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import ButtonMUI from '../common/Button/Button'
+import TextInput from '../common/Input/TextInput'
+import { axiosApi } from '../network/api/api'
 
 export const SignUp = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const {
     control,
@@ -14,22 +14,22 @@ export const SignUp = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
     },
-  });
+  })
 
   const onSubmit = async (data) => {
     if (data.password.length < 6) {
-      toast.error("Mật khẩu phải có ít nhất 6 ký tự");
-      return;
+      toast.error('Mật khẩu phải có ít nhất 6 ký tự')
+      return
     }
 
     if (data.password !== data.confirmPassword) {
-      toast.error("Mật khẩu nhập lại không khớp");
-      return;
+      toast.error('Mật khẩu nhập lại không khớp')
+      return
     }
 
     try {
@@ -37,16 +37,16 @@ export const SignUp = () => {
         name: data.name,
         email: data.email,
         password: data.password,
-      });
-      console.log(response);
+      })
+      console.log(response)
 
-      toast.success("Đăng ký thành công!");
-      navigate("/resultSingUp");
+      toast.success('Đăng ký thành công!')
+      navigate('/resultSingUp')
     } catch (error) {
-      const errorMessage = error.response?.data?.message;
-      toast.error(errorMessage ?? "Đăng ký thất bại, vui lòng thử lại.");
+      const errorMessage = error.response?.data?.message
+      toast.error(errorMessage ?? 'Đăng ký thất bại, vui lòng thử lại.')
     }
-  };
+  }
 
   return (
     <div className="w-full px-[120px] m-auto">
@@ -55,10 +55,10 @@ export const SignUp = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="w-full space-y-[30px]"
         >
-          <h1 className="text-[32px] text-center font-semibold text-gray-800">
-            Đăng ký sử dụng miễn phí
+          <h1 className="text-6xl font-semibold font-sans text-primaryColor text-center mb-28">
+            Đăng Ký
           </h1>
-          <div className="flex justify-between space-x-[20px] mt-[60px]">
+          <div className="flex justify-between space-x-[20px]">
             <TextInput
               control={control}
               name="name"
@@ -123,7 +123,7 @@ export const SignUp = () => {
             </div>
             <div
               className="ml-[5px] text-primaryColor font-semibold cursor-pointer"
-              onClick={() => navigate("/login")}
+              onClick={() => navigate('/login')}
             >
               Đăng nhập ngay
             </div>
@@ -131,7 +131,7 @@ export const SignUp = () => {
         </form>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default SignUp;
+export default SignUp

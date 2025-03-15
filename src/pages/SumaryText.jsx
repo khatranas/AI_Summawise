@@ -1,65 +1,29 @@
-import { useState, useCallback, useMemo } from 'react';
-import { useForm, Controller } from 'react-hook-form';
-import { toast } from 'react-toastify';
 import {
     Box,
-    Typography,
     Button,
-    CircularProgress,
-    FormControl,
-    InputLabel,
-    Select,
-    MenuItem,
-    Paper,
     CardContent,
-    Slider,
+    CircularProgress,
     Dialog,
     DialogActions,
     DialogContent,
     DialogContentText,
-    DialogTitle
+    DialogTitle,
+    FormControl,
+    InputLabel,
+    MenuItem,
+    Paper,
+    Select,
+    Slider,
+    Typography
 } from '@mui/material';
-import ReactTypingEffect from 'react-typing-effect';
-import { axiosApi } from '../network/api/api';
-import TextArea from '../common/Input/CustomTextArea';
 import { FileText, Upload, XCircle } from 'lucide-react';
-
-const LANGUAGES = [
-    { value: 'vi', label: 'Tiếng Việt', flag: '🇻🇳' },
-    { value: 'en', label: 'English', flag: '🇬🇧' },
-    // { value: 'zh', label: '中文 (Chinese)', flag: '🇨🇳' },
-    { value: 'es', label: 'Español (Spanish)', flag: '🇪🇸' },
-    { value: 'fr', label: 'Français (French)', flag: '🇫🇷' },
-    { value: 'de', label: 'Deutsch (German)', flag: '🇩🇪' },
-    { value: 'ja', label: '日本語 (Japanese)', flag: '🇯🇵' },
-    { value: 'ko', label: '한국어 (Korean)', flag: '🇰🇷' },
-    { value: 'it', label: 'Italiano (Italian)', flag: '🇮🇹' },
-];
-
-const SUMMARY_OPTIONS = [
-    { value: 'concise', label: 'Tóm tắt ngắn gọn', description: 'Tóm tắt ngắn gọn, súc tích nhất có thể' },
-    { value: 'highlights', label: 'Tóm tắt ý chính', description: 'Trích xuất các điểm chính quan trọng' },
-    { value: 'detailed', label: 'Tóm tắt chi tiết', description: 'Tóm tắt chi tiết, đầy đủ thông tin' }
-];
-
-const TEXT_LIMITS = {
-    MAX_CHARS: {
-        vi: 35000,
-        en: 42000,
-        zh: 26000,
-        default: 35000
-    },
-    TOKENS_PER_CHAR: {
-        vi: 0.45,
-        en: 0.25,
-        zh: 0.5,
-        default: 0.35
-    }
-};
-
-const VOICES = [
-    'alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'
-];
+import { useCallback, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
+import ReactTypingEffect from 'react-typing-effect';
+import TextArea from '../common/Input/CustomTextArea';
+import { axiosApi } from '../network/api/api';
+import { LANGUAGES, SUMMARY_OPTIONS, TEXT_LIMITS, VOICES } from '../utils/const';
 
 export default function TextSummarizer() {
     const [summary, setSummary] = useState('');
@@ -480,7 +444,7 @@ export default function TextSummarizer() {
                                                 min={0.25}
                                                 max={4}
                                                 step={0.25}
-                                                onChange={(e, newValue) => setSpeed(newValue)}
+                                                onChange={(__e, newValue) => setSpeed(newValue)}
                                                 valueLabelDisplay="on"
                                                 marks={[
                                                     { value: 0.25, label: '0.25x' },
