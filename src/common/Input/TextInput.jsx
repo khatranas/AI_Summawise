@@ -1,6 +1,6 @@
-import PropTypes from 'prop-types';
-import { Box, FormControl, TextField } from '@mui/material';
-import { Controller } from 'react-hook-form';
+import { Box, FormControl, TextField } from '@mui/material'
+import PropTypes from 'prop-types'
+import { Controller } from 'react-hook-form'
 
 TextInput.propTypes = {
   label: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
@@ -20,7 +20,7 @@ TextInput.propTypes = {
   multiline: PropTypes.bool,
   type: PropTypes.string,
   sx: PropTypes.object,
-};
+}
 
 export default function TextInput({
   label,
@@ -37,7 +37,7 @@ export default function TextInput({
   onFieldChange,
   ...props
 }) {
-  const { placeholder } = props;
+  const { placeholder } = props
 
   return (
     <div className={containerClassName}>
@@ -53,7 +53,7 @@ export default function TextInput({
         control={control}
         defaultValue={defaultValue}
         render={({ field: { value, onChange, onBlur } }) => (
-          <>
+          <div>
             <FormControl fullWidth>
               <Box className="flex gap-[8px]">
                 {label && (
@@ -67,22 +67,23 @@ export default function TextInput({
                 className={`w-full ${className}`}
                 value={value}
                 onChange={(e) => {
-                  const newValue = e.target.value.normalize('NFC');
+                  const newValue = e.target.value.normalize('NFC')
                   if (newValue.trim() === '') {
-                    onChange('');
-                    onFieldChange && onFieldChange('');
+                    onChange('')
+                    onFieldChange && onFieldChange('')
                   } else {
-                    onChange(newValue);
-                    onFieldChange && onFieldChange(newValue);
+                    onChange(newValue)
+                    onFieldChange && onFieldChange(newValue)
                   }
                 }}
                 placeholder={
                   placeholder ??
-                  `${'Nhập'} ${typeof label === 'string' ? label.toLowerCase() : ''
+                  `${'Nhập'} ${
+                    typeof label === 'string' ? label.toLowerCase() : ''
                   }`
                 }
                 onBlur={() => {
-                  onBlur();
+                  onBlur()
                 }}
                 error={error}
                 sx={{
@@ -100,21 +101,21 @@ export default function TextInput({
                       border: `1px solid ${!error ? '#E9EAEB' : '#BC2649'}`,
                     },
                     '&.Mui-focused fieldset': {
-                      border: `1px solid ${!error ? '#FF6600' : '#BC2649'}`,
+                      border: `1px solid ${!error ? '#7C3AED' : '#BC2649'}`,
                     },
                     '&:hover fieldset': {
-                      border: `1px solid ${!error ? '#FF6600' : '#BC2649'}`,
+                      border: `1px solid ${!error ? '#7C3AED' : '#BC2649'}`,
                     },
                   },
                   ...props.sx,
                 }}
-
                 onKeyDown={(e) => {
                   if (props?.type === 'number') {
-                    const charCode = typeof e.which === 'undefined' ? e.keyCode : e.which;
-                    const charStr = String.fromCharCode(charCode);
+                    const charCode =
+                      typeof e.which === 'undefined' ? e.keyCode : e.which
+                    const charStr = String.fromCharCode(charCode)
                     if (!(charStr.match(/^[0-9]+$/) || charCode === 8)) {
-                      e.preventDefault();
+                      e.preventDefault()
                     }
                   }
                 }}
@@ -122,17 +123,17 @@ export default function TextInput({
               />
               {noteMessage && (
                 <span
-                  className={`mt-[10px] text-[12px] block ${error ? 'text-red' : 'text-secondaryText70'
-                    }`}
+                  className={`mt-[10px] text-[12px] block ${
+                    error ? 'text-red' : 'text-secondaryText70'
+                  }`}
                 >
                   {noteMessage}
                 </span>
               )}
             </FormControl>
-          </>
+          </div>
         )}
       />
     </div>
-  );
+  )
 }
-
