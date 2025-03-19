@@ -116,10 +116,6 @@ export default function AdminLayout() {
         { path: '/readImage', label: 'Đọc văn bản từ hình ảnh' },
       ],
     },
-    {
-      label: 'Tóm tắt video',
-      path: '/sumarize-youtube',
-    }
   ]
 
   const dynamicNavItems = []

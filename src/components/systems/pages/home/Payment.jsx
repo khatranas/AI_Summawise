@@ -20,23 +20,31 @@ export default function Payment() {
       if (response && Array.isArray(response)) {
         const plansWithFeatures = response.map((plan) => {
           let features = []
-          if (plan.name === 'Explorer') {
+          if (plan.name === 'Free') {
             features = [
-              'Tóm tắt văn bản',
+              'Tóm tắt văn bản cơ bản',
               'Tóm tắt 10 bài/ngày',
               'Tạo 1 bộ câu hỏi',
+              'Giới hạn độ dài video dưới 15 phút',
+              'Không hỗ trợ tải xuống file',
             ]
-          } else if (plan.name === 'Elite') {
+          } else if (plan.name === 'Vip') {
             features = [
-              'Tóm tắt không giới hạn',
+              'Tóm tắt không giới hạn số lượng & thời lượng',
               'Tạo bộ câu hỏi không giới hạn',
-              'Hỗ trợ ưu tiên',
+              'Hỗ trợ ưu tiên qua email',
+              'Tải xuống file PDF/Word',
+              'Không có quảng cáo',
+              'Phân tích nội dung nâng cao',
             ]
-          } else if (plan.name === 'Enterprise Plus') {
+          } else if (plan.name === 'Doanh nghiệp') {
             features = [
-              'Tích hợp tùy chỉnh',
+              'Tích hợp tùy chỉnh API & hệ thống',
               'Quản lý tài khoản chuyên dụng',
-              'Hỗ trợ qua điện thoại 24/7',
+              'Hỗ trợ trực tiếp qua điện thoại 24/7',
+              'Báo cáo & thống kê chi tiết',
+              'Phân quyền người dùng & quản lý nhóm',
+              'Đào tạo và onboarding cho đội nhóm',
             ]
           }
           return { ...plan, features }
