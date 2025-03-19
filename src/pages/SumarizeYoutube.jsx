@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { toast } from 'react-toastify'
 import {
   useGetSumarizeYoutubeQuery,
   useGetYoutubeTranscriptQuery,
@@ -9,30 +10,23 @@ export default function SumarizeYoutube() {
   const [videoId, setVideoId] = useState('')
   const [showTranscript, setShowTranscript] = useState(false)
 
-  // Hàm trích xuất video ID từ URL YouTube
   const extractVideoId = (url) => {
     if (!url) return ''
-
-    // Nếu đã là ID (11 ký tự không có dấu /)
     if (url.length === 11 && !url.includes('/')) {
       return url
     }
-
-    // Xử lý URL đầy đủ
     const regExp =
       /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/
     const match = url.match(regExp)
     return match && match[2].length === 11 ? match[2] : url
   }
 
-  // Xử lý khi form được submit
   const handleSubmit = (e) => {
     e.preventDefault()
     const extractedId = extractVideoId(videoInput)
     setVideoId(extractedId)
   }
 
-  // Sử dụng hooks để gọi API
   const { data: transcriptData, isLoading: isTranscriptLoading } =
     useGetYoutubeTranscriptQuery(videoId, { skip: !videoId })
 
@@ -45,62 +39,85 @@ export default function SumarizeYoutube() {
 
   const isLoading = isTranscriptLoading || isSummaryLoading
 
-  // Hàm copy nội dung tóm tắt
   const handleCopy = () => {
     if (summaryData?.summary) {
       navigator.clipboard.writeText(summaryData.summary)
-      alert('Đã sao chép vào clipboard!')
+      toast.success('Đã sao chép nội dung!')
     }
   }
 
   return (
-    <div className="container mx-auto max-w-4xl p-4 bg-white rounded-lg shadow-md">
-      <div className="text-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">
-          Tóm tắt video Youtube bằng AI
+    <div className="container mx-auto max-w-4xl p-6 my-20 bg-white rounded-3xl shadow-2xl border border-gray-100">
+      {/* Header */}
+      <div className="text-center mb-10">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-primaryColor mb-4">
+          Tóm tắt video từ Youtube
         </h1>
-        <p className="text-gray-600 mt-2">
-          Tóm tắt nội dung video Youtube bằng AI, giúp bạn nắm các ý chính trong
-          video nhanh chóng. Sử dụng miễn phí!
+        <p className="text-gray-600 text-lg leading-relaxed">
+          Nắm bắt ý chính của video Youtube chỉ trong vài giây. Miễn phí và dễ
+          sử dụng!
         </p>
       </div>
 
       {/* Input form */}
-      <form onSubmit={handleSubmit} className="mb-6">
-        <div className="flex flex-col sm:flex-row gap-2">
+      <form onSubmit={handleSubmit} className="mb-12">
+        <div className="flex flex-col sm:flex-row gap-4">
           <input
             type="text"
             value={videoInput}
             onChange={(e) => setVideoInput(e.target.value)}
-            placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-            className="flex-grow p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Dán link Youtube vào đây..."
+            className="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-base shadow-sm placeholder-gray-400"
           />
           <button
             type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white p-2 px-4 rounded-md transition-colors duration-200"
+            className={`flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg text-base font-semibold transition-all duration-200 shadow-md ${
+              isLoading && 'opacity-50 cursor-not-allowed'
+            }`}
             disabled={isLoading}
           >
-            {isLoading ? 'Đang xử lý...' : 'Summarize'}
+            {isLoading ? (
+              <>
+                <svg className="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24">
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8v4l5-5-5-5v4a12 12 0 00-12 12h4z"
+                  ></path>
+                </svg>
+                Đang xử lý...
+              </>
+            ) : (
+              'Tóm tắt ngay'
+            )}
           </button>
         </div>
       </form>
 
       {/* Loading indicator */}
       {isLoading && (
-        <div className="flex justify-center items-center py-10">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+        <div className="flex justify-center py-10">
+          <div className="animate-spin rounded-full h-20 w-20 border-t-4 border-b-4 border-purple-600"></div>
         </div>
       )}
 
-      {/* Video preview and transcript results */}
+      {/* Kết quả tóm tắt và transcript */}
       {videoId && transcriptData && summaryData && !isLoading && (
-        <div className="mb-6">
-          <div className="flex flex-col md:flex-row gap-6">
+        <div className="space-y-10">
+          <div className="flex flex-col md:flex-row gap-10">
             {/* Video preview */}
             <div className="w-full md:w-2/5">
-              <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-lg">
+              <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-2xl shadow-lg border border-gray-200">
                 <iframe
-                  className="absolute top-0 left-0 w-full h-full"
+                  className="absolute top-0 left-0 w-full h-full rounded-2xl"
                   src={`https://www.youtube.com/embed/${videoId}`}
                   frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -109,34 +126,33 @@ export default function SumarizeYoutube() {
               </div>
             </div>
 
-            {/* Transcript content with scroll */}
+            {/* Transcript preview */}
             <div className="w-full md:w-3/5">
-              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <div className="flex justify-between items-center mb-2">
-                  <h2 className="text-lg font-medium">
-                    Nội dung đầy đủ của video
+              <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-lg font-bold text-gray-800">
+                    Nội dung video
                   </h2>
                   <span className="text-xs text-gray-500">
-                    Số từ: {transcriptData.transcript.split(/\s+/).length}
+                    {transcriptData.transcript.split(/\s+/).length} từ
                   </span>
                 </div>
-
-                <div className="text-gray-700 max-h-[200px] overflow-y-auto mb-2 border border-gray-200 rounded p-2 bg-white">
+                <div className="text-gray-700 max-h-[200px] overflow-y-auto border border-gray-100 rounded-lg p-4 bg-white text-sm leading-relaxed">
                   <p className="whitespace-pre-line">
                     {transcriptData.transcript}
                   </p>
                 </div>
-
-                {/* Show more/less toggle */}
-                <div className="text-center mt-2">
+                <div className="text-center mt-4">
                   <button
-                    className="text-blue-500 text-sm flex items-center justify-center w-full"
+                    className="text-purple-600 hover:text-purple-800 text-sm flex items-center justify-center gap-1 transition"
                     onClick={() => setShowTranscript(!showTranscript)}
                   >
-                    <span>{showTranscript ? 'Thu gọn' : 'Xem thêm'}</span>
+                    <span>
+                      {showTranscript ? 'Thu gọn nội dung' : 'Xem thêm toàn bộ'}
+                    </span>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className={`h-4 w-4 ml-1 transform ${
+                      className={`h-4 w-4 transition-transform duration-300 ${
                         showTranscript ? 'rotate-180' : ''
                       }`}
                       fill="none"
@@ -155,60 +171,60 @@ export default function SumarizeYoutube() {
               </div>
             </div>
           </div>
-        </div>
-      )}
 
-      {/* Summary section (always shown if data is available) */}
-      {videoId && summaryData && !isLoading && (
-        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
-          <h3 className="text-lg font-medium mb-3">Tóm tắt nội dung video</h3>
-          <div className="text-gray-600">
-            <p>{summaryData.summary}</p>
-          </div>
-
-          {/* Copy and Write Article buttons */}
-          <div className="flex gap-2 justify-start mt-4">
-            <button
-              onClick={handleCopy}
-              className="flex items-center gap-1 bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1.5 rounded-md text-sm"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
+          {/* Summary */}
+          <div className="bg-purple-50 p-6 rounded-2xl border border-purple-200 shadow">
+            <h3 className="text-lg font-bold text-purple-700 mb-4">
+              Tóm tắt nội dung video
+            </h3>
+            <div className="text-gray-700 text-sm leading-relaxed">
+              <p>{summaryData.summary}</p>
+            </div>
+            <div className="flex gap-4 justify-start mt-5">
+              <button
+                onClick={handleCopy}
+                className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm shadow transition"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
-                />
-              </svg>
-              Copy
-            </button>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
+                  />
+                </svg>
+                Sao chép nội dung
+              </button>
+            </div>
           </div>
-        </div>
-      )}
 
-      {/* Full transcript section (only shown when "Xem thêm" is clicked) */}
-      {videoId && transcriptData && showTranscript && !isLoading && (
-        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
-          <h3 className="text-lg font-medium mb-3">
-            Nội dung toàn bộ của video
-          </h3>
-          <div className="text-gray-600 whitespace-pre-line">
-            {transcriptData.transcript}
-          </div>
+          {/* Full transcript */}
+          {showTranscript && (
+            <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 shadow">
+              <h3 className="text-lg font-bold text-gray-800 mb-4">
+                Toàn bộ transcript video
+              </h3>
+              <div className="text-gray-700 whitespace-pre-line text-sm leading-relaxed">
+                {transcriptData.transcript}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
       {/* Error message */}
       {isSummaryError && (
-        <div className="bg-red-100 border border-red-400 text-red-700 p-4 rounded mb-4">
+        <div className="bg-red-100 border border-red-300 text-red-700 p-4 rounded-lg mt-8 text-sm shadow">
           <p>
-            Đã xảy ra lỗi: {summaryError?.message || 'Không thể tóm tắt video'}
+            Đã xảy ra lỗi:{' '}
+            {summaryError?.message ||
+              'Không thể tóm tắt video, vui lòng thử lại.'}
           </p>
         </div>
       )}

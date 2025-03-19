@@ -97,6 +97,7 @@ export default function AdminLayout() {
         { path: '/summaryDoc', label: 'Tóm tắt văn bản' },
         { path: '/summaryFile', label: 'Tóm tắt tài liệu' },
         { path: '/summaryImage', label: 'Tóm tắt hình ảnh' },
+        { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
       ],
     },
     {
@@ -115,7 +116,6 @@ export default function AdminLayout() {
         { path: '/readImage', label: 'Đọc văn bản từ hình ảnh' },
       ],
     },
-    { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
   ]
 
   const dynamicNavItems = []

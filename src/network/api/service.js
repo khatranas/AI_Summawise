@@ -40,5 +40,5 @@ export const {
   useGetSumarizeYoutubeQuery,
   useGetYoutubeTranscriptQuery,
   useSpeedToTextMutation,
-  usePostImgMutation
-} = serviceAPI;
+  usePostImgMutation,
+} = serviceAPI
