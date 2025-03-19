@@ -1,4 +1,4 @@
-import { Facebook, Globe, Instagram, Mail, Phone, Twitter } from 'lucide-react'
+import { Globe, Mail, Phone } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import logo from '../../../../assets/image/sumawise.png'
 
@@ -7,7 +7,7 @@ const Footer = () => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-gradient-to-b from-white via-gray-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-600 dark:text-gray-300 relative overflow-hidden">
+    <footer className="border-t-2 border-primaryColor bg-gradient-to-b from-white via-gray-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-600 dark:text-gray-300 relative overflow-hidden">
       {/* Background lighting effects */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-20 -left-20 w-96 h-96 bg-purple-400 opacity-10 rounded-full filter blur-3xl"></div>
@@ -117,35 +117,11 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
       <div className="relative z-10 border-t border-primaryColor/20 py-6">
-        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm">
+        <div className="container mx-auto px-6 flex justify-center items-center text-sm text-center">
           <p className="text-gray-500 dark:text-gray-400">
             &copy; {year} Summawise. All rights reserved.
           </p>
-          <div className="flex space-x-5 mt-4 md:mt-0">
-            <a
-              href="#"
-              className="hover:text-primaryColor transition-all duration-300"
-              aria-label="Facebook"
-            >
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a
-              href="#"
-              className="hover:text-primaryColor transition-all duration-300"
-              aria-label="Twitter"
-            >
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a
-              href="#"
-              className="hover:text-primaryColor transition-all duration-300"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-5 h-5" />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

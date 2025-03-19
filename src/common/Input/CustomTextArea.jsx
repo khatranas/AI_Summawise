@@ -1,34 +1,43 @@
-import { useRef } from 'react';
-import PropTypes from 'prop-types';
-import { Controller } from 'react-hook-form';
-import { styled } from '@mui/material/styles';
-import { TextField, Box } from '@mui/material';
+import { Box, TextField } from '@mui/material'
+import { styled } from '@mui/material/styles'
+import PropTypes from 'prop-types'
+import { useRef } from 'react'
+import { Controller } from 'react-hook-form'
 
 // Styled Components
 const StyledWrapper = styled(Box)({
   position: 'relative',
   width: '100%',
-});
+})
 
 const StyledTextArea = styled(TextField)(({ theme }) => ({
   width: '100%',
+
   '& .MuiOutlinedInput-root': {
     transition: theme.transitions.create(['border-color', 'box-shadow']),
+    borderRadius: theme.shape.borderRadius * 2,
+
     '&:hover fieldset': {
       borderColor: theme.palette.primary.main,
-    }
+    },
+
+    '&.Mui-focused fieldset': {
+      borderColor: '#7C3AED',
+      borderWidth: 2,
+      boxShadow: `0 0 0 2px rgba(124, 58, 237, 0.3)`,
+    },
   },
-  // Style cho input container
+
   '& .MuiInputBase-root': {
-    maxHeight: '500px', // Chiều cao tối đa
-    overflow: 'auto',   // Thêm scroll khi cần
+    maxHeight: '500px',
+    overflow: 'auto',
   },
-  // Style cho input area
+
   '& .MuiInputBase-input': {
     minHeight: '100px',
     lineHeight: '1.5',
     padding: theme.spacing(2),
-    // Custom scrollbar
+
     '&::-webkit-scrollbar': {
       width: '8px',
       height: '8px',
@@ -45,7 +54,7 @@ const StyledTextArea = styled(TextField)(({ theme }) => ({
       },
     },
   },
-}));
+}))
 
 const TextArea = ({
   name,
@@ -58,16 +67,16 @@ const TextArea = ({
   onChange,
   value: propValue,
 }) => {
-  const textAreaRef = useRef(null);
+  const textAreaRef = useRef(null)
 
   const renderTextArea = (field) => {
-    const currentValue = field?.value || propValue || '';
-    
+    const currentValue = field?.value || propValue || ''
+
     const handleChange = (e) => {
-      const newValue = e.target.value;
-      if (field) field.onChange(newValue);
-      onChange?.(newValue);
-    };
+      const newValue = e.target.value
+      if (field) field.onChange(newValue)
+      onChange?.(newValue)
+    }
 
     return (
       <StyledWrapper>
@@ -85,8 +94,8 @@ const TextArea = ({
           variant="outlined"
         />
       </StyledWrapper>
-    );
-  };
+    )
+  }
 
   return control ? (
     <Controller
@@ -96,8 +105,8 @@ const TextArea = ({
     />
   ) : (
     renderTextArea()
-  );
-};
+  )
+}
 
 TextArea.propTypes = {
   name: PropTypes.string.isRequired,
@@ -109,7 +118,7 @@ TextArea.propTypes = {
   error: PropTypes.string,
   onChange: PropTypes.func,
   value: PropTypes.string,
-};
+}
 
 TextArea.defaultProps = {
   label: 'Nhập văn bản',
@@ -120,6 +129,6 @@ TextArea.defaultProps = {
   error: null,
   onChange: null,
   value: '',
-};
+}
 
-export default TextArea;
+export default TextArea

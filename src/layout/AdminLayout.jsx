@@ -97,10 +97,18 @@ export default function AdminLayout() {
         { path: '/summaryDoc', label: 'Tóm tắt văn bản' },
         { path: '/summaryFile', label: 'Tóm tắt tài liệu' },
         { path: '/summaryImage', label: 'Tóm tắt hình ảnh' },
-        { path: '/summaryHandwriting', label: 'Tóm tắt hình viết tay' },
       ],
     },
-    { path: '/quiz', label: 'Tạo trắc nghiệm' },
+    {
+      label: 'Trắc nghiệm',
+      children: [
+        { path: '/quizDoc', label: 'Tạo trắc nghiệm từ văn bản' },
+        { path: '/quizFile', label: 'Tạo trắc nghiệm từ tài liệu' },
+        { path: '/quizImage', label: 'Tạo trắc nghiệm từ hình ảnh' },
+      ],
+    },
+    // { path: '/quiz', label: 'Tạo trắc nghiệm' },
+    // { path: '/read', label: 'Đọc văn bản' },
   ]
 
   const dynamicNavItems = []

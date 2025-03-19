@@ -1,6 +1,3 @@
-
 export const SourceText = () => {
-    return (
-        <div>SourceText</div>
-    )
+  return <div>SourceText</div>
 }

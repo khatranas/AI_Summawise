@@ -1,3 +1,5 @@
+import ContentCopyIcon from '@mui/icons-material/ContentCopy'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import {
   Box,
   Button,
@@ -21,7 +23,7 @@ export const SummaryDocument = () => {
   const [summary, setSummary] = useState('')
   const [showInstructions, setShowInstructions] = useState(true)
 
-  const { control, handleSubmit, watch } = useForm({
+  const { control, handleSubmit, watch, resetField } = useForm({
     defaultValues: {
       content: '',
       language: 'vi',
@@ -54,29 +56,24 @@ export const SummaryDocument = () => {
   const handleSummarize = useCallback(
     async (data) => {
       const textToSummarize = data.content
-
       if (!textToSummarize?.trim()) {
         toast.error('Vui lòng nhập văn bản!')
         return
       }
-
       if (textStats.isOverLimit) {
         toast.error(
           `Văn bản vượt quá giới hạn ${textStats.maxChars.toLocaleString()} ký tự!`,
         )
         return
       }
-
       setIsLoading(true)
       setSummary('')
       setShowInstructions(false)
-
       try {
         const response = await axiosApi.summarizeText({
           text: textToSummarize,
           language: data.language,
         })
-
         if (response.success && response.data) {
           setSummary(response.data)
           toast.success('Tóm tắt thành công!')
@@ -99,19 +96,18 @@ export const SummaryDocument = () => {
   }, [summary])
 
   return (
-    <Box className="min-h-screen bg-gradient-to-r from-violet-50 to-purple-100 p-8 font-sans">
+    <Box className="min-h-screen bg-gradient-to-r from-violet-50 to-purple-100 p-10 font-sans">
       <Paper
         elevation={4}
-        className="max-w-6xl mt-20 mx-auto rounded-3xl p-8 shadow-lg bg-white border border-violet-200 transition-all"
+        className="max-w-6xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-violet-200 transition-all"
       >
         <Typography
           variant="h3"
           align="center"
           className="font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-violet-500 to-indigo-500 animate-fade-in"
         >
-          ✨ Tóm tắt văn bản AI ✨
+          ✨ Tóm tắt văn bản ✨
         </Typography>
-
         <form onSubmit={handleSubmit(handleSummarize)}>
           <Box className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
             {/* Left Column */}
@@ -124,7 +120,6 @@ export const SummaryDocument = () => {
                   {`${textStats.wordCount} từ`}
                 </Typography>
               </Box>
-
               <Box className="px-2">
                 <Controller
                   name="content"
@@ -134,7 +129,7 @@ export const SummaryDocument = () => {
                       {...field}
                       value={content}
                       label="Văn bản cần tóm tắt"
-                      placeholder="Nhập văn bản cần tóm tắt vào đây..."
+                      placeholder="Nhập/ dán văn bản cần tóm tắt vào đây..."
                       maxLength={textStats.maxChars}
                       disabled={isLoading}
                       language={selectedLanguage}
@@ -147,8 +142,6 @@ export const SummaryDocument = () => {
                     />
                   )}
                 />
-
-                {/* Options */}
                 <Box className="flex justify-between mt-6 gap-4">
                   {/* Language Select */}
                   <Controller
@@ -165,7 +158,7 @@ export const SummaryDocument = () => {
                         <Select
                           {...field}
                           disabled={isLoading}
-                          className="rounded-xl bg-white"
+                          className="!rounded-xl !border !border-primaryColor"
                           MenuProps={{
                             PaperProps: { style: { maxHeight: 150 } },
                           }}
@@ -196,7 +189,7 @@ export const SummaryDocument = () => {
                         <Select
                           {...field}
                           disabled={isLoading}
-                          className="rounded-xl bg-white"
+                          className="!rounded-xl !border !border-primaryColor"
                         >
                           {SUMMARY_OPTIONS.map((option) => (
                             <MenuItem key={option.value} value={option.value}>
@@ -208,8 +201,6 @@ export const SummaryDocument = () => {
                     )}
                   />
                 </Box>
-
-                {/* Submit Button */}
                 <Box className="mt-6 text-right">
                   <Button
                     type="submit"
@@ -238,7 +229,6 @@ export const SummaryDocument = () => {
                 </Box>
               </Box>
             </Box>
-
             {/* Right Column */}
             <Box className="border-l-4 border-violet-300 px-8 py-8 bg-gradient-to-br from-white to-violet-50 rounded-2xl shadow-md space-y-6 transition-all animate-slide-in-right">
               {showInstructions ? (
@@ -257,12 +247,59 @@ export const SummaryDocument = () => {
                 </Box>
               ) : (
                 <Box className="space-y-6">
-                  <Typography
-                    variant="subtitle1"
-                    className="text-violet-700 font-bold flex justify-between items-center"
-                  >
-                    ✨ Kết quả tóm tắt ({summaryWordCount} từ)
-                  </Typography>
+                  <Box className="flex justify-between items-center">
+                    <Typography
+                      variant="subtitle1"
+                      className="text-violet-700 font-bold"
+                    >
+                      ✨ Kết quả tóm tắt ({summaryWordCount} từ)
+                    </Typography>
+                    <Box className="flex space-x-2">
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        onClick={() => {
+                          if (!summary) return
+                          navigator.clipboard.writeText(summary)
+                          toast.success('Đã sao chép kết quả!')
+                        }}
+                        sx={{
+                          minWidth: '36px',
+                          padding: '6px',
+                          color: '#7C3AED',
+                          borderColor: '#7C3AED',
+                          '&:hover': {
+                            backgroundColor: '#F3E8FF',
+                            borderColor: '#6D28D9',
+                          },
+                        }}
+                      >
+                        <ContentCopyIcon fontSize="small" />
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        onClick={() => {
+                          setSummary('')
+                          resetField('content')
+                          setShowInstructions(true)
+                          toast.info('Đã xóa kết quả tóm tắt')
+                        }}
+                        sx={{
+                          minWidth: '36px',
+                          padding: '6px',
+                          color: '#EF4444',
+                          borderColor: '#EF4444',
+                          '&:hover': {
+                            backgroundColor: '#FEE2E2',
+                            borderColor: '#DC2626',
+                          },
+                        }}
+                      >
+                        <DeleteOutlineIcon fontSize="small" />
+                      </Button>
+                    </Box>
+                  </Box>
                   <Paper
                     elevation={3}
                     className="p-6 rounded-2xl bg-white text-gray-800 shadow-inner min-h-[150px] transition-all"
