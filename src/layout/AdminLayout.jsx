@@ -107,8 +107,15 @@ export default function AdminLayout() {
         { path: '/quizImage', label: 'Tạo trắc nghiệm từ hình ảnh' },
       ],
     },
-    // { path: '/quiz', label: 'Tạo trắc nghiệm' },
-    // { path: '/read', label: 'Đọc văn bản' },
+    {
+      label: 'Đọc văn bản',
+      children: [
+        { path: '/readDoc', label: 'Đọc văn bản từ văn bản' },
+        { path: '/readFile', label: 'Đọc văn bản từ tài liệu' },
+        { path: '/readImage', label: 'Đọc văn bản từ hình ảnh' },
+      ],
+    },
+    { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
   ]
 
   const dynamicNavItems = []
