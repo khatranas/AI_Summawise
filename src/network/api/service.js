@@ -8,7 +8,14 @@ export const serviceAPI = api.injectEndpoints({
   endpoints: (builder) => ({
     postImg: builder.mutation({
       query: (payload) => ({
-        url: `${AppConfig.apiBase}ocr/image-to-text`,
+        url: `${AppConfig.apiBase}file-process/ocr`,
+        method: 'POST',
+        body: payload,
+      }),
+    }),
+    speedToText: builder.mutation({
+      query: (payload) => ({
+        url: `${AppConfig.apiBase}tts/generate`,
         method: 'POST',
         body: payload,
       }),
@@ -17,4 +24,7 @@ export const serviceAPI = api.injectEndpoints({
   overrideExisting: false,
 })
 
-export const { usePostImgMutation } = serviceAPI
+export const {
+  useSpeedToTextMutation,
+  usePostImgMutation
+} = serviceAPI;

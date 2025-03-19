@@ -15,6 +15,9 @@ import { SummaryDocument } from './pages/SummaryDocument'
 import { SummaryFile } from './pages/SummaryFile'
 import SummaryImage from './pages/SummaryImage'
 
+import SumarizeYoutube from './pages/SumarizeYoutube'
+import TextToSpeech from './pages/SpeedToText'
+
 export default function App() {
   return (
     <RecoilRoot>
@@ -30,6 +33,8 @@ export default function App() {
           <Route path="/quizDoc" element={<QuizDocument />} />
           <Route path="/quizFile" element={<QuizFile />} />
           <Route path="/quizImage" element={<QuizImage />} />
+          <Route path='/text-to-speed' element={<TextToSpeech />} />
+          <Route path='/sumarize-youtube' element={<SumarizeYoutube />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
