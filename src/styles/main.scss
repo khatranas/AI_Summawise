@@ -1,3 +1,7 @@
 @use './global.scss' as *;
 @use './base/_reset.scss' as *;
 @use './base/_typography.scss' as *;
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+body {
+    font-family: 'Roboto', sans-serif;
+  }
