@@ -4,8 +4,10 @@ import { Cookies } from 'react-cookie';
 // Create a cookies instance
 const cookies = new Cookies();
 
-// Xác định baseURL an toàn
-const baseURL = import.meta.env.VITE_API_URL;
+// Xác định baseURL
+const baseURL = import.meta.env.VITE_API_URL || 'http://52.163.63.205/api';
+
+// Kiểm tra xem cần chuyển từ HTTP sang HTTPS không
 const secureBaseURL = 
   window.location.protocol === 'https:' && baseURL.startsWith('http:') 
   ? baseURL.replace('http:', 'https:') 
@@ -13,15 +15,18 @@ const secureBaseURL =
 
 const axiosService = axios.create({
   baseURL: secureBaseURL,
-  timeout: 10000,
+  timeout: 15000, // Tăng timeout lên để đảm bảo request có đủ thời gian
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
+    // Không cần thêm Access-Control-Allow-Origin ở client, 
+    // đây là header mà server phải gửi về
   },
-  withCredentials: true, // Hỗ trợ cookies nếu cần
+  // Sửa lại withCredentials dựa vào yêu cầu xác thực
+  withCredentials: false, // Đặt thành false nếu API không yêu cầu gửi cookies
 });
 
-// Request interceptor - thêm token và headers CORS
+// Request interceptor - thêm token và headers
 axiosService.interceptors.request.use(
   (config) => {
     // Cập nhật token từ cookie mỗi khi gửi request
@@ -30,8 +35,11 @@ axiosService.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
     
-    // Thêm headers CORS
-    config.headers['X-Requested-With'] = 'XMLHttpRequest';
+    // Thêm timestamp để tránh cache
+    config.params = {
+      ...config.params,
+      _t: Date.now()
+    };
     
     return config;
   },
@@ -44,13 +52,42 @@ axiosService.interceptors.response.use(
     return response.data;
   },
   async (error) => {
-    // Xử lý lỗi CORS và Network
+    // Xử lý và ghi log chi tiết lỗi CORS
     if (error.message && (
         error.message.includes('Network Error') || 
         error.message.includes('CORS') ||
         error.code === 'ERR_NETWORK'
       )) {
-      console.error('CORS or Network Error:', error);
+      console.error('CORS or Network Error Details:', {
+        message: error.message,
+        code: error.code,
+        config: {
+          url: error.config?.url,
+          method: error.config?.method,
+          baseURL: error.config?.baseURL,
+          headers: error.config?.headers,
+        }
+      });
+      
+      // Thử gọi lại với cấu hình khác nếu là lỗi CORS
+      if (error.message.includes('CORS') && !error.config._corsRetry) {
+        const originalRequest = error.config;
+        originalRequest._corsRetry = true;
+        
+        // Thử lại với cấu hình CORS khác
+        originalRequest.withCredentials = false;
+        
+        // Nếu đang gọi đến domain khác, thử sử dụng proxy
+        if (originalRequest.url.includes('52.163.63.205')) {
+          // Nếu bạn đã cấu hình proxy trong vite.config.js
+          const newUrl = originalRequest.url.replace('http://52.163.63.205/api', '/api');
+          originalRequest.url = newUrl;
+          return axiosService(originalRequest);
+        }
+        
+        return axiosService(originalRequest);
+      }
+      
       return Promise.reject(new Error('Network error. Please check your connection or contact support if the issue persists.'));
     }
 
@@ -70,23 +107,24 @@ axiosService.interceptors.response.use(
 
       try {
         // Sử dụng URL đúng cho refresh token endpoint
-        const refreshUrl = `${secureBaseURL}/api/auth/refresh-token`;
+        const refreshUrl = `${secureBaseURL}/auth/refresh-token`;
         
+        // Sử dụng instance axios mới để tránh interceptors
         const response = await axios.post(refreshUrl, 
-          { refreshToken }, // Gửi refreshToken trong body nếu API yêu cầu
+          { refreshToken }, // Gửi refreshToken trong body
           {
             headers: {
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${refreshToken}`,
             },
-            withCredentials: true,
+            withCredentials: false, // Đặt giống với cấu hình chính
           }
         );
 
-        // Lấy token mới từ response
-        const newAccessToken = response.data.accessToken;
-
-        if (newAccessToken) {
+        // Kiểm tra response
+        if (response.data && response.data.accessToken) {
+          const newAccessToken = response.data.accessToken;
+          
           // Cập nhật token trong cookie
           cookies.set('accessToken', newAccessToken, { path: '/' });
           
@@ -96,16 +134,20 @@ axiosService.interceptors.response.use(
           // Thực hiện lại request gốc
           return axiosService(originalRequest);
         } else {
+          console.error('Token refresh failed: Invalid response format');
           clearUserSession();
           return Promise.reject(new Error('Failed to refresh token'));
         }
       } catch (refreshError) {
+        console.error('Token refresh error:', refreshError);
         clearUserSession();
         return Promise.reject(refreshError);
       }
     }
 
-    return Promise.reject(error);
+    // Xử lý các lỗi HTTP khác
+    const errorMessage = error.response?.data?.message || error.message || 'Unknown error occurred';
+    return Promise.reject(new Error(errorMessage));
   }
 );
 
@@ -113,8 +155,20 @@ axiosService.interceptors.response.use(
 function clearUserSession() {
   localStorage?.clear();
   ['refreshToken', 'accessToken'].forEach((key) => cookies.remove(key, { path: '/' }));
+  // Thông báo cho người dùng
+  console.log('Session expired. Please login again.');
   // Có thể thêm logic chuyển hướng người dùng đến trang đăng nhập
   // window.location.href = '/login';
 }
+
+// Thêm phương thức debug để kiểm tra cấu hình
+axiosService.debugConfig = () => {
+  console.log('Current Axios Configuration:', {
+    baseURL: axiosService.defaults.baseURL,
+    timeout: axiosService.defaults.timeout,
+    headers: axiosService.defaults.headers,
+    withCredentials: axiosService.defaults.withCredentials
+  });
+};
 
 export default axiosService;
