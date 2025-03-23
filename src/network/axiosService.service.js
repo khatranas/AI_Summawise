@@ -8,14 +8,10 @@ const cookies = new Cookies();
 const baseURL = import.meta.env.VITE_API_URL || 'http://52.163.63.205/api';
 
 // Kiểm tra xem cần chuyển từ HTTP sang HTTPS không
-const secureBaseURL = 
-  window.location.protocol === 'http:' && baseURL.startsWith('http:') 
-  ? baseURL.replace('http:', 'http:') 
-  : baseURL;
 
 
 const axiosService = axios.create({
-  baseURL: secureBaseURL,
+  baseURL: baseURL,
   timeout: 15000, // Tăng timeout lên để đảm bảo request có đủ thời gian
   headers: {
     'Content-Type': 'application/json',
