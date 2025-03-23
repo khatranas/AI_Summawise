@@ -9,9 +9,10 @@ const baseURL = import.meta.env.VITE_API_URL || 'http://52.163.63.205/api';
 
 // Kiểm tra xem cần chuyển từ HTTP sang HTTPS không
 const secureBaseURL = 
-  window.location.protocol === 'https:' && baseURL.startsWith('http:') 
-  ? baseURL.replace('http:', 'https:') 
+  window.location.protocol === 'http:' && baseURL.startsWith('http:') 
+  ? baseURL.replace('http:', 'http:') 
   : baseURL;
+
 
 const axiosService = axios.create({
   baseURL: secureBaseURL,
