@@ -11,8 +11,9 @@ import {
   Paper,
   TextField,
   Typography,
+  Tooltip,
 } from '@mui/material'
-import { Upload } from 'lucide-react'
+import { Upload, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 export const SearchFile = () => {
@@ -20,34 +21,67 @@ export const SearchFile = () => {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [fileData, setFileData] = useState(null)
 
   // Upload file handler
   const handleFileUpload = (e) => {
     const file = e.target.files[0]
     if (file) {
       setFileName(file.name)
-      // Gọi API xử lý file ở đây nếu có
+      setFileData(file)
     }
   }
 
-  // Gửi câu hỏi
+  // Clear chat history
+  const handleClearChat = () => {
+    setMessages([])
+  }
+
+  // Send question to API
   const handleSend = async () => {
-    if (!input.trim()) return
+    if (!input.trim() || !fileData) return
 
     const userMessage = { sender: 'user', text: input }
     setMessages((prev) => [...prev, userMessage])
     setInput('')
     setLoading(true)
 
-    // Giả lập delay API trả lời
-    setTimeout(() => {
+    try {
+      // Create form data for API request
+      const formData = new FormData()
+      formData.append('file', fileData)
+      formData.append('query', userMessage.text)
+
+      // Make API request
+      const response = await fetch('http://localhost:8000/upload-and-search', {
+        method: 'POST',
+        body: formData,
+      })
+
+      if (!response.ok) {
+        throw new Error('API request failed')
+      }
+
+      const data = await response.json()
+
+      // Add bot response
       const botReply = {
         sender: 'bot',
-        text: `Phản hồi cho: "${userMessage.text}"`,
+        text: data.answer,
       }
+      
       setMessages((prev) => [...prev, botReply])
+    } catch (error) {
+      console.error('Error:', error)
+      // Add error message
+      const errorMessage = {
+        sender: 'bot',
+        text: 'Xin lỗi, có lỗi xảy ra khi xử lý yêu cầu của bạn.',
+      }
+      setMessages((prev) => [...prev, errorMessage])
+    } finally {
       setLoading(false)
-    }, 1000)
+    }
   }
 
   return (
@@ -60,7 +94,7 @@ export const SearchFile = () => {
           boxShadow: `0 8px 30px rgba(14, 116, 144, 0.15)`,
         }}
       >
-        {/* Tiêu đề */}
+        {/* Title */}
         <Typography
           variant="h4"
           gutterBottom
@@ -96,7 +130,7 @@ export const SearchFile = () => {
         </Typography>
 
         {/* Upload file */}
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
           <Button
             component="label"
             variant="outlined"
@@ -111,11 +145,24 @@ export const SearchFile = () => {
           >
             <Upload style={{ marginRight: 8 }} />
             Tải File Lên
-            <input type="file" hidden onChange={handleFileUpload} />
+            <input type="file" hidden onChange={handleFileUpload} accept=".pdf,.docx,.txt" />
           </Button>
 
+          {messages.length > 0 && (
+            <Tooltip title="Xóa tất cả tin nhắn">
+              <Button
+                variant="outlined"
+                color="error"
+                onClick={handleClearChat}
+                startIcon={<Trash2 size={18} />}
+              >
+                Xóa Chat
+              </Button>
+            </Tooltip>
+          )}
+
           {fileName && (
-            <Typography sx={{ mt: 1 }} color="text.secondary">
+            <Typography sx={{ ml: 2 }} color="text.secondary">
               Đã chọn: {fileName}
             </Typography>
           )}
@@ -133,11 +180,14 @@ export const SearchFile = () => {
             border: '1px solid #E0E0E0',
             borderRadius: 2,
             backgroundColor: '#F9FAFB',
+            position: 'relative',
           }}
         >
           {messages.length === 0 ? (
-            <Typography color="text.secondary">
-              Bạn chưa có câu hỏi nào. Hãy nhập câu hỏi vào bên dưới!
+            <Typography color="text.secondary" align="center">
+              {fileData ? 
+                "Hãy nhập câu hỏi về nội dung file của bạn!" : 
+                "Vui lòng tải lên một tệp PDF trước khi đặt câu hỏi."}
             </Typography>
           ) : (
             <List>
@@ -183,7 +233,7 @@ export const SearchFile = () => {
           )}
         </Box>
 
-        {/* Input câu hỏi */}
+        {/* Input question */}
         <Box
           component="form"
           onSubmit={(e) => {
@@ -197,10 +247,11 @@ export const SearchFile = () => {
         >
           <TextField
             fullWidth
-            placeholder="Nhập câu hỏi của bạn..."
+            placeholder={fileData ? "Nhập câu hỏi về nội dung file..." : "Vui lòng tải file lên trước..."}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             variant="outlined"
+            disabled={!fileData}
             sx={{
               '& .MuiOutlinedInput-root': {
                 borderRadius: 3,
@@ -219,7 +270,7 @@ export const SearchFile = () => {
               width: '56px',
               height: '56px',
             }}
-            disabled={!input.trim() || loading}
+            disabled={!input.trim() || loading || !fileData}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
