@@ -18,7 +18,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material'
-import { FileText, Upload } from 'lucide-react'
+import { Upload } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -32,9 +32,6 @@ export default function ReadFromFile() {
   const [fileName, setFileName] = useState('')
   const [playbackStatus, setPlaybackStatus] = useState('idle')
   const audioRef = useRef(null)
-
-  const primaryColor = '#7C3AED'
-  const primaryDark = '#5B21B6'
 
   const generateRandomFileName = () => {
     const timestamp = Date.now()
@@ -168,7 +165,7 @@ export default function ReadFromFile() {
         sx={{
           p: 5,
           borderRadius: 4,
-          boxShadow: `0 8px 30px rgba(124, 58, 237, 0.15)`,
+          boxShadow: `0 8px 30px rgba(14, 116, 144, 0.15)`, // primaryColor
         }}
       >
         <Typography
@@ -178,10 +175,26 @@ export default function ReadFromFile() {
             display: 'flex',
             alignItems: 'center',
             fontWeight: 600,
-            color: primaryColor,
+            color: '#0E7490',
           }}
         >
-          <FileText style={{ marginRight: 8 }} />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="35"
+            height="35"
+            viewBox="0 0 21 21"
+          >
+            <g
+              fill="none"
+              fillRule="evenodd"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m10.39 2.615l.11-.004a2.893 2.893 0 0 1 3 2.891V9.5a3 3 0 1 1-6 0V5.613a3 3 0 0 1 2.89-2.998" />
+              <path d="M15.5 9.5a5 5 0 0 1-9.995.217L5.5 9.5m5 5v4" />
+            </g>
+          </svg>
           Chuyển File Thành Giọng Nói
         </Typography>
 
@@ -199,11 +212,11 @@ export default function ReadFromFile() {
             component="label"
             variant="outlined"
             sx={{
-              color: primaryColor,
-              borderColor: primaryColor,
+              color: '#0E7490',
+              borderColor: '#0E7490',
               '&:hover': {
-                borderColor: primaryDark,
-                backgroundColor: `${primaryColor}10`,
+                borderColor: '#06B6D4',
+                backgroundColor: `#0E749010`,
               },
             }}
           >
@@ -246,10 +259,10 @@ export default function ReadFromFile() {
                       borderRadius: 2,
                     },
                     '& label.Mui-focused': {
-                      color: primaryColor,
+                      color: '#0E7490',
                     },
                     '& .MuiOutlinedInput-root.Mui-focused fieldset': {
-                      borderColor: primaryColor,
+                      borderColor: '#0E7490',
                     },
                   }}
                 />
@@ -261,7 +274,7 @@ export default function ReadFromFile() {
                 id="voice-select-label"
                 sx={{
                   '&.Mui-focused': {
-                    color: primaryColor,
+                    color: '#0E7490',
                   },
                 }}
               >
@@ -277,13 +290,13 @@ export default function ReadFromFile() {
                     label="Giọng Nói"
                     sx={{
                       '& .MuiOutlinedInput-notchedOutline': {
-                        borderColor: primaryColor,
+                        borderColor: '#0E7490',
                       },
                       '&:hover .MuiOutlinedInput-notchedOutline': {
-                        borderColor: primaryDark,
+                        borderColor: '#06B6D4',
                       },
                       '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                        borderColor: primaryColor,
+                        borderColor: '#0E7490',
                       },
                     }}
                   >
@@ -304,8 +317,7 @@ export default function ReadFromFile() {
                 gutterBottom
                 sx={{ fontWeight: 500 }}
               >
-                Tốc Độ Nói:{' '}
-                <span style={{ color: primaryColor }}>{speed}x</span>
+                Tốc Độ Nói: <span style={{ color: '#0E7490' }}>{speed}x</span>
               </Typography>
               <Controller
                 name="speed"
@@ -321,7 +333,7 @@ export default function ReadFromFile() {
                     max={2.0}
                     valueLabelDisplay="auto"
                     sx={{
-                      color: primaryColor,
+                      color: '#0E7490',
                     }}
                   />
                 )}
@@ -348,9 +360,9 @@ export default function ReadFromFile() {
                   }
                   sx={{
                     minWidth: '180px',
-                    backgroundColor: primaryColor,
+                    backgroundColor: '#0E7490',
                     '&:hover': {
-                      backgroundColor: primaryDark,
+                      backgroundColor: '#06B6D4',
                     },
                   }}
                 >
@@ -362,11 +374,11 @@ export default function ReadFromFile() {
                   startIcon={<DeleteIcon />}
                   onClick={clearText}
                   sx={{
-                    color: primaryColor,
-                    borderColor: primaryColor,
+                    color: '#0E7490',
+                    borderColor: '#0E7490',
                     '&:hover': {
-                      borderColor: primaryDark,
-                      backgroundColor: `${primaryColor}10`,
+                      borderColor: '#06B6D4',
+                      backgroundColor: `#0E749010`,
                     },
                   }}
                 >
@@ -387,11 +399,11 @@ export default function ReadFromFile() {
                   onClick={playAudio}
                   disabled={!isSuccess || !data?.audioUrl}
                   sx={{
-                    color: primaryColor,
-                    borderColor: primaryColor,
+                    color: '#0E7490',
+                    borderColor: '#0E7490',
                     '&:hover': {
-                      borderColor: primaryDark,
-                      backgroundColor: `${primaryColor}10`,
+                      borderColor: '#06B6D4',
+                      backgroundColor: `#0E749010`,
                     },
                   }}
                 >
@@ -428,9 +440,9 @@ export default function ReadFromFile() {
               sx={{
                 mt: 2,
                 p: 3,
-                border: `1px solid ${primaryColor}30`,
+                border: `1px solid #0E749030`,
                 borderRadius: 2,
-                backgroundColor: `${primaryColor}05`,
+                backgroundColor: `#0E749005`,
               }}
             >
               <audio controls style={{ width: '100%' }}>

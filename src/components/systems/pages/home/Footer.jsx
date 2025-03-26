@@ -7,16 +7,14 @@ const Footer = () => {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t-2 border-primaryColor bg-gradient-to-b from-white via-gray-50 to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-600 dark:text-gray-300 relative overflow-hidden">
-      {/* Background lighting effects */}
+    <footer className="border-t-2 border-primaryColor bg-gradient-to-b from-white via-sky-50 to-sky-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-600 dark:text-gray-300 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-20 -left-20 w-96 h-96 bg-purple-400 opacity-10 rounded-full filter blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-fuchsia-500 opacity-10 rounded-full filter blur-3xl"></div>
+        <div className="absolute -top-20 -left-20 w-96 h-96 bg-cyan-400 opacity-10 rounded-full filter blur-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500 opacity-10 rounded-full filter blur-3xl"></div>
       </div>
 
       <div className="relative z-10 container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Logo + Info */}
           <div className="space-y-6">
             <div className="flex items-center">
               <img
@@ -36,21 +34,21 @@ const Footer = () => {
             <div className="space-y-3 text-sm">
               <a
                 href="#"
-                className="flex items-center text-gray-500 hover:text-primaryColor transition duration-300"
+                className="flex items-center text-gray-600 dark:text-gray-400 hover:text-primaryColor transition duration-300"
               >
                 <Globe className="w-5 h-5 mr-2" />
                 www.summawise.com
               </a>
               <a
                 href="tel:0845089756"
-                className="flex items-center text-gray-500 hover:text-primaryColor transition duration-300"
+                className="flex items-center text-gray-600 dark:text-gray-400 hover:text-primaryColor transition duration-300"
               >
                 <Phone className="w-5 h-5 mr-2" />
                 0845089756
               </a>
               <a
                 href="mailto:info@summawise.com"
-                className="flex items-center text-gray-500 hover:text-primaryColor transition duration-300"
+                className="flex items-center text-gray-600 dark:text-gray-400 hover:text-primaryColor transition duration-300"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 info@summawise.com
@@ -68,7 +66,7 @@ const Footer = () => {
                 <li key={item}>
                   <a
                     href="#"
-                    className="hover:text-primaryColor transition duration-300"
+                    className="text-gray-600 dark:text-gray-400 hover:text-primaryColor transition duration-300"
                   >
                     {item}
                   </a>
@@ -91,7 +89,7 @@ const Footer = () => {
                 <li key={item.name}>
                   <a
                     href={item.href}
-                    className="hover:text-primaryColor transition duration-300"
+                    className="text-gray-600 dark:text-gray-400 hover:text-primaryColor transition duration-300"
                   >
                     {item.name}
                   </a>
@@ -110,13 +108,14 @@ const Footer = () => {
             </p>
             <button
               onClick={() => navigate('/sign-up')}
-              className="px-6 py-3 text-sm font-medium text-white bg-primaryColor rounded-full shadow-md hover:bg-purple-600 transition-all duration-300"
+              className="px-6 py-3 text-sm font-medium text-white bg-primaryColor rounded-full shadow-md hover:bg-primaryDark transition-all duration-300"
             >
               Đăng ký ngay
             </button>
           </div>
         </div>
       </div>
+
       <div className="relative z-10 border-t border-primaryColor/20 py-6">
         <div className="container mx-auto px-6 flex justify-center items-center text-sm text-center">
           <p className="text-gray-500 dark:text-gray-400">

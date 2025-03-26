@@ -10,8 +10,8 @@ module.exports = {
         sans: ['Inter', 'Roboto', 'Arial', 'sans-serif'],
       },
       colors: {
-        primaryDark: '#5B21B6',
-        primaryColor: '#7C3AED',
+        primaryDark: '#06B6D4',
+        primaryColor: '#0E7490',
       },
     },
   },

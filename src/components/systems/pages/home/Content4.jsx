@@ -27,11 +27,11 @@ const Content4 = () => {
     <section
       ref={ref}
       className={clsx(
-        'relative py-28 md:py-40 bg-gradient-to-r from-[#7C3AED] via-[#A78BFA] to-[#F0ABFC] text-white overflow-hidden',
+        'relative py-20 bg-gradient-to-r from-[#0E7490] via-[#06B6D4] to-[#99F6E4] text-white overflow-hidden',
       )}
     >
       {/* Hiệu ứng blur glow */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#7C3AED]/20 to-transparent blur-3xl opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#06B6D4]/20 to-transparent blur-3xl opacity-40 pointer-events-none" />
 
       {/* Nội dung */}
       <div className="relative container mx-auto px-6">
@@ -50,7 +50,7 @@ const Content4 = () => {
               key={index}
               className="flex flex-col items-center justify-center text-center bg-white/10 backdrop-blur-xl rounded-2xl p-10 shadow-2xl hover:scale-105 transition-transform duration-500"
             >
-              <div className="mb-6 bg-gradient-to-r from-[#C4B5FD] to-[#F0ABFC] p-6 rounded-full">
+              <div className="mb-6 bg-gradient-to-r from-[#67E8F9] to-[#06B6D4] p-6 rounded-full">
                 {stat.icon}
               </div>
               <div className="text-5xl md:text-6xl font-extrabold text-white drop-shadow-sm">

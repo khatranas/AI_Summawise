@@ -10,15 +10,13 @@ import {
   useSearchParams,
 } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import logo from '../assets/image/sumawise.png'
 import Footer from '../components/systems/pages/home/Footer'
 import { axiosApi } from '../network/api/api'
 import { useGetProfileQuery } from '../network/api/authen'
 
 export default function AdminLayout() {
-  const [cookies, setCookie, removeCookie] = useCookies([
-    'accessToken',
-    'darkMode',
-  ])
+  const [removeCookie] = useCookies(['accessToken'])
   const navigate = useNavigate()
   const location = useLocation()
   const { data } = useGetProfileQuery()
@@ -27,22 +25,15 @@ export default function AdminLayout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const hasCheckedPayment = useRef(false)
 
-  const [isDarkMode, setIsDarkMode] = useState(false)
+  // const [isDarkMode, setIsDarkMode] = useState(false)
   const [loadingPayment, setLoadingPayment] = useState(false)
 
   // Dark mode handler
-  useEffect(() => {
-    const dark = cookies.darkMode === 'true'
-    setIsDarkMode(dark)
-    document.body.classList.toggle('dark', dark)
-  }, [cookies.darkMode])
-
-  const toggleDarkMode = () => {
-    const newMode = !isDarkMode
-    setIsDarkMode(newMode)
-    setCookie('darkMode', newMode.toString(), { path: '/' })
-    document.body.classList.toggle('dark', newMode)
-  }
+  // useEffect(() => {
+  //   const dark = cookies.darkMode === 'true'
+  //   setIsDarkMode(dark)
+  //   document.body.classList.toggle('dark', dark)
+  // }, [cookies.darkMode])
 
   // Payment checking
   useEffect(() => {
@@ -116,6 +107,7 @@ export default function AdminLayout() {
         { path: '/readImage', label: 'Đọc văn bản từ hình ảnh' },
       ],
     },
+    { path: '/searchFile', label: 'Tìm kiếm từ file' },
   ]
 
   const dynamicNavItems = []
@@ -131,8 +123,12 @@ export default function AdminLayout() {
       {/* Header */}
       <header className="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-gray-800/80 shadow-md border-b border-gray-200 dark:border-gray-700 backdrop-blur-md">
         <div className="container mx-auto flex items-center justify-between py-3 px-4 lg:px-0">
-          {/* Logo */}
           <NavLink to="/" className="flex items-center space-x-2">
+            <img
+              src={logo || '/placeholder.svg'}
+              alt="Logo"
+              className="w-14 h-14 mr-2 rounded-xl shadow-md"
+            />
             <h1 className="text-2xl font-bold text-primaryColor tracking-wide">
               SUMMAWISE
             </h1>
@@ -319,13 +315,13 @@ export default function AdminLayout() {
             )}
 
             {/* Dark Mode Toggle */}
-            <button
+            {/* <button
               onClick={toggleDarkMode}
               className="w-9 h-9 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 transition"
               aria-label="Toggle Dark Mode"
             >
               {isDarkMode ? '🌙' : '☀️'}
-            </button>
+            </button> */}
           </div>
         </div>
 
@@ -350,7 +346,7 @@ export default function AdminLayout() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pt-16 px-4 lg:px-0">
+      <main className="flex-1 pt-20 px-4 lg:px-0">
         {loadingPayment && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
             <div className="bg-white dark:bg-gray-800 p-5 rounded-md shadow-lg">

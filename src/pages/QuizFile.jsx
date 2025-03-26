@@ -1,7 +1,7 @@
-import { Box, CircularProgress, Paper, Typography } from '@mui/material'
+import { Box, Paper, Typography } from '@mui/material'
 import { Button, Input, Radio, Slider, Tooltip } from 'antd'
 import { FileText, Upload, XCircle } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { useRecoilState } from 'recoil'
@@ -20,6 +20,10 @@ export default function QuizFile() {
   const [fileName, setFileName] = useState('')
   const [fileContent, setFileContent] = useState('')
   const [updateIMG] = usePostImgMutation()
+
+  useEffect(() => {
+    setQuestions('')
+  }, [setQuestions])
 
   const navigate = useNavigate()
   const handleSelect = (questionId, selectedOptionId) => {
@@ -103,19 +107,19 @@ export default function QuizFile() {
     Object.keys(selectedAnswers).length === questions.length
 
   return (
-    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-violet-50 to-purple-100 p-10 font-sans">
+    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-blue-100 p-20 font-sans">
       <Paper
         elevation={4}
-        className="max-w-7xl mx-auto rounded-3xl p-8 shadow-2xl bg-white/80 backdrop-blur-lg border border-violet-200 transition-all duration-500"
+        className="max-w-7xl mx-auto rounded-3xl p-8 shadow-2xl bg-white/80 backdrop-blur-lg border border-cyan-200 transition-all duration-500"
       >
         {questions.length > 0 ? (
           <>
             <Typography
               variant="h3"
               align="center"
-              className="font-extrabold mb-10 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 drop-shadow-md"
+              className="font-extrabold mb-10 text-transparent bg-clip-text bg-gradient-to-r from-primaryDark via-primaryColor to-primaryColor drop-shadow-md"
             >
-              📝 Trắc nghiệm
+              Trắc nghiệm
             </Typography>
 
             <div className="flex justify-center flex-wrap gap-4 mb-12 mt-10">
@@ -129,7 +133,7 @@ export default function QuizFile() {
                       isCurrent
                         ? 'bg-primaryColor text-white border-primaryColor scale-110 shadow-md'
                         : isSelected
-                        ? 'bg-primaryColor/20 text-primaryColor border-primaryColor/30'
+                        ? 'bg-primaryDark/20 text-primaryDark border-primaryDark/30'
                         : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100'
                     } hover:scale-105`}
                     onClick={() => setCurrentQuestionIndex(index)}
@@ -171,7 +175,7 @@ export default function QuizFile() {
                             questions[currentQuestionIndex].id
                           ] === option.id
                             ? 'border-primaryColor bg-primaryColor/10 text-primaryColor'
-                            : 'border-gray-200 bg-white hover:border-primaryColor/40 hover:shadow-md'
+                            : 'border-gray-200 bg-white hover:border-primaryDark/40 hover:shadow-md'
                         }`}
                   >
                     {option.text}
@@ -185,25 +189,69 @@ export default function QuizFile() {
               <Button
                 onClick={prevQuestion}
                 disabled={currentQuestionIndex === 0}
-                className="flex items-center gap-2 bg-gray-200 text-gray-800 px-6 py-3 rounded-xl hover:bg-gray-300 hover:scale-105 transition-all duration-300 disabled:opacity-50"
+                className="flex items-center justify-center gap-3 bg-gray-200 text-gray-800 px-4 py-6 rounded-xl hover:bg-gray-300 hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span>⬅</span> Quay lại
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 21 21"
+                  className="stroke-current"
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m13.5 14.5l-4-4l4-4m-4 8l-4-4l4-4"
+                  />
+                </svg>
+                <span className="text-lg font-semibold">Quay lại</span>
               </Button>
 
               {currentQuestionIndex < questions.length - 1 ? (
                 <Button
                   onClick={nextQuestion}
-                  className="flex items-center gap-2 bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white px-8 py-4 rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300"
+                  className="flex items-center justify-center gap-3 bg-gradient-to-r from-primaryDark to-primaryColor text-white py-6 px-4 rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300"
                 >
-                  Tiếp theo <span>➡</span>
+                  <span className="text-lg font-semibold">Tiếp theo</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 21 21"
+                    className="stroke-current"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m7.5 14.5l4-4l-4-4m4 8l4-4l-4-4"
+                    />
+                  </svg>
                 </Button>
               ) : (
                 <Button
                   onClick={handleSubmitQuiz}
                   disabled={!allQuestionsAnswered}
-                  className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-xl shadow-md hover:shadow-xl hover:scale-105 disabled:opacity-50 transition-all duration-300"
+                  className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-6 rounded-xl shadow-md hover:shadow-xl hover:scale-105 disabled:opacity-50 font-semibold transition-all duration-300"
                 >
-                  Nộp bài <span>✅</span>
+                  Nộp bài{' '}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 21 21"
+                  >
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m5.5 11.5l3 3l8.028-8"
+                    />
+                  </svg>
                 </Button>
               )}
             </div>
@@ -214,9 +262,28 @@ export default function QuizFile() {
             <Typography
               variant="h3"
               align="center"
-              className="font-extrabold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-violet-600 to-indigo-600 animate-fade-in drop-shadow-lg"
+              className="font-extrabold mb-12 flex justify-center items-center gap-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-primaryColor to-primaryDark animate-fade-in drop-shadow-lg"
             >
-              ✍️ Tạo câu hỏi trắc nghiệm từ tài liệu
+              {/* Icon bên trái */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="36"
+                height="36"
+                viewBox="0 0 21 21"
+                className="text-primaryColor"
+              >
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M17 4a2.121 2.121 0 0 1 0 3l-9.5 9.5l-4 1l1-3.944l9.504-9.552a2.116 2.116 0 0 1 2.864-.125zM9.5 17.5h8m-2-11l1 1"
+                />
+              </svg>
+
+              <span className="leading-tight">
+                Tạo câu hỏi trắc nghiệm từ tài liệu
+              </span>
             </Typography>
 
             {/* Upload Section */}
@@ -268,7 +335,6 @@ export default function QuizFile() {
                 title="Nội dung chỉ đọc, không thể chỉnh sửa/ nhập vào"
                 placement="top"
               >
-                {' '}
                 <Input.TextArea
                   rows={10}
                   placeholder="Chưa có nội dung nào được tải lên..."
@@ -278,6 +344,7 @@ export default function QuizFile() {
                 />
               </Tooltip>
             </div>
+
             {/* Số lượng câu hỏi */}
             <div className="w-full mb-10">
               <div className="flex justify-between items-center mb-6">
@@ -301,20 +368,100 @@ export default function QuizFile() {
             </div>
 
             {/* Button tạo câu hỏi */}
-            <div className="flex justify-center mt-6">
+            <div className="flex justify-center mt-4">
               <Button
                 onClick={handleGenerateQuiz}
                 disabled={isLoading}
-                className="flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white text-lg font-semibold px-10 py-5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center gap-3 bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-400 text-white text-lg font-semibold p-5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <>
-                    <CircularProgress size={20} style={{ color: 'white' }} />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                    >
+                      <g
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                      >
+                        <path
+                          strokeDasharray="2 4"
+                          strokeDashoffset="6"
+                          d="M12 21c-4.97 0 -9 -4.03 -9 -9c0 -4.97 4.03 -9 9 -9"
+                        >
+                          <animate
+                            attributeName="stroke-dashoffset"
+                            dur="0.6s"
+                            repeatCount="indefinite"
+                            values="6;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="32"
+                          strokeDashoffset="32"
+                          d="M12 3c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.1s"
+                            dur="0.4s"
+                            values="32;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="10"
+                          strokeDashoffset="10"
+                          d="M12 16v-7.5"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.5s"
+                            dur="0.2s"
+                            values="10;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="6"
+                          strokeDashoffset="6"
+                          d="M12 8.5l3.5 3.5M12 8.5l-3.5 3.5"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.7s"
+                            dur="0.2s"
+                            values="6;0"
+                          />
+                        </path>
+                      </g>
+                    </svg>
                     Đang xử lý...
                   </>
                 ) : (
                   <>
-                    <span className="text-xl">🚀</span> TẠO CÂU HỎI
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 21 21"
+                      className="mr-1"
+                    >
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="m14.5 7.5l-3.978-4l-4.022 4m4.022-3.979V15.5M3.5 12v4.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12"
+                      />
+                    </svg>{' '}
+                    TẠO CÂU HỎI
                   </>
                 )}
               </Button>

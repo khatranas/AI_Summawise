@@ -22,7 +22,7 @@ const StyledTextArea = styled(TextField)(({ theme }) => ({
     },
 
     '&.Mui-focused fieldset': {
-      borderColor: '#7C3AED',
+      borderColor: '#06B6D4',
       borderWidth: 2,
       boxShadow: `0 0 0 2px rgba(124, 58, 237, 0.3)`,
     },

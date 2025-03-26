@@ -20,16 +20,11 @@ export const serviceAPI = api.injectEndpoints({
         body: payload,
       }),
     }),
-    getYoutubeTranscript: builder.query({
-      query: (videoId) => ({
-        url: `${AppConfig.apiBase}youtube/transcript?videoId=${videoId}`,
-        method: 'GET',
-      }),
-    }),
-    getSumarizeYoutube: builder.query({
-      query: (videoId) => ({
-        url: `${AppConfig.apiBase}youtube/summary?videoId=${videoId}`,
-        method: 'GET',
+    postYoutubeSummary: builder.mutation({
+      query: (payload) => ({
+        url: `${AppConfig.apiBase}youtube-summary`,
+        method: 'POST',
+        body: payload,
       }),
     }),
   }),
@@ -37,8 +32,7 @@ export const serviceAPI = api.injectEndpoints({
 })
 
 export const {
-  useGetSumarizeYoutubeQuery,
-  useGetYoutubeTranscriptQuery,
   useSpeedToTextMutation,
   usePostImgMutation,
+  usePostYoutubeSummaryMutation,
 } = serviceAPI

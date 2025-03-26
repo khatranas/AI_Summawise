@@ -4,6 +4,7 @@ import bg from '../../../../assets/img/bg.webp'
 export const Content1 = () => {
   return (
     <section className="flex flex-col md:flex-row items-center justify-center gap-10 px-6 py-16 md:px-36 bg-white dark:bg-gray-900 transition-colors duration-300 font-sans relative overflow-hidden">
+      {/* Vòng tròn blur động */}
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 0.4, scale: 1 }}
@@ -13,7 +14,7 @@ export const Content1 = () => {
           repeatType: 'mirror',
           ease: 'easeInOut',
         }}
-        className="absolute -top-20 -left-20 w-72 h-72 bg-primaryColor/20 rounded-full blur-3xl dark:bg-primaryDark/30 z-0"
+        className="absolute -top-20 -left-20 w-72 h-72 bg-[#0E7490]/20 rounded-full blur-3xl dark:bg-[#06B6D4]/30 z-0"
       />
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
@@ -24,9 +25,10 @@ export const Content1 = () => {
           repeatType: 'mirror',
           ease: 'easeInOut',
         }}
-        className="absolute -bottom-20 -right-20 w-72 h-72 bg-primaryColor/20 rounded-full blur-3xl dark:bg-primaryDark/30 z-0"
+        className="absolute -bottom-20 -right-20 w-72 h-72 bg-[#0E7490]/20 rounded-full blur-3xl dark:bg-[#06B6D4]/30 z-0"
       />
 
+      {/* Nội dung bên trái */}
       <motion.div
         initial={{ opacity: 0, x: -100 }}
         whileInView={{ opacity: 1, x: 0 }}
@@ -39,7 +41,7 @@ export const Content1 = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           viewport={{ once: false, amount: 0.3 }}
-          className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-primaryColor to-primaryDark text-transparent bg-clip-text"
+          className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-[#0E7490] to-[#06B6D4] text-transparent bg-clip-text"
         >
           Về Chúng Tôi
         </motion.h2>
@@ -78,6 +80,7 @@ export const Content1 = () => {
         </ul>
       </motion.div>
 
+      {/* Hình ảnh bên phải */}
       <motion.div
         initial={{ opacity: 0, x: 100 }}
         whileInView={{ opacity: 1, x: 0 }}

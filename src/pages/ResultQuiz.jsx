@@ -66,7 +66,7 @@ export const ResultQuiz = () => {
         <Button
           variant="contained"
           onClick={() => {
-            navigate('/quiz')
+            navigate(-1)
             setSelectedAnswers({})
           }}
           className="!bg-primaryColor hover:!bg-lime-50 hover:!text-primaryColor !text-white !font-semibold !rounded-lg !px-6 !py-3 !transition-all !duration-300 shadow-md"
@@ -86,8 +86,8 @@ export const ResultQuiz = () => {
         </Button>
       </div>
 
-      <div className="text-center mb-12">
-        <p className="text-3xl font-bold text-green-600">
+      <div className="text-center mb-5">
+        <p className="text-4xl font-bold text-green-600">
           🎉 Điểm của bạn:{' '}
           <span className="text-primaryColor">
             {calculateScore()} / {questions.length}

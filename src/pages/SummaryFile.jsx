@@ -150,26 +150,48 @@ export const SummaryFile = () => {
   }
 
   return (
-    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-violet-50 to-purple-100 p-10 font-sans">
+    <Box className="min-h-screen bg-gradient-to-r from-cyan-50 to-sky-100 p-10 font-sans transition-colors duration-300">
       <Paper
         elevation={4}
-        className="max-w-6xl w-full mx-auto rounded-3xl p-8 shadow-lg bg-white border border-violet-200 transition-all"
+        className="max-w-6xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
       >
         <Typography
           variant="h3"
           align="center"
-          className="font-extrabold mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-fuchsia-500 to-indigo-500 animate-fade-in-up drop-shadow-md"
+          className="flex justify-center items-center gap-3 mb-8 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-600 animate-fade-in drop-shadow-lg"
         >
-          ✨ Tóm tắt tài liệu ✨
+          {/* Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="50"
+            height="50"
+            viewBox="0 0 21 21"
+            className="text-primaryColor transition-transform duration-300 hover:scale-110"
+          >
+            <g
+              fill="none"
+              fillRule="evenodd"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M7.5 4.5h-2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1h-2" />
+              <path d="M8.5 3.5h4a1 1 0 1 1 0 2h-4a1 1 0 1 1 0-2m1 5h5m-5 3h5m-5 3h5m-8-6h1m-1 3h1m-1 3h1" />
+            </g>
+          </svg>
+
+          {/* Text */}
+          <span className="leading-tight">Tóm tắt tài liệu</span>
         </Typography>
 
         <form onSubmit={handleSubmit(handleSummarize)}>
           <Box className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-7">
+            {/* Left Column */}
             <Box className="flex flex-col gap-6">
               <div className="flex justify-between items-center mb-3 text-primaryColor">
                 <Typography
                   variant="subtitle1"
-                  className="font-semibold text-gray-700"
+                  className="font-bold text-gray-700"
                 >
                   Văn bản nguồn
                 </Typography>
@@ -177,15 +199,16 @@ export const SummaryFile = () => {
                   {`${textWordCount} từ`}
                 </span>
               </div>
+
               <CardContent className="p-0">
                 <label
                   htmlFor="dropzone-file"
-                  className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-violet-300 rounded-2xl cursor-pointer bg-white hover:bg-violet-50 transition-all duration-300"
+                  className="flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-cyan-300 rounded-2xl cursor-pointer bg-white hover:bg-cyan-50 transition-all duration-300"
                 >
                   <div className="flex flex-col items-center justify-center space-y-1">
-                    <Upload className="w-8 h-8 text-violet-400 mb-1" />
+                    <Upload className="w-8 h-4 text-cyan-400" />
                     <p className="text-sm text-gray-600">
-                      <span className="font-semibold text-violet-600">
+                      <span className="font-semibold text-cyan-600">
                         Nhấn để tải lên
                       </span>{' '}
                       hoặc kéo & thả
@@ -202,10 +225,11 @@ export const SummaryFile = () => {
                     accept=".pdf,.doc,.docx"
                   />
                 </label>
+
                 {fileName && (
-                  <div className="mt-4 flex justify-between items-center bg-violet-50 border border-violet-100 rounded-lg p-3 text-sm shadow-inner">
-                    <div className="flex items-center gap-2 text-violet-700">
-                      <FileText className="text-violet-500" size={18} />
+                  <div className="mt-4 flex justify-between items-center bg-cyan-50 border border-cyan-100 rounded-lg p-3 text-sm shadow-inner">
+                    <div className="flex items-center gap-2 text-primaryColor">
+                      <FileText className="text-primaryDark" size={18} />
                       <span className="truncate max-w-xs">{fileName}</span>
                     </div>
                     <button
@@ -220,6 +244,8 @@ export const SummaryFile = () => {
                   </div>
                 )}
               </CardContent>
+
+              {/* Text Area */}
               <Controller
                 name="content"
                 control={control}
@@ -240,7 +266,8 @@ export const SummaryFile = () => {
                   />
                 )}
               />
-              {/* OPTIONS */}
+
+              {/* Options */}
               <Box className="flex flex-col md:flex-row justify-between gap-4">
                 {/* Language Select */}
                 <Controller
@@ -257,7 +284,7 @@ export const SummaryFile = () => {
                       <Select
                         {...field}
                         disabled={isLoading}
-                        className="!rounded-xl !border !border-violet-400 bg-white"
+                        className="!rounded-xl !border !border-cyan-400 bg-white"
                         MenuProps={{
                           PaperProps: { style: { maxHeight: 200 } },
                         }}
@@ -288,7 +315,7 @@ export const SummaryFile = () => {
                       <Select
                         {...field}
                         disabled={isLoading}
-                        className="!rounded-xl !border !border-violet-400 bg-white"
+                        className="!rounded-xl !border !border-cyan-400 bg-white"
                       >
                         {SUMMARY_OPTIONS.map((option) => (
                           <MenuItem key={option.value} value={option.value}>
@@ -309,18 +336,18 @@ export const SummaryFile = () => {
                   disabled={isLoading}
                   startIcon={isLoading && <CircularProgress size={20} />}
                   sx={{
-                    background: 'linear-gradient(to right, #7C3AED, #A855F7)',
+                    background: 'linear-gradient(to right, #0E7490, #06B6D4)',
                     color: '#fff',
                     fontWeight: 'bold',
                     paddingX: 4,
                     paddingY: 1.5,
                     borderRadius: 9999,
-                    boxShadow: '0px 10px 20px rgba(124, 58, 237, 0.5)',
+                    boxShadow: '0px 10px 20px rgba(14, 116, 144, 0.5)',
                     textTransform: 'none',
                     '&:hover': {
                       transform: 'translateY(-2px) scale(1.02)',
-                      background: 'linear-gradient(to right, #6D28D9, #9333EA)',
-                      boxShadow: '0px 15px 30px rgba(124, 58, 237, 0.7)',
+                      background: 'linear-gradient(to right, #0E7490, #0EA5E9)',
+                      boxShadow: '0px 15px 30px rgba(14, 116, 144, 0.7)',
                     },
                   }}
                 >
@@ -328,12 +355,14 @@ export const SummaryFile = () => {
                 </Button>
               </Box>
             </Box>
-            <Box className="border-l-4 pl-8 border-violet-400 bg-white/70 rounded-xl shadow-xl py-6 space-y-6 transition-all duration-300">
+
+            {/* Right Column */}
+            <Box className="border-l-4 pl-8 border-cyan-400 bg-white/70 rounded-xl shadow-xl py-6 space-y-6 transition-all duration-300">
               {showInstructions ? (
                 <Box className="text-primaryColor space-y-4 animate-fade-in">
                   <Typography
                     variant="h6"
-                    className="font-semibold text-violet-700"
+                    className="font-semibold text-primaryColor"
                   >
                     Hướng dẫn sử dụng
                   </Typography>
@@ -341,8 +370,9 @@ export const SummaryFile = () => {
                     <li>Tải tài liệu lên.</li>
                     <li>Chọn ngôn ngữ và kiểu tóm tắt.</li>
                     <li>
-                      Nhấn <strong className="text-violet-700">Tóm Tắt</strong>{' '}
-                      để nhận kết quả.
+                      Nhấn{' '}
+                      <strong className="text-primaryColor">Tóm Tắt</strong> để
+                      nhận kết quả.
                     </li>
                   </ul>
                 </Box>
@@ -361,7 +391,7 @@ export const SummaryFile = () => {
                         variant="outlined"
                         size="small"
                         startIcon={<Copy size={16} />}
-                        className="border-violet-500 text-violet-500 hover:bg-violet-500 hover:text-white transition-all"
+                        className="border-cyan-500 text-cyan-500 hover:bg-cyan-500 hover:text-white transition-all"
                       >
                         Sao chép
                       </Button>
@@ -380,7 +410,7 @@ export const SummaryFile = () => {
 
                   <Paper
                     elevation={3}
-                    className="p-6 rounded-xl bg-gradient-to-br from-white/80 to-violet-50 text-gray-700 shadow-lg min-h-[150px] relative border border-violet-100"
+                    className="p-6 rounded-xl bg-gradient-to-br from-white/80 to-cyan-50 text-gray-700 shadow-lg min-h-[150px] relative border border-cyan-100"
                   >
                     {summary ? (
                       <ReactTypingEffect

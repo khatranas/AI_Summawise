@@ -107,7 +107,7 @@ export default function Payment() {
                 className={`relative p-8 rounded-3xl border transition-all duration-500 group overflow-hidden transform hover:scale-[1.03]
                   ${
                     isFeatured
-                      ? 'bg-gradient-to-br from-[#7C3AED] to-[#A78BFA] text-white shadow-2xl'
+                      ? 'bg-gradient-to-br from-[#0E7490] to-[#06B6D4] text-white shadow-2xl'
                       : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-white border-gray-200 dark:border-gray-700 shadow-md'
                   }`}
               >
@@ -147,7 +147,7 @@ export default function Payment() {
                     <span
                       className={`text-sm font-medium block mt-2 ${
                         isFeatured
-                          ? 'text-purple-200'
+                          ? 'text-cyan-100'
                           : 'text-gray-500 dark:text-gray-400'
                       }`}
                     >
@@ -178,8 +178,8 @@ export default function Payment() {
                     className={`w-full mt-auto py-3 px-4 rounded-xl font-semibold transition-all duration-300 ease-in-out group-hover:scale-105
                       ${
                         isFeatured
-                          ? 'bg-white text-primaryColor hover:bg-purple-200'
-                          : 'bg-primaryColor text-white hover:bg-purple-600 dark:bg-primaryDark dark:hover:bg-purple-600'
+                          ? 'bg-white text-primaryColor hover:bg-cyan-100'
+                          : 'bg-primaryColor text-white hover:bg-cyan-700 dark:bg-primaryDark dark:hover:bg-cyan-700'
                       }`}
                   >
                     {index === 0 ? 'Bắt đầu' : 'Đăng ký'}

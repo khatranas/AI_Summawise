@@ -101,10 +101,10 @@ export default function TextInput({
                       border: `1px solid ${!error ? '#E9EAEB' : '#BC2649'}`,
                     },
                     '&.Mui-focused fieldset': {
-                      border: `1px solid ${!error ? '#7C3AED' : '#BC2649'}`,
+                      border: `1px solid ${!error ? '#06B6D4' : '#BC2649'}`,
                     },
                     '&:hover fieldset': {
-                      border: `1px solid ${!error ? '#7C3AED' : '#BC2649'}`,
+                      border: `1px solid ${!error ? '#06B6D4' : '#BC2649'}`,
                     },
                   },
                   ...props.sx,

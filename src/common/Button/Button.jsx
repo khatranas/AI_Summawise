@@ -10,11 +10,14 @@ const ButtonMUI = ({
   ...props
 }) => {
   // Base color
-  const PRIMARY_COLOR = '#7C3AED'
+  const PRIMARY_COLOR = '#0E7490' // Màu chính
+  const PRIMARY_DARK = '#06B6D4' // Hover màu chính
   const DANGER_COLOR = '#EF4444'
-  const SECONDARY_COLOR = '#E0E7FF'
+  const DANGER_DARK = '#DC2626'
+  const SECONDARY_COLOR = '#E0F2F1' // Nhẹ nhàng hơn (tông xanh biển nhạt)
+  const SECONDARY_DARK = '#B2DFDB' // Hover cho secondary
   const TEXT_COLOR_PRIMARY = '#FFFFFF'
-  const TEXT_COLOR_SECONDARY = '#7C3AED'
+  const TEXT_COLOR_SECONDARY = '#0E7490'
 
   // Define color styles based on option
   const colorStyles = {
@@ -22,14 +25,14 @@ const ButtonMUI = ({
       backgroundColor: PRIMARY_COLOR,
       color: TEXT_COLOR_PRIMARY,
       '&:hover': {
-        backgroundColor: '#6D28D9', // darker shade on hover
+        backgroundColor: PRIMARY_DARK,
       },
     },
     secondary: {
       backgroundColor: SECONDARY_COLOR,
       color: TEXT_COLOR_SECONDARY,
       '&:hover': {
-        backgroundColor: '#C7D2FE', // lighter on hover
+        backgroundColor: SECONDARY_DARK,
       },
     },
     tertiary: {
@@ -37,14 +40,14 @@ const ButtonMUI = ({
       color: PRIMARY_COLOR,
       border: `1px solid ${PRIMARY_COLOR}`,
       '&:hover': {
-        backgroundColor: '#F5F3FF',
+        backgroundColor: '#F0FDFA', // xanh nhạt
       },
     },
     danger: {
       backgroundColor: DANGER_COLOR,
       color: TEXT_COLOR_PRIMARY,
       '&:hover': {
-        backgroundColor: '#DC2626', // darker red on hover
+        backgroundColor: DANGER_DARK,
       },
     },
   }
@@ -65,7 +68,7 @@ const ButtonMUI = ({
         borderRadius: '9999px', // fully rounded (pill shape)
         textTransform: 'none',
         fontWeight: 600,
-        boxShadow: '0 4px 14px rgba(124, 58, 237, 0.4)',
+        boxShadow: `0 4px 14px rgba(14, 116, 144, 0.4)`, // đổ bóng theo primaryColor
         transition: 'all 0.3s ease',
         '&.Mui-disabled': {
           backgroundColor: '#E5E7EB',

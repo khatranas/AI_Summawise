@@ -131,17 +131,38 @@ export default function SummaryImage() {
   }
 
   return (
-    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-violet-50 to-purple-100 p-10 font-sans">
+    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-sky-100 p-10 font-sans">
       <Paper
         elevation={4}
-        className="max-w-6xl w-full mx-auto rounded-3xl p-8 shadow-lg bg-white border border-violet-200 transition-all"
+        className="max-w-6xl w-full mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
       >
         <Typography
           variant="h3"
           align="center"
-          className="font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-violet-500 to-indigo-500 animate-fade-in"
+          className="flex justify-center items-center gap-3 mb-8 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-600 animate-fade-in drop-shadow-lg"
         >
-          ✨ Tóm tắt từ hình ảnh ✨
+          {/* Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="50"
+            height="50"
+            viewBox="0 0 21 21"
+            className="text-primaryColor transition-transform duration-300 hover:scale-110"
+          >
+            <g
+              fill="none"
+              fillRule="evenodd"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M7.5 4.5h-2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1h-2" />
+              <path d="M8.5 3.5h4a1 1 0 1 1 0 2h-4a1 1 0 1 1 0-2m1 5h5m-5 3h5m-5 3h5m-8-6h1m-1 3h1m-1 3h1" />
+            </g>
+          </svg>
+
+          {/* Text */}
+          <span className="leading-tight">Tóm tắt hình ảnh</span>
         </Typography>
 
         <Box className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
@@ -151,7 +172,7 @@ export default function SummaryImage() {
             onSubmit={handleSubmit(handleSummarize)}
             className="space-y-6"
           >
-            <Box className="flex justify-between items-center text-purple-600">
+            <Box className="flex justify-between items-center text-cyan-600">
               <Typography variant="subtitle1" className="font-semibold">
                 📤 Tải ảnh lên
               </Typography>
@@ -160,8 +181,8 @@ export default function SummaryImage() {
             <label
               htmlFor="dropzone-file"
               className={`flex flex-col items-center justify-center w-full h-56 border-2 border-dashed rounded-2xl cursor-pointer transition-all ${
-                fileName ? 'border-violet-400 bg-violet-50' : 'border-gray-300'
-              } hover:border-violet-400`}
+                fileName ? 'border-cyan-400 bg-cyan-50' : 'border-gray-300'
+              } hover:border-cyan-400`}
             >
               <div className="flex flex-col items-center justify-center p-5">
                 <Upload className="w-8 h-8 text-gray-500" />
@@ -205,7 +226,7 @@ export default function SummaryImage() {
                     <Select
                       {...field}
                       disabled={isLoading}
-                      className="!rounded-xl !border !border-violet-400 bg-white"
+                      className="!rounded-xl !border !border-cyan-400 bg-white"
                       MenuProps={{
                         PaperProps: { style: { maxHeight: 200 } },
                       }}
@@ -236,7 +257,7 @@ export default function SummaryImage() {
                     <Select
                       {...field}
                       disabled={isLoading}
-                      className="!rounded-xl !border !border-violet-400 bg-white"
+                      className="!rounded-xl !border !border-cyan-400 bg-white"
                     >
                       {SUMMARY_OPTIONS.map((option) => (
                         <MenuItem key={option.value} value={option.value}>
@@ -250,25 +271,25 @@ export default function SummaryImage() {
             </Box>
 
             {/* BUTTON */}
-            <Box className="text-right ">
+            <Box className="text-right">
               <Button
                 type="submit"
                 variant="contained"
                 disabled={isLoading}
                 startIcon={isLoading && <CircularProgress size={20} />}
                 sx={{
-                  background: 'linear-gradient(to right, #7C3AED, #A855F7)',
+                  background: 'linear-gradient(to right, #06B6D4, #0E7490)',
                   color: '#fff',
                   fontWeight: 'bold',
                   paddingX: 4,
                   paddingY: 1.5,
                   borderRadius: 9999,
-                  boxShadow: '0px 10px 20px rgba(124, 58, 237, 0.5)',
+                  boxShadow: '0px 10px 20px rgba(6, 182, 212, 0.5)',
                   textTransform: 'none',
                   '&:hover': {
                     transform: 'translateY(-2px) scale(1.02)',
-                    background: 'linear-gradient(to right, #6D28D9, #9333EA)',
-                    boxShadow: '0px 15px 30px rgba(124, 58, 237, 0.7)',
+                    background: 'linear-gradient(to right, #0E7490, #155e75)',
+                    boxShadow: '0px 15px 30px rgba(14, 116, 144, 0.7)',
                   },
                 }}
               >
@@ -278,8 +299,7 @@ export default function SummaryImage() {
           </Box>
 
           {/* Right Column */}
-          <Box className="border-l-4 border-violet-300 px-8 py-8 bg-gradient-to-br from-white to-violet-50 rounded-2xl shadow-md space-y-6 transition-all animate-slide-in-right">
-            {/* Word counts */}
+          <Box className="border-l-4 border-cyan-300 px-8 py-8 bg-gradient-to-br from-white to-cyan-50 rounded-2xl shadow-md space-y-6 transition-all animate-slide-in-right">
             {fileContent && (
               <Box className="flex justify-between text-gray-600 text-sm font-medium mb-4">
                 <div>
@@ -296,7 +316,7 @@ export default function SummaryImage() {
                 <Box className="flex justify-between items-center">
                   <Typography
                     variant="subtitle1"
-                    className="text-violet-700 font-bold"
+                    className="text-cyan-700 font-bold"
                   >
                     ✨ Kết quả tóm tắt
                   </Typography>
@@ -311,11 +331,11 @@ export default function SummaryImage() {
                       sx={{
                         minWidth: '36px',
                         padding: '6px',
-                        color: '#7C3AED',
-                        borderColor: '#7C3AED',
+                        color: '#06B6D4',
+                        borderColor: '#06B6D4',
                         '&:hover': {
-                          backgroundColor: '#F3E8FF',
-                          borderColor: '#6D28D9',
+                          backgroundColor: '#CFFAFE',
+                          borderColor: '#0891B2',
                         },
                       }}
                     >
@@ -353,7 +373,7 @@ export default function SummaryImage() {
                 </Paper>
               </Box>
             ) : fileContent ? (
-              <Box className="space-y-4 text-primaryColor">
+              <Box className="space-y-4 text-[#0E7490]">
                 <Typography variant="h6" className="font-semibold">
                   Văn bản trích xuất từ ảnh 📄
                 </Typography>
@@ -365,7 +385,7 @@ export default function SummaryImage() {
                 </Paper>
               </Box>
             ) : (
-              <Box className="space-y-4 text-primaryColor">
+              <Box className="space-y-4 text-[#0E7490]">
                 <Typography variant="h6" className="font-semibold">
                   Hướng dẫn sử dụng 📚
                 </Typography>
@@ -373,9 +393,8 @@ export default function SummaryImage() {
                   <li>Tải ảnh có chứa văn bản cần trích xuất</li>
                   <li>Chọn ngôn ngữ và kiểu tóm tắt</li>
                   <li>
-                    Nhấn nút{' '}
-                    <strong className="text-primaryColor">Tóm tắt</strong> để
-                    nhận kết quả
+                    Nhấn nút <strong className="text-[#0E7490]">Tóm tắt</strong>{' '}
+                    để nhận kết quả
                   </li>
                 </ul>
               </Box>

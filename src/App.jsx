@@ -13,6 +13,7 @@ import ReadFromFile from './pages/ReadFile'
 import ReadImage from './pages/ReadImage'
 import { ResultQuiz } from './pages/ResultQuiz'
 import { ResultSignUp } from './pages/ResultSingUp'
+import { SearchFile } from './pages/SearchFile'
 import SignUp from './pages/SignUp'
 import SumarizeYoutube from './pages/SumarizeYoutube'
 import { SummaryDocument } from './pages/SummaryDocument'
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/readFile" element={<ReadFromFile />} />
           <Route path="/readImage" element={<ReadImage />} />
           <Route path="/sumarize-youtube" element={<SumarizeYoutube />} />
+          <Route path="/searchFile" element={<SearchFile />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />

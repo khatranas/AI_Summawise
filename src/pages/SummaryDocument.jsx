@@ -96,23 +96,45 @@ export const SummaryDocument = () => {
   }, [summary])
 
   return (
-    <Box className="min-h-screen bg-gradient-to-r from-violet-50 to-purple-100 p-10 font-sans">
+    <Box className="min-h-screen bg-gradient-to-r from-cyan-50 to-sky-100 p-10 font-sans transition-colors duration-300">
       <Paper
         elevation={4}
-        className="max-w-6xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-violet-200 transition-all"
+        className="max-w-6xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
       >
         <Typography
           variant="h3"
           align="center"
-          className="font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-violet-500 to-indigo-500 animate-fade-in"
+          className="flex justify-center items-center gap-3 mb-8 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-600 animate-fade-in drop-shadow-lg"
         >
-          ✨ Tóm tắt văn bản ✨
+          {/* Icon */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="50"
+            height="50"
+            viewBox="0 0 21 21"
+            className="text-primaryColor transition-transform duration-300 hover:scale-110"
+          >
+            <g
+              fill="none"
+              fillRule="evenodd"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M7.5 4.5h-2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1h-2" />
+              <path d="M8.5 3.5h4a1 1 0 1 1 0 2h-4a1 1 0 1 1 0-2m1 5h5m-5 3h5m-5 3h5m-8-6h1m-1 3h1m-1 3h1" />
+            </g>
+          </svg>
+
+          {/* Text */}
+          <span className="leading-tight">Tóm tắt văn bản</span>
         </Typography>
+
         <form onSubmit={handleSubmit(handleSummarize)}>
           <Box className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
             {/* Left Column */}
             <Box className="space-y-6">
-              <Box className="flex justify-between items-center text-purple-600">
+              <Box className="flex justify-between items-center text-primaryDark">
                 <Typography variant="subtitle1" className="font-semibold">
                   📄 Văn bản nguồn
                 </Typography>
@@ -120,6 +142,7 @@ export const SummaryDocument = () => {
                   {`${textStats.wordCount} từ`}
                 </Typography>
               </Box>
+
               <Box className="px-2">
                 <Controller
                   name="content"
@@ -138,10 +161,11 @@ export const SummaryDocument = () => {
                           ? `Văn bản vượt quá ${textStats.maxChars.toLocaleString()} ký tự`
                           : null
                       }
-                      className="rounded-xl shadow-sm border border-violet-300 focus:ring-2 focus:ring-violet-400 transition-all"
+                      className="rounded-xl shadow-sm border border-cyan-300 focus:ring-2 focus:ring-cyan-400 transition-all"
                     />
                   )}
                 />
+
                 <Box className="flex justify-between mt-6 gap-4">
                   {/* Language Select */}
                   <Controller
@@ -201,6 +225,7 @@ export const SummaryDocument = () => {
                     )}
                   />
                 </Box>
+
                 <Box className="mt-6 text-right">
                   <Button
                     type="submit"
@@ -208,19 +233,19 @@ export const SummaryDocument = () => {
                     disabled={isLoading}
                     startIcon={isLoading && <CircularProgress size={20} />}
                     sx={{
-                      background: 'linear-gradient(to right, #7C3AED, #A855F7)',
+                      background: 'linear-gradient(to right, #0E7490, #06B6D4)',
                       color: '#fff',
                       fontWeight: 'bold',
                       paddingX: 3,
                       paddingY: 1.5,
                       borderRadius: 9999,
-                      boxShadow: '0px 10px 15px rgba(124, 58, 237, 0.4)',
+                      boxShadow: '0px 10px 15px rgba(14, 116, 144, 0.4)',
                       transition: 'all 0.3s ease',
                       '&:hover': {
                         transform: 'scale(1.05)',
                         background:
-                          'linear-gradient(to right, #6D28D9, #9333EA)',
-                        boxShadow: '0px 15px 25px rgba(124, 58, 237, 0.6)',
+                          'linear-gradient(to right, #164E63, #0E7490)',
+                        boxShadow: '0px 15px 25px rgba(14, 116, 144, 0.6)',
                       },
                     }}
                   >
@@ -229,10 +254,11 @@ export const SummaryDocument = () => {
                 </Box>
               </Box>
             </Box>
+
             {/* Right Column */}
-            <Box className="border-l-4 border-violet-300 px-8 py-8 bg-gradient-to-br from-white to-violet-50 rounded-2xl shadow-md space-y-6 transition-all animate-slide-in-right">
+            <Box className="border-l-4 border-cyan-300 px-8 py-8 bg-gradient-to-br from-white to-cyan-50 rounded-2xl shadow-md space-y-6 transition-all animate-slide-in-right">
               {showInstructions ? (
-                <Box className="space-y-4 text-violet-600">
+                <Box className="space-y-4 text-primaryColor">
                   <Typography variant="h6" className="font-semibold">
                     Hướng dẫn tóm tắt 🔎
                   </Typography>
@@ -240,7 +266,7 @@ export const SummaryDocument = () => {
                     <li>Nhập dữ liệu vào ô bên trái</li>
                     <li>Chọn tùy chọn tóm tắt phù hợp</li>
                     <li>
-                      Bấm <strong className="text-violet-600">Tóm Tắt</strong>{' '}
+                      Bấm <strong className="text-primaryColor">Tóm Tắt</strong>{' '}
                       và đợi kết quả
                     </li>
                   </ul>
@@ -250,7 +276,7 @@ export const SummaryDocument = () => {
                   <Box className="flex justify-between items-center">
                     <Typography
                       variant="subtitle1"
-                      className="text-violet-700 font-bold"
+                      className="text-primaryDark font-bold"
                     >
                       ✨ Kết quả tóm tắt ({summaryWordCount} từ)
                     </Typography>
@@ -266,16 +292,17 @@ export const SummaryDocument = () => {
                         sx={{
                           minWidth: '36px',
                           padding: '6px',
-                          color: '#7C3AED',
-                          borderColor: '#7C3AED',
+                          color: '#0E7490',
+                          borderColor: '#0E7490',
                           '&:hover': {
-                            backgroundColor: '#F3E8FF',
-                            borderColor: '#6D28D9',
+                            backgroundColor: '#E0F2FE',
+                            borderColor: '#164E63',
                           },
                         }}
                       >
                         <ContentCopyIcon fontSize="small" />
                       </Button>
+
                       <Button
                         variant="outlined"
                         size="small"
@@ -300,6 +327,7 @@ export const SummaryDocument = () => {
                       </Button>
                     </Box>
                   </Box>
+
                   <Paper
                     elevation={3}
                     className="p-6 rounded-2xl bg-white text-gray-800 shadow-inner min-h-[150px] transition-all"

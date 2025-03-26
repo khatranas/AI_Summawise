@@ -32,3 +32,15 @@ export const TEXT_LIMITS = {
 }
 
 export const VOICES = ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer']
+
+export const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'vi', label: 'Tiếng Việt' },
+  { code: 'fr', label: 'Français' },
+  { code: 'es', label: 'Español' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'zh', label: '中文' },
+  { code: 'ja', label: '日本語' },
+  { code: 'ko', label: '한국어' },
+  { code: 'ru', label: 'Русский' },
+]

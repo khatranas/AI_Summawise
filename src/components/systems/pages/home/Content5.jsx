@@ -5,11 +5,11 @@ export default function Content5() {
   const navigate = useNavigate()
 
   return (
-    <div className="py-20 relative overflow-hidden bg-gradient-to-r from-[#7C3AED] via-[#A78BFA] to-[#7C3AED] transition-colors duration-300 text-white">
+    <div className="py-20 relative overflow-hidden bg-gradient-to-r from-[#0E7490] via-[#06B6D4] to-[#0E7490] transition-colors duration-300 text-white">
       {/* Layer background blur + light effect */}
       <div className="absolute inset-0">
-        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-purple-400 opacity-30 rounded-full filter blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-fuchsia-500 opacity-20 rounded-full filter blur-3xl"></div>
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-cyan-400 opacity-30 rounded-full filter blur-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-sky-500 opacity-20 rounded-full filter blur-3xl"></div>
       </div>
 
       <div className="container mx-auto text-center relative z-10 px-4">
@@ -24,8 +24,8 @@ export default function Content5() {
         </p>
 
         <button
-          className="group px-10 py-4 bg-white text-primaryColor text-lg font-semibold rounded-full 
-                     hover:bg-yellow-300 hover:text-primary-dark transition-all duration-300 ease-in-out 
+          className="group px-10 py-4 bg-white text-[#0E7490] text-lg font-semibold rounded-full 
+                     hover:bg-yellow-300 hover:text-[#06B6D4] transition-all duration-300 ease-in-out 
                      transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-white/50
                      shadow-xl hover:shadow-2xl flex items-center justify-center mx-auto relative overflow-hidden"
           onClick={() => navigate('/login')}
