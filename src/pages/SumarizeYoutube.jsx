@@ -32,11 +32,9 @@ export default function SummarizeYoutube() {
     }
   }
 
-  const handleCopy = () => {
-    if (data?.summary) {
-      navigator.clipboard.writeText(data.summary.overview || '')
-      toast.success('Đã sao chép nội dung!')
-    }
+  const handleCopy = (text) => {
+    navigator.clipboard.writeText(text || '')
+    toast.success('Đã sao chép nội dung!')
   }
 
   return (
@@ -241,6 +239,33 @@ export default function SummarizeYoutube() {
                   </button>
                 </div>
               )}
+
+              {/* Nút sao chép nội dung transcript */}
+              <div className="flex justify-end mt-4">
+                <button
+                  onClick={() => handleCopy(data.transcript)}
+                  className="flex items-center gap-2 bg-primaryColor hover:bg-primaryDark text-white px-4 py-2 rounded-lg text-sm shadow transition"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 21 21"
+                  >
+                    <g
+                      fill="none"
+                      fillRule="evenodd"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M17.5 14.5v-7l-5-5h-5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2" />
+                      <path d="M3.5 4.5v10a4 4 0 0 0 4 4h8m-3-16v3a2 2 0 0 0 2 2h3" />
+                    </g>
+                  </svg>
+                  Sao chép
+                </button>
+              </div>
             </div>
 
             {/* Tóm tắt nội dung */}
@@ -255,8 +280,7 @@ export default function SummarizeYoutube() {
 
               <div className="flex justify-end">
                 <button
-                  onClick={handleCopy}
-                  size="small"
+                  onClick={() => handleCopy(data.summary?.overview)}
                   className="flex items-center gap-2 bg-primaryColor hover:bg-primaryDark text-white px-4 py-2 rounded-lg text-sm shadow transition"
                 >
                   <svg

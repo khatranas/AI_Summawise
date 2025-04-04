@@ -161,7 +161,7 @@ export default function Profile() {
                 className="flex items-center px-5 py-2 bg-white hover:bg-gray-100 border border-gray-300 rounded-xl shadow-sm text-gray-700 transition duration-300"
               >
                 <PaintRoller className="w-5 h-5 mr-2 text-primaryColor" />
-                Đổi tài khoản
+                Cập nhật thông tin cá nhân
               </button>
               <button
                 onClick={() => setShowPasswordModal(true)}

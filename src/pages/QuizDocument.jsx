@@ -17,8 +17,8 @@ export default function QuizDocument() {
   const [requestedQuestions, setRequestedQuestions] = useState(10)
 
   useEffect(() => {
-    setQuestions('')
-  }, [setQuestions])
+    setSelectedAnswers({})
+  }, [])
 
   const navigate = useNavigate()
   const handleSelect = (questionId, selectedOptionId) => {

@@ -11,11 +11,9 @@ import { questionsAtom, selectedAnswersAtom } from '../network/recoil/Login'
 
 export const ResultQuiz = () => {
   const questions = useRecoilValue(questionsAtom)
-  const [selectedAnswers, setSelectedAnswers] =
-    useRecoilState(selectedAnswersAtom)
-  const navigate = useNavigate()
+  const [selectedAnswers] = useRecoilState(selectedAnswersAtom)
   const { data } = useGetProfileQuery()
-
+  const navigate = useNavigate()
   const [isSending, setIsSending] = useState(false)
 
   const calculateScore = () => {
@@ -65,10 +63,7 @@ export const ResultQuiz = () => {
       <div className="flex justify-end mb-8 gap-4">
         <Button
           variant="contained"
-          onClick={() => {
-            navigate(-1)
-            setSelectedAnswers({})
-          }}
+          onClick={() => navigate(-1)}
           className="!bg-primaryColor hover:!bg-lime-50 hover:!text-primaryColor !text-white !font-semibold !rounded-lg !px-6 !py-3 !transition-all !duration-300 shadow-md"
         >
           Làm lại bài quiz

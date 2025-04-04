@@ -41,43 +41,26 @@ export const Content1 = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           viewport={{ once: false, amount: 0.3 }}
-          className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-[#0E7490] to-[#06B6D4] text-transparent bg-clip-text"
+          className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-[#0E7490] to-[#06B6D4] text-transparent bg-clip-text tracking-wide"
         >
           Về Chúng Tôi
         </motion.h2>
 
-        <ul className="mt-6 space-y-6 text-lg md:text-xl leading-relaxed text-gray-700 dark:text-gray-300">
-          {[
-            {
-              icon: '✅',
-              text: 'Tóm tắt văn bản và tạo câu hỏi ôn tập bằng AI là một cách đổi mới để nâng cao khả năng sử dụng tài liệu.',
-            },
-            {
-              icon: '🧠',
-              text: 'Tận dụng AI để chắt lọc thông tin phức tạp thành bản tóm tắt ngắn gọn, giúp người xem nắm bắt khái niệm chính dễ dàng hơn.',
-            },
-            {
-              icon: '🚀',
-              text: 'Công nghệ hình thành câu hỏi sâu sắc khuyến khích tư duy phê phán, giúp sử dụng tài liệu hiệu quả và hấp dẫn hơn.',
-            },
-          ].map((item, index) => (
-            <motion.li
-              key={index}
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.2 + 0.4,
-                ease: 'easeOut',
-              }}
-              viewport={{ once: false, amount: 0.3 }}
-              className="flex items-start gap-4 group"
-            >
-              <span>{item.icon}</span>
-              <p>{item.text}</p>
-            </motion.li>
-          ))}
-        </ul>
+        <div className="text-lg md:text-xl leading-relaxed text-gray-700 dark:text-gray-300">
+          Chúng tôi là một đội ngũ sáng tạo, đam mê công nghệ và AI, với sứ mệnh
+          mang đến những giải pháp tiên tiến giúp tối ưu hóa việc học và tiếp
+          thu kiến thức. Bằng cách sử dụng trí tuệ nhân tạo, chúng tôi tạo ra
+          những công cụ mạnh mẽ để giúp người dùng tóm tắt tài liệu và tạo ra
+          các câu hỏi ôn tập một cách hiệu quả, dễ hiểu. Chúng tôi tin rằng việc
+          sử dụng công nghệ AI trong giáo dục có thể giúp người học tiết kiệm
+          thời gian và nâng cao hiệu quả học tập, đồng thời khuyến khích tư duy
+          phản biện và sáng tạo. Chúng tôi đặc biệt chú trọng vào việc đơn giản
+          hóa các khái niệm phức tạp, giúp người học dễ dàng nắm bắt thông tin
+          cốt lõi mà không bị choáng ngợp. Với những sản phẩm sáng tạo và công
+          nghệ tiên tiến, chúng tôi hy vọng có thể góp phần thay đổi cách thức
+          học tập truyền thống, tạo ra những trải nghiệm học tập hấp dẫn và hiệu
+          quả hơn cho cộng đồng.
+        </div>
       </motion.div>
 
       {/* Hình ảnh bên phải */}
@@ -91,7 +74,7 @@ export const Content1 = () => {
         <motion.div
           whileHover={{ scale: 1.05, rotate: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="overflow-hidden rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700"
+          className="overflow-hidden rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 transform hover:scale-105 transition-transform"
         >
           <motion.img
             src={bg}
