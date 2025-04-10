@@ -41,7 +41,7 @@ export const SignUp = () => {
       console.log(response)
 
       toast.success('Đăng ký thành công!')
-      navigate('/resultSingUp')
+      navigate('/result-sing-up')
     } catch (error) {
       const errorMessage = error.response?.data?.message
       toast.error(errorMessage ?? 'Đăng ký thất bại, vui lòng thử lại.')

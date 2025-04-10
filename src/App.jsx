@@ -28,22 +28,22 @@ export default function App() {
           <Route path="*" element={<Home />} />
           <Route path="/info" element={<Profile />} />
           <Route path="/result" element={<ResultQuiz />} />
-          <Route path="/summaryDoc" element={<SummaryDocument />} />
-          <Route path="/summaryFile" element={<SummaryFile />} />
-          <Route path="/summaryImage" element={<SummaryImage />} />
-          <Route path="/quizDoc" element={<QuizDocument />} />
-          <Route path="/quizFile" element={<QuizFile />} />
-          <Route path="/quizImage" element={<QuizImage />} />
-          <Route path="/readDoc" element={<ReadDocument />} />
-          <Route path="/readFile" element={<ReadFromFile />} />
-          <Route path="/readImage" element={<ReadImage />} />
+          <Route path="/summary-doc" element={<SummaryDocument />} />
+          <Route path="/summary-file" element={<SummaryFile />} />
+          <Route path="/summary-img" element={<SummaryImage />} />
+          <Route path="/quiz-doc" element={<QuizDocument />} />
+          <Route path="/quiz-file" element={<QuizFile />} />
+          <Route path="/quiz-img" element={<QuizImage />} />
+          <Route path="/read-doc" element={<ReadDocument />} />
+          <Route path="/read-file" element={<ReadFromFile />} />
+          <Route path="/read-img" element={<ReadImage />} />
           <Route path="/sumarize-youtube" element={<SumarizeYoutube />} />
-          <Route path="/searchFile" element={<SearchFile />} />
+          <Route path="/search-file" element={<SearchFile />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
-          <Route path="/resultSingUp" element={<ResultSignUp />} />
+          <Route path="/result-sing-up" element={<ResultSignUp />} />
         </Route>
       </Routes>
     </RecoilRoot>

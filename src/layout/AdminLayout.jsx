@@ -85,29 +85,29 @@ export default function AdminLayout() {
     {
       label: 'Tóm tắt',
       children: [
-        { path: '/summaryDoc', label: 'Tóm tắt văn bản' },
-        { path: '/summaryFile', label: 'Tóm tắt tài liệu' },
-        { path: '/summaryImage', label: 'Tóm tắt hình ảnh' },
+        { path: '/summary-doc', label: 'Tóm tắt văn bản' },
+        { path: '/summary-file', label: 'Tóm tắt tài liệu' },
+        { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
         { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
       ],
     },
     {
       label: 'Trắc nghiệm',
       children: [
-        { path: '/quizDoc', label: 'Tạo trắc nghiệm từ văn bản' },
-        { path: '/quizFile', label: 'Tạo trắc nghiệm từ tài liệu' },
-        { path: '/quizImage', label: 'Tạo trắc nghiệm từ hình ảnh' },
+        { path: '/quiz-doc', label: 'Tạo trắc nghiệm từ văn bản' },
+        { path: '/quiz-file', label: 'Tạo trắc nghiệm từ tài liệu' },
+        { path: '/quiz-img', label: 'Tạo trắc nghiệm từ hình ảnh' },
       ],
     },
     {
       label: 'Đọc văn bản',
       children: [
-        { path: '/readDoc', label: 'Đọc văn bản từ văn bản' },
-        { path: '/readFile', label: 'Đọc văn bản từ tài liệu' },
-        { path: '/readImage', label: 'Đọc văn bản từ hình ảnh' },
+        { path: '/read-doc', label: 'Đọc văn bản từ văn bản' },
+        { path: '/read-file', label: 'Đọc văn bản từ tài liệu' },
+        { path: '/read-img', label: 'Đọc văn bản từ hình ảnh' },
       ],
     },
-    { path: '/searchFile', label: 'Tìm kiếm từ file' },
+    { path: '/search-file', label: 'Tìm kiếm từ file' },
   ]
 
   const dynamicNavItems = []
