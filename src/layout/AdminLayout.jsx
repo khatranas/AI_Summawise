@@ -10,7 +10,7 @@ import {
   useSearchParams,
 } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import logo from '../assets/image/sumawise.png'
+import Logo from '../assets/image/sumawise.jpg'
 import Footer from '../components/systems/pages/home/Footer'
 import { axiosApi } from '../network/api/api'
 import { useGetProfileQuery } from '../network/api/authen'
@@ -125,9 +125,9 @@ export default function AdminLayout() {
         <div className="container mx-auto flex items-center justify-between py-3 px-4 lg:px-0">
           <NavLink to="/" className="flex items-center space-x-2">
             <img
-              src={logo || '/placeholder.svg'}
+              src={Logo || '/placeholder.svg'}
               alt="Logo"
-              className="w-14 h-14 mr-2 rounded-xl shadow-md"
+              className="w-16 h-14 mr-2 rounded-xl"
             />
             <h1 className="text-2xl font-bold text-primaryColor tracking-wide">
               SUMMAWISE

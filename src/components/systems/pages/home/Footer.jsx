@@ -1,6 +1,6 @@
 import { Globe, Mail, Phone } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import logo from '../../../../assets/image/sumawise.png'
+import Logo from '../../../../assets/image/sumawise.jpg'
 
 const Footer = () => {
   const navigate = useNavigate()
@@ -18,9 +18,9 @@ const Footer = () => {
           <div className="space-y-6">
             <div className="flex items-center">
               <img
-                src={logo || '/placeholder.svg'}
+                src={Logo || '/placeholder.svg'}
                 alt="Logo"
-                className="w-14 h-14 mr-3 rounded-xl shadow-md"
+                className="w-16 h-14 mr-2 rounded-xl"
               />
               <div>
                 <h3 className="text-2xl font-bold text-primaryColor">
