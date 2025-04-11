@@ -5,7 +5,9 @@ import { Cookies } from 'react-cookie';
 const cookies = new Cookies();
 
 // Xác định baseURL
-const baseURL = import.meta.env.VITE_API_URL || 'http://52.163.63.205/api';
+const baseURL = 'https://summawise.site/api/';
+
+localStorage.setItem('baseURL', baseURL); // Lưu baseURL vào localStorage
 
 // Kiểm tra xem cần chuyển từ HTTP sang HTTPS không
 
