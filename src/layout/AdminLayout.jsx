@@ -319,12 +319,12 @@ export default function AdminLayout() {
               </Menu>
             ) : (
               <>
-                <NavLink
+                {/* <NavLink
                   to="/sign-up"
                   className="px-4 py-2 rounded-md font-medium text-primaryColor hover:text-primaryDark transition"
                 >
                   Đăng ký
-                </NavLink>
+                </NavLink> */}
                 <NavLink
                   to="/login"
                   className="px-4 py-2 rounded-md font-medium bg-primaryColor text-white hover:bg-primaryDark transition"

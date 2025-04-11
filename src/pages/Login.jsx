@@ -112,7 +112,7 @@ export const Login = () => {
             Quên mật khẩu?
           </div>
 
-          <div className="flex items-center justify-center text-sm font-semibold text-gray-800">
+          {/* <div className="flex items-center justify-center text-sm font-semibold text-gray-800">
             <span>Bạn chưa có tài khoản?</span>
             <span
               className="ml-2 text-primaryColor font-semibold cursor-pointer"
@@ -120,7 +120,7 @@ export const Login = () => {
             >
               Đăng ký ngay
             </span>
-          </div>
+          </div> */}
         </form>
       </div>
     </div>
