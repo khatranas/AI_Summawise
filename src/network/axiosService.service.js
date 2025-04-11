@@ -16,6 +16,8 @@ const axiosService = axios.create({
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
+    'Access-Control-Allow-Origin': '*', // CORS header, có thể cần tùy chỉnh
+    'Access-Control-Allow-Credentials': true, // Nếu cần thiết
     // Không cần thêm Access-Control-Allow-Origin ở client, 
     // đây là header mà server phải gửi về
   },
