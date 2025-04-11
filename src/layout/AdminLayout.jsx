@@ -25,17 +25,9 @@ export default function AdminLayout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const hasCheckedPayment = useRef(false)
 
-  // const [isDarkMode, setIsDarkMode] = useState(false)
   const [loadingPayment, setLoadingPayment] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-  // Dark mode handler
-  // useEffect(() => {
-  //   const dark = cookies.darkMode === 'true'
-  //   setIsDarkMode(dark)
-  //   document.body.classList.toggle('dark', dark)
-  // }, [cookies.darkMode])
-
-  // Payment checking
   useEffect(() => {
     const vnpTxnRef = searchParams.get('vnp_TxnRef')
     const vnpSecureHash = searchParams.get('vnp_SecureHash')
@@ -53,6 +45,10 @@ export default function AdminLayout() {
       })
     }
   }, [searchParams])
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false)
+  }, [location.pathname])
 
   const handleCheckPayment = async (params) => {
     setLoadingPayment(true)
@@ -134,7 +130,7 @@ export default function AdminLayout() {
             </h1>
           </NavLink>
 
-          {/* Navigation */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex space-x-8 text-base font-medium">
             {baseNavItems.map((item, index) =>
               item.children ? (
@@ -202,8 +198,36 @@ export default function AdminLayout() {
             )}
           </nav>
 
+          {/* Mobile menu toggle */}
+          <button
+            className="lg:hidden focus:outline-none"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <svg
+              className="w-6 h-6 text-gray-800 dark:text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
+              {isMobileMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+
           {/* User Info + Actions */}
-          <div className="flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             {data?.name ? (
               <Menu as="div" className="relative">
                 <Menu.Button className="relative flex items-center space-x-2 hover:text-primaryColor transition">
@@ -219,12 +243,10 @@ export default function AdminLayout() {
                         boxShadow: isVip
                           ? '0 0 15px rgba(255, 215, 0, 0.9)'
                           : 'none',
-                        transition: 'all 0.3s ease',
                       }}
                     >
                       {firstLetter}
                     </Avatar>
-
                     {isVip && (
                       <span
                         style={{
@@ -250,12 +272,10 @@ export default function AdminLayout() {
                       </span>
                     )}
                   </div>
-
                   <span className="hidden md:block font-medium">
                     {data.email}
                   </span>
                 </Menu.Button>
-
                 <Transition
                   as={Fragment}
                   enter="transition ease-out duration-150"
@@ -313,36 +333,30 @@ export default function AdminLayout() {
                 </NavLink>
               </>
             )}
-
-            {/* Dark Mode Toggle */}
-            {/* <button
-              onClick={toggleDarkMode}
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-700 transition"
-              aria-label="Toggle Dark Mode"
-            >
-              {isDarkMode ? '🌙' : '☀️'}
-            </button> */}
           </div>
         </div>
 
         {/* Mobile nav */}
-        <nav className="lg:hidden px-4 pt-2 pb-4 space-y-2 text-base font-medium bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `block py-1 ${
-                  isActive
-                    ? 'text-primaryColor font-semibold'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        {isMobileMenuOpen && (
+          <nav className="lg:hidden px-4 pt-2 pb-4 space-y-2 text-base font-medium bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `block py-1 ${
+                    isActive
+                      ? 'text-primaryColor font-semibold'
+                      : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* Main Content */}
@@ -356,6 +370,7 @@ export default function AdminLayout() {
         )}
         <Outlet />
       </main>
+
       {/* Footer */}
       <Footer />
     </div>
