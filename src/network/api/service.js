@@ -8,7 +8,7 @@ export const serviceAPI = api.injectEndpoints({
   endpoints: (builder) => ({
     postImg: builder.mutation({
       query: (payload) => ({
-        url: `${AppConfig.apiBase}file-process/ocr`,
+        url: `${AppConfig.apiBase}ocr/image-to-text`,
         method: 'POST',
         body: payload,
       }),
