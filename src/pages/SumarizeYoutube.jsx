@@ -1,4 +1,4 @@
-import { Typography } from '@mui/material'
+import { CircularProgress, Typography } from '@mui/material'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { usePostYoutubeSummaryMutation } from '../network/api/service'
@@ -39,8 +39,14 @@ export default function SummarizeYoutube() {
 
   return (
     <div className="bg-gray-50 min-h-screen py-20 px-4">
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={50} thickness={5} color="info" />
+        </div>
+      )}
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Tiêu đề */}
+
         <div className="text-center space-y-3">
           <Typography
             variant="h3"

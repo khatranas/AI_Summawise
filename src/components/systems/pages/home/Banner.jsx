@@ -44,7 +44,7 @@ export const Banner = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 max-w-6xl mx-auto px-4">
           {/* TÓM TẮT VĂN BẢN */}
           <div
-            onClick={() => navigate('/summaryText')}
+            onClick={() => navigate('/summary-doc')}
             className="group bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-10 md:p-16 flex flex-col items-center justify-center transition-all duration-500 hover:bg-primary hover:scale-105 hover:shadow-2xl cursor-pointer hover:border-primaryDark"
           >
             <svg
@@ -71,7 +71,7 @@ export const Banner = () => {
 
           {/* TẠO CÂU HỎI ÔN TẬP */}
           <div
-            onClick={() => navigate('/quiz')}
+            onClick={() => navigate('/quiz-doc')}
             className="group bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-10 md:p-16 flex flex-col items-center justify-center transition-all duration-500 hover:bg-primary hover:scale-105 hover:shadow-2xl cursor-pointer hover:border-primaryDark"
           >
             <svg

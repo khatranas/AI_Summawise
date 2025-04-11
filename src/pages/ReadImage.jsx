@@ -28,12 +28,13 @@ import {
 } from '../network/api/service'
 
 export default function ReadImage() {
-  const [convertTextToSpeech, { isLoading, isSuccess, isError, error, data }] =
+  const [convertTextToSpeech, { isSuccess, isError, error, data }] =
     useSpeedToTextMutation()
   const [updateIMG] = usePostImgMutation()
   const [fileName, setFileName] = useState('')
   const [playbackStatus, setPlaybackStatus] = useState('idle')
   const audioRef = useRef(null)
+  const [isLoading, setIsLoading] = useState(false)
 
   const generateRandomFileName = () => {
     const timestamp = Date.now()
@@ -140,7 +141,7 @@ export default function ReadImage() {
     }
 
     setFileName(file.name)
-
+    setIsLoading(true)
     try {
       const formData = createFormData(file, 'file')
 
@@ -155,11 +156,19 @@ export default function ReadImage() {
     } catch (error) {
       console.error('Lỗi tải ảnh:', error)
       toast.error('Không thể tải ảnh. Vui lòng thử lại!')
+    } finally {
+      setIsLoading(false)
     }
   }
 
   return (
     <Container maxWidth="md" sx={{ mt: 6, mb: 6 }}>
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={60} thickness={4} sx={{ color: '#0E7490' }} />
+        </div>
+      )}
+
       <Paper
         elevation={4}
         sx={{

@@ -3,59 +3,55 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { axiosApi } from '../../../../network/api/api'
-import { useGetProfileQuery } from '../../../../network/api/authen'
+import {
+  useGetPricingQuery,
+  useGetProfileQuery,
+} from '../../../../network/api/authen'
 
 export default function Payment() {
-  const { data } = useGetProfileQuery()
   const navigate = useNavigate()
+  const { data } = useGetProfileQuery()
   const [plans, setPlans] = useState([])
+  const { data: pricing } = useGetPricingQuery()
 
   useEffect(() => {
-    getPricingPayment()
-  }, [])
+    if (!pricing) return
+    const plansWithFeatures = pricing.map((plan) => {
+      let features = []
 
-  const getPricingPayment = async () => {
-    try {
-      const response = await axiosApi.pricingGet()
-      if (response && Array.isArray(response)) {
-        const plansWithFeatures = response.map((plan) => {
-          let features = []
-          if (plan.name === 'Free') {
-            features = [
-              'Tóm tắt văn bản cơ bản',
-              'Tóm tắt 10 bài/ngày',
-              'Tạo 1 bộ câu hỏi',
-              'Giới hạn độ dài video dưới 15 phút',
-              'Không hỗ trợ tải xuống file',
-            ]
-          } else if (plan.name === 'Vip') {
-            features = [
-              'Tóm tắt không giới hạn số lượng & thời lượng',
-              'Tạo bộ câu hỏi không giới hạn',
-              'Hỗ trợ ưu tiên qua email',
-              'Tải xuống file PDF/Word',
-              'Không có quảng cáo',
-              'Phân tích nội dung nâng cao',
-            ]
-          } else if (plan.name === 'Doanh nghiệp') {
-            features = [
-              'Tích hợp tùy chỉnh API & hệ thống',
-              'Quản lý tài khoản chuyên dụng',
-              'Hỗ trợ trực tiếp qua điện thoại 24/7',
-              'Báo cáo & thống kê chi tiết',
-              'Phân quyền người dùng & quản lý nhóm',
-              'Đào tạo và onboarding cho đội nhóm',
-            ]
-          }
-          return { ...plan, features }
-        })
-        setPlans(plansWithFeatures)
+      if (plan.name === 'Free') {
+        features = [
+          'Tóm tắt văn bản cơ bản',
+          'Tóm tắt 10 bài/ngày',
+          'Tạo 1 bộ câu hỏi',
+          'Giới hạn độ dài video dưới 15 phút',
+          'Không hỗ trợ tải xuống file',
+        ]
+      } else if (plan.name === 'Vip') {
+        features = [
+          'Tóm tắt không giới hạn số lượng & thời lượng',
+          'Tạo bộ câu hỏi không giới hạn',
+          'Hỗ trợ ưu tiên qua email',
+          'Tải xuống file PDF/Word',
+          'Không có quảng cáo',
+          'Phân tích nội dung nâng cao',
+        ]
+      } else if (plan.name === 'Doanh nghiệp') {
+        features = [
+          'Tích hợp tùy chỉnh API & hệ thống',
+          'Quản lý tài khoản chuyên dụng',
+          'Hỗ trợ trực tiếp qua điện thoại 24/7',
+          'Báo cáo & thống kê chi tiết',
+          'Phân quyền người dùng & quản lý nhóm',
+          'Đào tạo và onboarding cho đội nhóm',
+        ]
       }
-    } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Lỗi tải dữ liệu'
-      toast.error(errorMessage)
-    }
-  }
+
+      return { ...plan, features }
+    })
+
+    setPlans(plansWithFeatures)
+  }, [pricing])
 
   const onSubmit = async (amount) => {
     if (!data?._id) {
@@ -137,7 +133,7 @@ export default function Payment() {
                   </h3>
 
                   <p
-                    className={`text-5xl font-extrabold mb-6 ${
+                    className={`text-5xl flex font-extrabold mb-6 ${
                       isFeatured
                         ? 'text-white'
                         : 'text-gray-900 dark:text-white'
@@ -145,7 +141,7 @@ export default function Payment() {
                   >
                     {plan.price.toLocaleString()} VND
                     <span
-                      className={`text-sm font-medium block mt-2 ${
+                      className={`text-sm text-end font-medium block mt-2 ${
                         isFeatured
                           ? 'text-cyan-100'
                           : 'text-gray-500 dark:text-gray-400'

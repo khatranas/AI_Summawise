@@ -10,10 +10,10 @@ import {
   ListItemText,
   Paper,
   TextField,
-  Typography,
   Tooltip,
+  Typography,
 } from '@mui/material'
-import { Upload, Trash2 } from 'lucide-react'
+import { Trash2, Upload } from 'lucide-react'
 import { useState } from 'react'
 
 export const SearchFile = () => {
@@ -69,7 +69,7 @@ export const SearchFile = () => {
         sender: 'bot',
         text: data.answer,
       }
-      
+
       setMessages((prev) => [...prev, botReply])
     } catch (error) {
       console.error('Error:', error)
@@ -145,7 +145,12 @@ export const SearchFile = () => {
           >
             <Upload style={{ marginRight: 8 }} />
             Tải File Lên
-            <input type="file" hidden onChange={handleFileUpload} accept=".pdf,.docx,.txt" />
+            <input
+              type="file"
+              hidden
+              onChange={handleFileUpload}
+              accept=".pdf,.docx,.txt"
+            />
           </Button>
 
           {messages.length > 0 && (
@@ -185,9 +190,9 @@ export const SearchFile = () => {
         >
           {messages.length === 0 ? (
             <Typography color="text.secondary" align="center">
-              {fileData ? 
-                "Hãy nhập câu hỏi về nội dung file của bạn!" : 
-                "Vui lòng tải lên một tệp PDF trước khi đặt câu hỏi."}
+              {fileData
+                ? 'Hãy nhập câu hỏi về nội dung file của bạn!'
+                : 'Vui lòng tải lên một tệp PDF trước khi đặt câu hỏi.'}
             </Typography>
           ) : (
             <List>
@@ -247,7 +252,11 @@ export const SearchFile = () => {
         >
           <TextField
             fullWidth
-            placeholder={fileData ? "Nhập câu hỏi về nội dung file..." : "Vui lòng tải file lên trước..."}
+            placeholder={
+              fileData
+                ? 'Nhập câu hỏi về nội dung file...'
+                : 'Vui lòng tải file lên trước...'
+            }
             value={input}
             onChange={(e) => setInput(e.target.value)}
             variant="outlined"

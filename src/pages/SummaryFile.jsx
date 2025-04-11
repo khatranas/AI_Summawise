@@ -26,6 +26,7 @@ export const SummaryFile = () => {
   const [fileName, setFileName] = useState('')
   const [updateIMG] = usePostImgMutation()
   const [fileContent, setFileContent] = useState('')
+  const [isUploading, setIsUploading] = useState(false)
 
   const { control, handleSubmit, watch } = useForm({
     defaultValues: {
@@ -134,7 +135,9 @@ export const SummaryFile = () => {
       toast.warning('Chỉ chấp nhận file PDF hoặc DOC')
       return
     }
+
     setFileName(file.name)
+    setIsUploading(true)
     try {
       const formData = createFormData(file, 'file')
       const response = isDoc
@@ -146,11 +149,19 @@ export const SummaryFile = () => {
       setFileContent('')
       console.error('Lỗi tải file:', error)
       toast.error('Không thể tải file. Vui lòng thử lại!')
+    } finally {
+      setIsUploading(false)
     }
   }
 
   return (
     <Box className="min-h-screen bg-gradient-to-r from-cyan-50 to-sky-100 p-10 font-sans transition-colors duration-300">
+      {isUploading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={50} thickness={5} color="info" />
+        </div>
+      )}
+
       <Paper
         elevation={4}
         className="max-w-6xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
@@ -223,6 +234,7 @@ export const SummaryFile = () => {
                     className="hidden"
                     onChange={handleFileUpload}
                     accept=".pdf,.doc,.docx"
+                    disabled={isUploading}
                   />
                 </label>
 
@@ -256,13 +268,13 @@ export const SummaryFile = () => {
                     label="Tài liệu cần tóm tắt"
                     placeholder="Thêm tài liệu cần tóm tắt vào đây..."
                     maxLength={textStats.maxChars}
-                    disabled={isLoading}
                     language={selectedLanguage}
                     error={
                       textStats.isOverLimit
                         ? `Văn bản vượt quá ${textStats.maxChars.toLocaleString()} ký tự`
                         : null
                     }
+                    disabled={isLoading || isUploading}
                   />
                 )}
               />
@@ -334,12 +346,11 @@ export const SummaryFile = () => {
                   type="submit"
                   variant="contained"
                   disabled={isLoading}
-                  startIcon={isLoading && <CircularProgress size={20} />}
                   sx={{
                     background: 'linear-gradient(to right, #0E7490, #06B6D4)',
                     color: '#fff',
                     fontWeight: 'bold',
-                    paddingX: 4,
+                    paddingX: 2,
                     paddingY: 1.5,
                     borderRadius: 9999,
                     boxShadow: '0px 10px 20px rgba(14, 116, 144, 0.5)',
@@ -351,7 +362,79 @@ export const SummaryFile = () => {
                     },
                   }}
                 >
-                  {isLoading ? 'Đang xử lý...' : '🚀 TÓM TẮT'}
+                  {isLoading ? (
+                    <div className="flex items-center gap-4 text-white">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                      >
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        >
+                          <path
+                            strokeDasharray="2 4"
+                            strokeDashoffset="6"
+                            d="M12 21c-4.97 0 -9 -4.03 -9 -9c0 -4.97 4.03 -9 9 -9"
+                          >
+                            <animate
+                              attributeName="stroke-dashoffset"
+                              dur="0.6s"
+                              repeatCount="indefinite"
+                              values="6;0"
+                            />
+                          </path>
+                          <path
+                            strokeDasharray="32"
+                            strokeDashoffset="32"
+                            d="M12 3c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9"
+                          >
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.1s"
+                              dur="0.4s"
+                              values="32;0"
+                            />
+                          </path>
+                          <path
+                            strokeDasharray="10"
+                            strokeDashoffset="10"
+                            d="M12 16v-7.5"
+                          >
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.5s"
+                              dur="0.2s"
+                              values="10;0"
+                            />
+                          </path>
+                          <path
+                            strokeDasharray="6"
+                            strokeDashoffset="6"
+                            d="M12 8.5l3.5 3.5M12 8.5l-3.5 3.5"
+                          >
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.7s"
+                              dur="0.2s"
+                              values="6;0"
+                            />
+                          </path>
+                        </g>
+                      </svg>
+                      Đang xử lý...
+                    </div>
+                  ) : (
+                    'Tóm tắt ngay'
+                  )}
                 </Button>
               </Box>
             </Box>

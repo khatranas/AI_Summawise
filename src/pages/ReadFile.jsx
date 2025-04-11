@@ -26,13 +26,13 @@ import { axiosApi } from '../network/api/api'
 import { useSpeedToTextMutation } from '../network/api/service'
 
 export default function ReadFromFile() {
-  const [convertTextToSpeech, { isLoading, isSuccess, isError, error, data }] =
+  const [convertTextToSpeech, { isSuccess, isError, error, data }] =
     useSpeedToTextMutation()
 
   const [fileName, setFileName] = useState('')
   const [playbackStatus, setPlaybackStatus] = useState('idle')
   const audioRef = useRef(null)
-
+  const [isLoading, setIsLoading] = useState(false)
   const generateRandomFileName = () => {
     const timestamp = Date.now()
     return `speech_${timestamp}.mp3`
@@ -140,7 +140,7 @@ export default function ReadFromFile() {
     }
 
     setFileName(file.name)
-
+    setIsLoading(true)
     try {
       const formData = createFormData(file, 'file')
       const response = await axiosApi.uploadFileText(formData)
@@ -155,11 +155,18 @@ export default function ReadFromFile() {
       setValue('text', '')
       toast.error('Không thể tải file. Vui lòng thử lại!')
       console.error('Lỗi tải file:', err)
+    } finally {
+      setIsLoading(false)
     }
   }
 
   return (
     <Container maxWidth="md" sx={{ mt: 6, mb: 6 }}>
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={60} thickness={4} sx={{ color: '#0E7490' }} />
+        </div>
+      )}
       <Paper
         elevation={4}
         sx={{

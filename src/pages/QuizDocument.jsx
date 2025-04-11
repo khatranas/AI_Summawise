@@ -1,4 +1,4 @@
-import { Box, Paper, Typography } from '@mui/material'
+import { Box, CircularProgress, Paper, Typography } from '@mui/material'
 import { Button, Input, Radio, Slider } from 'antd'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -65,6 +65,11 @@ export default function QuizDocument() {
 
   return (
     <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-blue-100 p-10 font-sans">
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={50} thickness={5} color="info" />
+        </div>
+      )}
       <Paper
         elevation={4}
         className="max-w-7xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"

@@ -132,6 +132,11 @@ export default function SummaryImage() {
 
   return (
     <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-sky-100 p-10 font-sans">
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={50} thickness={5} color="info" />
+        </div>
+      )}
       <Paper
         elevation={4}
         className="max-w-6xl w-full mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
@@ -276,7 +281,6 @@ export default function SummaryImage() {
                 type="submit"
                 variant="contained"
                 disabled={isLoading}
-                startIcon={isLoading && <CircularProgress size={20} />}
                 sx={{
                   background: 'linear-gradient(to right, #06B6D4, #0E7490)',
                   color: '#fff',
@@ -293,7 +297,79 @@ export default function SummaryImage() {
                   },
                 }}
               >
-                {isLoading ? 'Đang xử lý...' : '🚀 TÓM TẮT'}
+                {isLoading ? (
+                  <div className="flex items-center gap-4 text-white">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                    >
+                      <g
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                      >
+                        <path
+                          strokeDasharray="2 4"
+                          strokeDashoffset="6"
+                          d="M12 21c-4.97 0 -9 -4.03 -9 -9c0 -4.97 4.03 -9 9 -9"
+                        >
+                          <animate
+                            attributeName="stroke-dashoffset"
+                            dur="0.6s"
+                            repeatCount="indefinite"
+                            values="6;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="32"
+                          strokeDashoffset="32"
+                          d="M12 3c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.1s"
+                            dur="0.4s"
+                            values="32;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="10"
+                          strokeDashoffset="10"
+                          d="M12 16v-7.5"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.5s"
+                            dur="0.2s"
+                            values="10;0"
+                          />
+                        </path>
+                        <path
+                          strokeDasharray="6"
+                          strokeDashoffset="6"
+                          d="M12 8.5l3.5 3.5M12 8.5l-3.5 3.5"
+                        >
+                          <animate
+                            fill="freeze"
+                            attributeName="stroke-dashoffset"
+                            begin="0.7s"
+                            dur="0.2s"
+                            values="6;0"
+                          />
+                        </path>
+                      </g>
+                    </svg>
+                    Đang xử lý...
+                  </div>
+                ) : (
+                  'Tóm tắt ngay'
+                )}
               </Button>
             </Box>
           </Box>

@@ -1,7 +1,7 @@
 import { Menu, Transition } from '@headlessui/react'
 import { Avatar } from '@mui/material'
+import Cookies from 'js-cookie'
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { useCookies } from 'react-cookie'
 import {
   NavLink,
   Outlet,
@@ -16,15 +16,12 @@ import { axiosApi } from '../network/api/api'
 import { useGetProfileQuery } from '../network/api/authen'
 
 export default function AdminLayout() {
-  const [removeCookie] = useCookies(['accessToken'])
   const navigate = useNavigate()
   const location = useLocation()
   const { data } = useGetProfileQuery()
   const isVip = data?.package === 'premium'
-
   const [searchParams, setSearchParams] = useSearchParams()
   const hasCheckedPayment = useRef(false)
-
   const [loadingPayment, setLoadingPayment] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -70,8 +67,11 @@ export default function AdminLayout() {
 
   const handleLogout = () => {
     localStorage.clear()
-    removeCookie('accessToken', { path: '/' })
+    sessionStorage.clear()
+    Cookies.remove('accessToken')
+
     navigate('/login')
+    toast.info('Đã đăng xuất khỏi hệ thống')
   }
 
   const firstLetter = data?.name?.[0]?.toUpperCase() || 'U'
@@ -116,7 +116,6 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-black dark:bg-gray-900 dark:text-white transition-colors duration-300">
-      {/* Header */}
       <header className="fixed top-0 left-0 w-full z-50 bg-white/80 dark:bg-gray-800/80 shadow-md border-b border-gray-200 dark:border-gray-700 backdrop-blur-md">
         <div className="container mx-auto flex items-center justify-between py-3 px-4 lg:px-0">
           <NavLink to="/" className="flex items-center space-x-2">
@@ -131,73 +130,74 @@ export default function AdminLayout() {
           </NavLink>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-8 text-base font-medium">
-            {baseNavItems.map((item, index) =>
-              item.children ? (
-                <Menu as="div" key={index} className="relative">
-                  <Menu.Button className="flex items-center space-x-1 pb-1 transition-colors duration-300 text-gray-600 dark:text-gray-300 hover:text-primaryColor">
-                    {item.label}
-                    <svg
-                      className="w-4 h-4 ml-1"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      viewBox="0 0 24 24"
+          {data?.email && (
+            <nav className="hidden lg:flex space-x-8 text-base font-medium">
+              {baseNavItems.map((item, index) =>
+                item.children ? (
+                  <Menu as="div" key={index} className="relative">
+                    <Menu.Button className="flex items-center space-x-1 pb-1 transition-colors duration-300 text-gray-600 dark:text-gray-300 hover:text-primaryColor">
+                      {item.label}
+                      <svg
+                        className="w-4 h-4 ml-1"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </Menu.Button>
+                    <Transition
+                      as={Fragment}
+                      enter="transition ease-out duration-100"
+                      enterFrom="transform opacity-0 scale-95"
+                      enterTo="transform opacity-100 scale-100"
+                      leave="transition ease-in duration-75"
+                      leaveFrom="transform opacity-100 scale-100"
+                      leaveTo="transform opacity-0 scale-95"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </Menu.Button>
-                  <Transition
-                    as={Fragment}
-                    enter="transition ease-out duration-100"
-                    enterFrom="transform opacity-0 scale-95"
-                    enterTo="transform opacity-100 scale-100"
-                    leave="transition ease-in duration-75"
-                    leaveFrom="transform opacity-100 scale-100"
-                    leaveTo="transform opacity-0 scale-95"
+                      <Menu.Items className="absolute mt-2 w-56 origin-top-left bg-white dark:bg-gray-800 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
+                        {item.children.map((subItem) => (
+                          <Menu.Item key={subItem.path}>
+                            {({ active }) => (
+                              <NavLink
+                                to={subItem.path}
+                                className={`block px-4 py-2 text-sm ${
+                                  active
+                                    ? 'bg-gray-100 dark:bg-gray-700 text-primaryColor'
+                                    : 'text-gray-700 dark:text-gray-200'
+                                }`}
+                              >
+                                {subItem.label}
+                              </NavLink>
+                            )}
+                          </Menu.Item>
+                        ))}
+                      </Menu.Items>
+                    </Transition>
+                  </Menu>
+                ) : (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `transition-colors duration-300 pb-1 ${
+                        isActive
+                          ? 'text-primaryColor border-b-2 border-primaryColor'
+                          : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                      }`
+                    }
                   >
-                    <Menu.Items className="absolute mt-2 w-56 origin-top-left bg-white dark:bg-gray-800 rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
-                      {item.children.map((subItem) => (
-                        <Menu.Item key={subItem.path}>
-                          {({ active }) => (
-                            <NavLink
-                              to={subItem.path}
-                              className={`block px-4 py-2 text-sm ${
-                                active
-                                  ? 'bg-gray-100 dark:bg-gray-700 text-primaryColor'
-                                  : 'text-gray-700 dark:text-gray-200'
-                              }`}
-                            >
-                              {subItem.label}
-                            </NavLink>
-                          )}
-                        </Menu.Item>
-                      ))}
-                    </Menu.Items>
-                  </Transition>
-                </Menu>
-              ) : (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `transition-colors duration-300 pb-1 ${
-                      isActive
-                        ? 'text-primaryColor border-b-2 border-primaryColor'
-                        : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ),
-            )}
-          </nav>
-
+                    {item.label}
+                  </NavLink>
+                ),
+              )}
+            </nav>
+          )}
           {/* Mobile menu toggle */}
           <button
             className="lg:hidden focus:outline-none"
@@ -230,11 +230,11 @@ export default function AdminLayout() {
           <div className="hidden lg:flex items-center space-x-4">
             {data?.name ? (
               <Menu as="div" className="relative">
-                <Menu.Button className="relative flex items-center space-x-2 hover:text-primaryColor transition">
+                <Menu.Button className="relative font-bold flex items-center space-x-2 hover:text-primaryColor transition">
                   <div className="relative">
                     <Avatar
                       sx={{
-                        bgcolor: isVip ? '#7C3AED' : '#7C3AED',
+                        bgcolor: isVip ? '#06B6D4' : '#0E7490',
                         width: 44,
                         height: 44,
                         fontSize: '1rem',
@@ -337,7 +337,7 @@ export default function AdminLayout() {
         </div>
 
         {/* Mobile nav */}
-        {isMobileMenuOpen && (
+        {isMobileMenuOpen && data?.email && (
           <nav className="lg:hidden px-4 pt-2 pb-4 space-y-2 text-base font-medium bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
             {navItems.map((item) => (
               <NavLink

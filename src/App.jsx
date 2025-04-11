@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { RecoilRoot } from 'recoil'
-import Adminlayout from './layout/AdminLayout'
+import AdminLayout from './layout/AdminLayout'
 import AuthLayout from './layout/AuthLayout'
 import { Home } from './pages/Home'
 import { Login } from './pages/Login'
@@ -24,7 +24,7 @@ export default function App() {
   return (
     <RecoilRoot>
       <Routes>
-        <Route element={<Adminlayout />}>
+        <Route element={<AdminLayout />}>
           <Route path="*" element={<Home />} />
           <Route path="/info" element={<Profile />} />
           <Route path="/result" element={<ResultQuiz />} />

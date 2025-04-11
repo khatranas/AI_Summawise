@@ -103,6 +103,12 @@ export default function ReadDocument() {
 
   return (
     <Container maxWidth="md" sx={{ mt: 6, mb: 6 }}>
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={60} thickness={4} sx={{ color: '#0E7490' }} />
+        </div>
+      )}
+
       <Paper
         elevation={4}
         sx={{

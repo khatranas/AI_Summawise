@@ -1,4 +1,4 @@
-import { Box, Paper, Typography } from '@mui/material'
+import { Box, CircularProgress, Paper, Typography } from '@mui/material'
 import { Button, Input, Radio, Slider, Tooltip } from 'antd'
 import { FileText, Upload, XCircle } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -83,6 +83,7 @@ export default function QuizFile() {
       return
     }
     setFileName(file.name)
+    setIsLoading(true)
     try {
       const formData = createFormData(file, 'file')
 
@@ -94,8 +95,11 @@ export default function QuizFile() {
       setTextInput(response.text || '')
     } catch (error) {
       setFileContent('')
+
       console.error('Lỗi tải file:', error)
       toast.error('Không thể tải file. Vui lòng thử lại!')
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -108,6 +112,11 @@ export default function QuizFile() {
 
   return (
     <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-blue-100 p-20 font-sans">
+      {isLoading && (
+        <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
+          <CircularProgress size={50} thickness={5} color="info" />
+        </div>
+      )}
       <Paper
         elevation={4}
         className="max-w-7xl mx-auto rounded-3xl p-8 shadow-2xl bg-white/80 backdrop-blur-lg border border-cyan-200 transition-all duration-500"
