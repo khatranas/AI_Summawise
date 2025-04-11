@@ -1,0 +1,10 @@
+---
+services:
+  fe-sw:
+    container_name: fe-sw
+    image: docker.io/ducvc/fe-sw:latest
+    restart: always
+    ports:
+      - "8080:3000"
+    environment:
+      - VITE_API_URL=https://summawise.site/api/

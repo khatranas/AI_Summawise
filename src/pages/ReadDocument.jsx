@@ -24,8 +24,7 @@ import { toast } from 'react-toastify'
 import { useSpeedToTextMutation } from '../network/api/service'
 
 export default function ReadDocument() {
-  const [convertTextToSpeech, { isLoading, isSuccess, isError, error, data }] =
-    useSpeedToTextMutation()
+  const [convertTextToSpeech, { isLoading, isSuccess, isError, error, data }] = useSpeedToTextMutation()
   const [playbackStatus, setPlaybackStatus] = useState('idle')
   const audioRef = useRef(null)
 

@@ -4,7 +4,7 @@ import { axiosApi } from './api/api';
 import Cookies from "js-cookie";
 
 const AppConfig = {
-	apiBase:  import.meta.env.VITE_API_URL,
+	apiBase:  import.meta.env.VITE_API_URL ?? 'https://summawise.site/api/'
 };
 const baseQuery = fetchBaseQuery({
 	baseUrl: AppConfig.apiBase,

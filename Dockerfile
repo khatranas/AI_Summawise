@@ -10,6 +10,8 @@ RUN npm i -g serve
 
 COPY . .
 
+ENV VITE_API_URL=https://summawise.site/api/
+
 RUN npm run build
 
 EXPOSE 3000

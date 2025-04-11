@@ -76,16 +76,7 @@ axiosService.interceptors.response.use(
         originalRequest._corsRetry = true;
         
         // Thử lại với cấu hình CORS khác
-        originalRequest.withCredentials = false;
-        
-        // Nếu đang gọi đến domain khác, thử sử dụng proxy
-        if (originalRequest.url.includes('52.163.63.205')) {
-          // Nếu bạn đã cấu hình proxy trong vite.config.js
-          const newUrl = originalRequest.url.replace('http://52.163.63.205/api', '/api');
-          originalRequest.url = newUrl;
-          return axiosService(originalRequest);
-        }
-        
+        originalRequest.withCredentials = false;               
         return axiosService(originalRequest);
       }
       
@@ -108,7 +99,7 @@ axiosService.interceptors.response.use(
 
       try {
         // Sử dụng URL đúng cho refresh token endpoint
-        const refreshUrl = `${secureBaseURL}/auth/refresh-token`;
+        const refreshUrl = `${baseURL}/auth/refresh-token`;
         
         // Sử dụng instance axios mới để tránh interceptors
         const response = await axios.post(refreshUrl, 

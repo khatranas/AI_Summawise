@@ -7,18 +7,19 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
+      // eslint-disable-next-line no-undef
       '@': path.resolve(__dirname, 'src'),
     },
   },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://52.163.63.205',
-        changeOrigin: true,
-        secure: false,
-        // Nếu API của bạn không có tiền tố '/api' ở phía server, hãy bỏ comment dòng dưới đây
-        // rewrite: (path) => path.replace(/^\/api/, '')
-      }
-    }
-  }
+  // server: {
+  //   proxy: {
+  //     '/api/': {
+  //       target: 'https://summawise.site/',
+  //       changeOrigin: true,
+  //       secure: false,
+  //       // Nếu API của bạn không có tiền tố '/api' ở phía server, hãy bỏ comment dòng dưới đây
+  //       // rewrite: (path) => path.replace(/^\/api/, '')
+  //     }
+  //   }
+  // }
 });
