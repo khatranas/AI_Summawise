@@ -98,13 +98,13 @@ export default function TextInput({
                     minHeight: '50px',
                     height: 'fit-content',
                     '& fieldset': {
-                      border: `1px solid ${!error ? '#E9EAEB' : '#BC2649'}`,
+                      border: `2px solid ${!error ? '#E9EAEB' : '#BC2649'}`,
                     },
                     '&.Mui-focused fieldset': {
-                      border: `1px solid ${!error ? '#06B6D4' : '#BC2649'}`,
+                      border: `2px solid ${!error ? '#06B6D4' : '#BC2649'}`,
                     },
                     '&:hover fieldset': {
-                      border: `1px solid ${!error ? '#06B6D4' : '#BC2649'}`,
+                      border: `2px solid ${!error ? '#06B6D4' : '#BC2649'}`,
                     },
                   },
                   ...props.sx,

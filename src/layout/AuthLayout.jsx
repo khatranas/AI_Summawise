@@ -1,17 +1,20 @@
 import { Outlet } from 'react-router-dom'
-import Logo from '../assets/image/logo.png'
+import Logo from '../assets/image/poster_login.png'
 
 export default function AuthLayout() {
   return (
     <div className="flex min-h-screen w-full">
-      <div className="w-1/2 bg-white flex items-center tablet:hidden overflow-hidden">
-        <img
-          src={Logo}
-          alt="poster"
-          className="w-full h-screen max-h-screen object-cover"
-        />
+      <div className=" bg-white flex items-center justify-start tablet:hidden overflow-hidden">
+        <div className="w-full h-screen">
+          <img
+            src={Logo}
+            alt="poster"
+            className="w-full h-full object-contain object-left"
+          />
+        </div>
       </div>
-      <div className="w-1/2 flex items-center justify-center">
+
+      <div className="flex-1 flex items-center justify-center px-20">
         <Outlet />
       </div>
     </div>
