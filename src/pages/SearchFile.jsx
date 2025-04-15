@@ -53,7 +53,7 @@ export const SearchFile = () => {
       formData.append('query', userMessage.text)
 
       // Make API request
-      const response = await fetch('http://localhost:8000/upload-and-search', {
+      const response = await fetch('https://summawise-python.onrender.com/upload-and-search', {
         method: 'POST',
         body: formData,
       })
