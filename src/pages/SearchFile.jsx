@@ -12,77 +12,85 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from '@mui/material'
-import { Trash2, Upload } from 'lucide-react'
-import { useState } from 'react'
+} from '@mui/material';
+import { Trash2, Upload } from 'lucide-react';
+import { useState } from 'react';
 
 export const SearchFile = () => {
-  const [fileName, setFileName] = useState('')
-  const [messages, setMessages] = useState([])
-  const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [fileData, setFileData] = useState(null)
+  const [fileNames, setFileNames] = useState([]); // Để lưu nhiều tên file
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [fileData, setFileData] = useState([]); // Để lưu nhiều file
 
   // Upload file handler
   const handleFileUpload = (e) => {
-    const file = e.target.files[0]
-    if (file) {
-      setFileName(file.name)
-      setFileData(file)
+    const files = Array.from(e.target.files);
+    const validFiles = files.filter(file => 
+      file && /\.(pdf|docx|txt)$/.test(file.name) && file.size <= 5 * 1024 * 1024 // Giới hạn 5MB
+    );
+
+    if (validFiles.length > 0) {
+      setFileNames(validFiles.map(file => file.name));
+      setFileData(validFiles); // Lưu file vào state
+    } else {
+      alert('Vui lòng chọn tệp PDF, DOCX hoặc TXT không quá 5MB.');
     }
-  }
+  };
 
   // Clear chat history
   const handleClearChat = () => {
-    setMessages([])
-  }
+    setMessages([]);
+  };
 
   // Send question to API
   const handleSend = async () => {
-    if (!input.trim() || !fileData) return
+    if (!input.trim() || fileData.length === 0) return;
 
-    const userMessage = { sender: 'user', text: input }
-    setMessages((prev) => [...prev, userMessage])
-    setInput('')
-    setLoading(true)
+    const userMessage = { sender: 'user', text: input };
+    setMessages((prev) => [...prev, userMessage]);
+    setInput('');
+    setLoading(true);
 
     try {
       // Create form data for API request
-      const formData = new FormData()
-      formData.append('file', fileData)
-      formData.append('query', userMessage.text)
+      const formData = new FormData();
+      fileData.forEach(file => {
+        formData.append('files', file); // Thêm từng file vào form data
+      });
+      formData.append('query', userMessage.text);
 
       // Make API request
       const response = await fetch('https://summawise-python.onrender.com/upload-and-search', {
         method: 'POST',
         body: formData,
-      })
+      });
 
       if (!response.ok) {
-        throw new Error('API request failed')
+        throw new Error('API request failed');
       }
 
-      const data = await response.json()
+      const data = await response.json();
 
       // Add bot response
       const botReply = {
         sender: 'bot',
         text: data.answer,
-      }
+      };
 
-      setMessages((prev) => [...prev, botReply])
+      setMessages((prev) => [...prev, botReply]);
     } catch (error) {
-      console.error('Error:', error)
+      console.error('Error:', error);
       // Add error message
       const errorMessage = {
         sender: 'bot',
         text: 'Xin lỗi, có lỗi xảy ra khi xử lý yêu cầu của bạn.',
-      }
-      setMessages((prev) => [...prev, errorMessage])
+      };
+      setMessages((prev) => [...prev, errorMessage]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <Container maxWidth="lg" sx={{ mt: 10, mb: 10 }}>
@@ -150,6 +158,7 @@ export const SearchFile = () => {
               hidden
               onChange={handleFileUpload}
               accept=".pdf,.docx,.txt"
+              multiple // Cho phép chọn nhiều file
             />
           </Button>
 
@@ -166,9 +175,9 @@ export const SearchFile = () => {
             </Tooltip>
           )}
 
-          {fileName && (
+          {fileNames.length > 0 && (
             <Typography sx={{ ml: 2 }} color="text.secondary">
-              Đã chọn: {fileName}
+              Đã chọn: {fileNames.join(', ')}
             </Typography>
           )}
         </Box>
@@ -190,7 +199,7 @@ export const SearchFile = () => {
         >
           {messages.length === 0 ? (
             <Typography color="text.secondary" align="center">
-              {fileData
+              {fileData.length > 0
                 ? 'Hãy nhập câu hỏi về nội dung file của bạn!'
                 : 'Vui lòng tải lên một tệp PDF trước khi đặt câu hỏi.'}
             </Typography>
@@ -242,8 +251,8 @@ export const SearchFile = () => {
         <Box
           component="form"
           onSubmit={(e) => {
-            e.preventDefault()
-            handleSend()
+            e.preventDefault();
+            handleSend();
           }}
           sx={{
             display: 'flex',
@@ -253,14 +262,14 @@ export const SearchFile = () => {
           <TextField
             fullWidth
             placeholder={
-              fileData
+              fileData.length > 0
                 ? 'Nhập câu hỏi về nội dung file...'
                 : 'Vui lòng tải file lên trước...'
             }
             value={input}
             onChange={(e) => setInput(e.target.value)}
             variant="outlined"
-            disabled={!fileData}
+            disabled={fileData.length === 0}
             sx={{
               '& .MuiOutlinedInput-root': {
                 borderRadius: 3,
@@ -279,7 +288,7 @@ export const SearchFile = () => {
               width: '56px',
               height: '56px',
             }}
-            disabled={!input.trim() || loading || !fileData}
+            disabled={!input.trim() || loading || fileData.length === 0}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -299,5 +308,5 @@ export const SearchFile = () => {
         </Box>
       </Paper>
     </Container>
-  )
-}
+  );
+};
