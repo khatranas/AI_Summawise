@@ -5,7 +5,7 @@ import { Cookies } from 'react-cookie';
 const cookies = new Cookies();
 
 // Xác định baseURL
-const baseURL = 'https://summawise.site/api/';
+const baseURL =  import.meta.env.VITE_API_URL ?? 'https://summawise.site/api/'
 
 localStorage.setItem('baseURL', baseURL); // Lưu baseURL vào localStorage
 

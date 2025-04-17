@@ -74,6 +74,6 @@ export const axiosApi = {
         });
     },
     sendTestResult: async (payload) => {
-        return await axiosService.post('/quiz/send-test-result', payload)
+        return await axiosService.post('quiz/send-quiz-result', payload)
     },
 }

@@ -27,11 +27,19 @@ export const serviceAPI = api.injectEndpoints({
         body: payload,
       }),
     }),
+    sendQuizResult: builder.mutation({
+      query: (payload) => ({
+        url: `${AppConfig.apiBase}quiz/send-quiz-result`,
+        method: 'POST',
+        body: payload,
+      }),
+    }),
   }),
   overrideExisting: false,
 })
 
 export const {
+  useSendQuizResultMutation,
   useSpeedToTextMutation,
   usePostImgMutation,
   usePostYoutubeSummaryMutation,

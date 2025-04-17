@@ -24,6 +24,31 @@ export const ResultQuiz = () => {
     )
   }
 
+  // Format quiz questions for the API
+  const formatQuestionsForApi = () => {
+    return questions.map(question => {
+      // Extract options text from options array
+      const options = question.options.map(option => option.text);
+      
+      // Get correct answer text
+      const correctAnswer = question.options.find(
+        option => option.id === question.correctAnswerId
+      )?.text || '';
+      
+      // Get selected answer text (if any)
+      const selectedAnswer = question.options.find(
+        option => option.id === selectedAnswers[question.id]
+      )?.text || '';
+      
+      return {
+        question: question.question,
+        options: options,
+        correctAnswer: correctAnswer,
+        selectedAnswer: selectedAnswer
+      };
+    });
+  }
+
   const handleSendResult = useCallback(
     debounce(async () => {
       if (isSending) return
@@ -40,12 +65,14 @@ export const ResultQuiz = () => {
       }
 
       try {
+        // Send detailed quiz results only
         await axiosApi.sendTestResult({
           email: data.email,
           name: data.name,
           correctAnswers,
           incorrectAnswers,
-        })
+          questions: formatQuestionsForApi()
+        });
 
         toast.success('Gửi kết quả thành công!')
       } catch (error) {
@@ -55,7 +82,7 @@ export const ResultQuiz = () => {
         setIsSending(false)
       }
     }, 400),
-    [isSending],
+    [isSending, questions, selectedAnswers, data],
   )
 
   return (
