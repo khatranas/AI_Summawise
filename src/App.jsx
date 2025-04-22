@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { RecoilRoot } from 'recoil'
 import AdminLayout from './layout/AdminLayout'
 import AuthLayout from './layout/AuthLayout'
+import NotFoundPage from './pages/ErrorPage'
 import { Home } from './pages/Home'
 import { Login } from './pages/Login'
 import Profile from './pages/Proflie'
@@ -25,7 +26,7 @@ export default function App() {
     <RecoilRoot>
       <Routes>
         <Route element={<AdminLayout />}>
-          <Route path="*" element={<Home />} />
+          <Route path="/" element={<Home />} />
           <Route path="/info" element={<Profile />} />
           <Route path="/result" element={<ResultQuiz />} />
           <Route path="/summary-doc" element={<SummaryDocument />} />
@@ -40,11 +41,14 @@ export default function App() {
           <Route path="/sumarize-youtube" element={<SumarizeYoutube />} />
           <Route path="/search-file" element={<SearchFile />} />
         </Route>
+
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
           <Route path="/result-sing-up" element={<ResultSignUp />} />
         </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </RecoilRoot>
   )

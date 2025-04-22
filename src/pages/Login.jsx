@@ -68,7 +68,7 @@ export const Login = () => {
           onSubmit={handleSubmit(onSubmit)}
           className="w-full space-y-[30px]"
         >
-          <h1 className="text-6xl font-semibold font-sans text-primaryColor text-center mb-28">
+          <h1 className="text-6xl font-semibold font-sans text-primaryColor text-center ">
             Đăng Nhập
           </h1>
 
@@ -112,15 +112,15 @@ export const Login = () => {
             Quên mật khẩu?
           </div>
 
-          {/* <div className="flex items-center justify-center text-sm font-semibold text-gray-800">
+          <div className="flex items-center justify-center text-sm font-semibold text-gray-800">
             <span>Bạn chưa có tài khoản?</span>
-            <span
+            <div
               className="ml-2 text-primaryColor font-semibold cursor-pointer"
               onClick={() => navigate('/sign-up')}
             >
               Đăng ký ngay
-            </span>
-          </div> */}
+            </div>
+          </div>
         </form>
       </div>
     </div>
