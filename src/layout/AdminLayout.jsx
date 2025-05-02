@@ -31,15 +31,26 @@ export default function AdminLayout() {
       const vnpSecureHash = searchParams.get('vnp_SecureHash')
       const vnpAmount = searchParams.get('vnp_Amount')
       const vnpOrderInfo = searchParams.get('vnp_OrderInfo')
+      const vnpResponseCode = searchParams.get('vnp_ResponseCode')
+      const vnpTransactionNo = searchParams.get('vnp_TransactionNo')
+      const vnpTransactionStatus = searchParams.get('vnp_TransactionStatus')
 
-      if (vnpTxnRef && !hasCheckedPayment.current) {
+      if (
+        vnpTxnRef &&
+        vnpSecureHash &&
+        vnpResponseCode === '00' &&
+        !hasCheckedPayment.current
+      ) {
         hasCheckedPayment.current = true
+
         handleCheckPayment({
           vnp_TxnRef: vnpTxnRef,
-          vnp_ResponseCode: '00',
           vnp_SecureHash: vnpSecureHash,
           vnp_Amount: vnpAmount,
           vnp_OrderInfo: vnpOrderInfo,
+          vnp_ResponseCode: vnpResponseCode,
+          vnp_TransactionNo: vnpTransactionNo,
+          vnp_TransactionStatus: vnpTransactionStatus,
         })
       }
     }, [searchParams])
@@ -52,6 +63,7 @@ export default function AdminLayout() {
     setLoadingPayment(true)
     try {
       const response = await axiosApi.paymentAuthentic(params)
+      console.log('response', response)
       if (response?.success) {
         toast.success('Thanh toán thành công!')
       } else {
@@ -114,6 +126,26 @@ export default function AdminLayout() {
           { path: '/summary-file', label: 'Tóm tắt tài liệu' },
           { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
           { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
+        ],
+      },
+    )
+  } else if (data?.package === 'Doanh nghiệp') {
+    baseNavItems.push(
+      { path: '/', label: 'Trang chủ' },
+      {
+        label: 'Tóm tắt',
+        children: [
+          { path: '/read-doc', label: 'Đọc văn bản từ văn bản' },
+          { path: '/read-file', label: 'Đọc văn bản từ tài liệu' },
+          { path: '/read-img', label: 'Đọc văn bản từ hình ảnh' },
+          { path: '/quiz-doc', label: 'Trắc nghiệm từ văn bản' },
+          { path: '/quiz-file', label: 'Trắc nghiệm từ tài liệu' },
+          { path: '/quiz-img', label: 'Trắc nghiệm từ hình ảnh' },
+          { path: '/summary-doc', label: 'Tóm tắt văn bản' },
+          { path: '/summary-file', label: 'Tóm tắt tài liệu' },
+          { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
+          { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
+          { path: '/search-file', label: 'Tìm kiếm từ file' },
         ],
       },
     )
