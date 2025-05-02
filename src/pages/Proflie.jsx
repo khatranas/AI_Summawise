@@ -8,87 +8,87 @@ import {
   PaintRoller,
   User,
   X,
-} from 'lucide-react'
-import moment from 'moment/moment'
-import { useState } from 'react'
-import Avatar from 'react-avatar'
-import { toast } from 'react-toastify'
-import ButtonMUI from '../common/Button/Button'
-import { axiosApi } from '../network/api/api'
-import { useGetProfileQuery } from '../network/api/authen'
+} from "lucide-react";
+import moment from "moment/moment";
+import { useState } from "react";
+import Avatar from "react-avatar";
+import { toast } from "react-toastify";
+import ButtonMUI from "../common/Button/Button";
+import { axiosApi } from "../network/api/api";
+import { useGetProfileQuery } from "../network/api/authen";
 import {
   useUpdatePasswordMutation,
   useUpdateProfileMutation,
-} from '../network/api/profile'
+} from "../network/api/profile";
 
 export default function Profile() {
-  const { data, refetch } = useGetProfileQuery()
-  const [updatePassword] = useUpdatePasswordMutation()
-  const [updateProfile] = useUpdateProfileMutation()
+  const { data, refetch } = useGetProfileQuery();
+  const [updatePassword] = useUpdatePasswordMutation();
+  const [updateProfile] = useUpdateProfileMutation();
 
-  const [showPasswordModal, setShowPasswordModal] = useState(false)
-  const [showChangeProfileModal, setShowChangeProfileModal] = useState(false)
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [showChangeProfileModal, setShowChangeProfileModal] = useState(false);
   // State for password change
-  const [currentPassword, setCurrentPassword] = useState('')
-  const [newPassword, setNewPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   // State for profile update
-  const [name, setName] = useState(data?.name || '')
-  const [description, setDescription] = useState(data?.description || '')
+  const [name, setName] = useState(data?.name || "");
+  const [description, setDescription] = useState(data?.description || "");
 
   // State for seen payment history
-  const [showHistoryModal, setShowHistoryModal] = useState(false)
-  const [history, setHistory] = useState([])
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
+  const [history, setHistory] = useState([]);
 
   const handlePasswordSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     if (newPassword !== confirmPassword) {
-      toast.error('Mật khẩu mới không khớp')
-      return
+      toast.error("Mật khẩu mới không khớp");
+      return;
     }
     try {
       await updatePassword({ oldPassword: currentPassword, newPassword })
         .unwrap()
         .then(() => {
-          toast.success('Đổi mật khẩu thành công')
-          setShowPasswordModal(false)
-          setCurrentPassword('')
-          setNewPassword('')
-        })
-      setShowPasswordModal(false)
+          toast.success("Đổi mật khẩu thành công");
+          setShowPasswordModal(false);
+          setCurrentPassword("");
+          setNewPassword("");
+        });
+      setShowPasswordModal(false);
     } catch (err) {
-      toast.error(err.data.message)
+      toast.error(err.data.message);
     }
-  }
+  };
 
   const handleProfileSubmit = async (e) => {
-    e.preventDefault()
-    const payload = { name, description }
+    e.preventDefault();
+    const payload = { name, description };
     try {
       await updateProfile({ payload, uuid: data?._id })
         .unwrap()
         .then(() => {
-          toast.success('Cập nhật thông tin cá nhân thành công')
-          refetch()
-          setShowChangeProfileModal(false)
-        })
+          toast.success("Cập nhật thông tin cá nhân thành công");
+          refetch();
+          setShowChangeProfileModal(false);
+        });
     } catch (err) {
-      toast.error(err.data.message)
+      toast.error(err.data.message);
     }
-  }
+  };
 
   const handleHistory = async (_id) => {
-    setShowHistoryModal(true)
+    setShowHistoryModal(true);
     try {
-      const response = await axiosApi.paymentHistory(_id)
+      const response = await axiosApi.paymentHistory(_id);
       if (response) {
-        setHistory(response)
+        setHistory(response);
       }
     } catch {
-      toast.error('Đã xảy ra lỗi, hãy thử lại!')
+      toast.error("Đã xảy ra lỗi, hãy thử lại!");
     }
-  }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-100 to-indigo-200 pt-28">
@@ -96,10 +96,10 @@ export default function Profile() {
         <div className="relative h-48 bg-gradient-to-r from-purple-400 to-primaryColor">
           <div className="absolute -bottom-12 left-8 border-4 border-white rounded-full">
             <Avatar
-              name={data?.name || 'Jane Doe'}
+              name={data?.name || "Jane Doe"}
               size="100"
               round={true}
-              src={data?.profileImage || '/placeholder.svg?height=96&width=96'}
+              src={data?.profileImage || "/placeholder.svg?height=96&width=96"}
             />
           </div>
         </div>
@@ -108,40 +108,40 @@ export default function Profile() {
           {/* Left - User info */}
           <div className="sm:col-span-2 space-y-6">
             <h1 className="text-4xl font-extrabold text-gray-800">
-              {data?.name || 'Jane Doe'}
+              {data?.name || "Jane Doe"}
             </h1>
             <p className="text-gray-600 leading-relaxed">
-              {data?.description || 'Chưa cập nhật mô tả.'}
+              {data?.description || "Chưa cập nhật mô tả."}
             </p>
 
             <div className="space-y-4">
               <div className="flex items-center text-gray-700">
                 <User className="w-5 h-5 mr-3 text-primaryColor" />
-                <span>{data?.name || 'Jane Doe'}</span>
+                <span>{data?.name || "Jane Doe"}</span>
               </div>
               <div className="flex items-center text-gray-700">
                 <Mail className="w-5 h-5 mr-3 text-primaryColor" />
-                <span>{data?.email || 'example@example.com'}</span>
+                <span>{data?.email || "example@example.com"}</span>
               </div>
               <div className="flex items-start text-gray-700">
                 <Calendar className="w-5 h-5 mr-3 text-primaryColor mt-1" />
                 <div>
                   <div>
-                    Ngày tham gia:{' '}
+                    Ngày tham gia:{" "}
                     {data?.joinDate
-                      ? moment(data?.joinDate).format('DD/MM/YYYY')
-                      : 'N/A'}
+                      ? moment(data?.joinDate).format("DD/MM/YYYY")
+                      : "N/A"}
                   </div>
-                  {data?.package === 'premium' && (
+                  {data?.package === "premium" && (
                     <div className="mt-1">
-                      Ngày hết hạn:{' '}
+                      Ngày hết hạn:{" "}
                       {data?.completedAt
                         ? moment(data?.completedAt)
-                            .add(1, 'year')
-                            .format('DD/MM/YYYY')
+                            .add(1, "year")
+                            .format("DD/MM/YYYY")
                         : moment(data?.joinDate)
-                            .add(1, 'year')
-                            .format('DD/MM/YYYY')}
+                            .add(1, "year")
+                            .format("DD/MM/YYYY")}
                     </div>
                   )}
                 </div>
@@ -149,7 +149,11 @@ export default function Profile() {
               <div className="flex items-center text-gray-700">
                 <Package className="w-5 h-5 mr-3 text-primaryColor" />
                 <span className="font-semibold">
-                  {data?.package === 'free' ? 'Gói miễn phí' : 'Gói Vip'}
+                  {data?.package === "free"
+                    ? "Gói miễn phí"
+                    : data?.package === "premium"
+                    ? "Gói VIP"
+                    : "Gói doanh nghiệp"}
                 </span>
               </div>
             </div>
@@ -350,7 +354,7 @@ export default function Profile() {
                           {order.amount.toLocaleString()} Vnđ
                         </td>
                         <td className="p-3">
-                          {order.status === 'completed' ? (
+                          {order.status === "completed" ? (
                             <span className="flex items-center text-green-600 font-medium">
                               <CheckCircle className="w-5 h-5 mr-2" />
                               Thành công
@@ -363,7 +367,7 @@ export default function Profile() {
                           )}
                         </td>
                         <td className="p-3 text-gray-600">
-                          {moment(order.createdAt).format('DD/MM/YYYY HH:mm')}
+                          {moment(order.createdAt).format("DD/MM/YYYY HH:mm")}
                         </td>
                       </tr>
                     ))}
@@ -379,5 +383,5 @@ export default function Profile() {
         </div>
       )}
     </div>
-  )
+  );
 }

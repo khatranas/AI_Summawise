@@ -23,37 +23,25 @@ export default function AdminLayout() {
   const hasCheckedPayment = useRef(false)
   const [loadingPayment, setLoadingPayment] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const baseNavItems = []
+  
+  useEffect(() => {
+    const vnpTxnRef = searchParams.get('vnp_TxnRef')
+    const vnpSecureHash = searchParams.get('vnp_SecureHash')
+    const vnpAmount = searchParams.get('vnp_Amount')
+    const vnpOrderInfo = searchParams.get('vnp_OrderInfo')
+    const vnpResponseCode = searchParams.get('vnp_ResponseCode')
 
-  console.log('data', data),
-    useEffect(() => {
-      const vnpTxnRef = searchParams.get('vnp_TxnRef')
-      const vnpSecureHash = searchParams.get('vnp_SecureHash')
-      const vnpAmount = searchParams.get('vnp_Amount')
-      const vnpOrderInfo = searchParams.get('vnp_OrderInfo')
-      const vnpResponseCode = searchParams.get('vnp_ResponseCode')
-      const vnpTransactionNo = searchParams.get('vnp_TransactionNo')
-      const vnpTransactionStatus = searchParams.get('vnp_TransactionStatus')
-
-      if (
-        vnpTxnRef &&
-        vnpSecureHash &&
-        vnpResponseCode === '00' &&
-        !hasCheckedPayment.current
-      ) {
-        hasCheckedPayment.current = true
-
-        handleCheckPayment({
-          vnp_TxnRef: vnpTxnRef,
-          vnp_SecureHash: vnpSecureHash,
-          vnp_Amount: vnpAmount,
-          vnp_OrderInfo: vnpOrderInfo,
-          vnp_ResponseCode: vnpResponseCode,
-          vnp_TransactionNo: vnpTransactionNo,
-          vnp_TransactionStatus: vnpTransactionStatus,
-        })
-      }
-    }, [searchParams])
+    if (vnpTxnRef && !hasCheckedPayment.current) {
+      hasCheckedPayment.current = true
+      handleCheckPayment({
+        vnp_TxnRef: vnpTxnRef,
+        vnp_ResponseCode: vnpResponseCode || '00',
+        vnp_SecureHash: vnpSecureHash,
+        vnp_Amount: vnpAmount,
+        vnp_OrderInfo: vnpOrderInfo,
+      })
+    }
+  }, [searchParams])
 
   useEffect(() => {
     setIsMobileMenuOpen(false)
@@ -63,7 +51,6 @@ export default function AdminLayout() {
     setLoadingPayment(true)
     try {
       const response = await axiosApi.paymentAuthentic(params)
-      console.log('response', response)
       if (response?.success) {
         toast.success('Thanh toán thành công!')
       } else {
@@ -86,71 +73,57 @@ export default function AdminLayout() {
     toast.info('Đã đăng xuất khỏi hệ thống')
   }
 
-  if (data?.package === 'premium') {
-    baseNavItems.push(
-      { path: '/', label: 'Trang chủ' },
-      {
-        label: 'Tóm tắt',
-        children: [
-          { path: '/summary-doc', label: 'Tóm tắt văn bản' },
-          { path: '/summary-file', label: 'Tóm tắt tài liệu' },
-          { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
-          { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
-        ],
-      },
-      {
-        label: 'Trắc nghiệm',
-        children: [
-          { path: '/quiz-doc', label: 'Tạo trắc nghiệm từ văn bản' },
-          { path: '/quiz-file', label: 'Tạo trắc nghiệm từ tài liệu' },
-          { path: '/quiz-img', label: 'Tạo trắc nghiệm từ hình ảnh' },
-        ],
-      },
-      {
-        label: 'Đọc văn bản',
-        children: [
-          { path: '/read-doc', label: 'Đọc văn bản từ văn bản' },
-          { path: '/read-file', label: 'Đọc văn bản từ tài liệu' },
-          { path: '/read-img', label: 'Đọc văn bản từ hình ảnh' },
-        ],
-      },
-      { path: '/search-file', label: 'Tìm kiếm từ file' },
-    )
-  } else if (data?.package === 'free') {
-    baseNavItems.push(
-      { path: '/', label: 'Trang chủ' },
-      {
-        label: 'Tóm tắt',
-        children: [
-          { path: '/summary-doc', label: 'Tóm tắt văn bản' },
-          { path: '/summary-file', label: 'Tóm tắt tài liệu' },
-          { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
-          { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
-        ],
-      },
-    )
-  } else if (data?.package === 'Doanh nghiệp') {
-    baseNavItems.push(
-      { path: '/', label: 'Trang chủ' },
-      {
-        label: 'Tóm tắt',
-        children: [
-          { path: '/read-doc', label: 'Đọc văn bản từ văn bản' },
-          { path: '/read-file', label: 'Đọc văn bản từ tài liệu' },
-          { path: '/read-img', label: 'Đọc văn bản từ hình ảnh' },
-          { path: '/quiz-doc', label: 'Trắc nghiệm từ văn bản' },
-          { path: '/quiz-file', label: 'Trắc nghiệm từ tài liệu' },
-          { path: '/quiz-img', label: 'Trắc nghiệm từ hình ảnh' },
-          { path: '/summary-doc', label: 'Tóm tắt văn bản' },
-          { path: '/summary-file', label: 'Tóm tắt tài liệu' },
-          { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
-          { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
-          { path: '/search-file', label: 'Tìm kiếm từ file' },
-        ],
-      },
-    )
+  // Define navigation items based on user package
+  const getNavItems = () => {
+    const navItems = [
+      { path: '/', label: 'Trang chủ' }
+    ]
+    
+    // All users get access to the summary features
+    navItems.push({
+      label: 'Tóm tắt',
+      children: [
+        { path: '/summary-doc', label: 'Tóm tắt văn bản' },
+        { path: '/summary-file', label: 'Tóm tắt tài liệu' },
+        { path: '/summary-img', label: 'Tóm tắt hình ảnh' },
+        { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
+      ],
+    })
+    
+    // Premium and Business users get quiz and document reading features
+    if (data?.package === 'premium' || data?.package === 'business') {
+      navItems.push(
+        {
+          label: 'Trắc nghiệm',
+          children: [
+            { path: '/quiz-doc', label: 'Tạo trắc nghiệm từ văn bản' },
+            { path: '/quiz-file', label: 'Tạo trắc nghiệm từ tài liệu' },
+            { path: '/quiz-img', label: 'Tạo trắc nghiệm từ hình ảnh' },
+          ],
+        },
+        {
+          label: 'Đọc văn bản',
+          children: [
+            { path: '/read-doc', label: 'Đọc văn bản từ văn bản' },
+            { path: '/read-file', label: 'Đọc văn bản từ tài liệu' },
+            { path: '/read-img', label: 'Đọc văn bản từ hình ảnh' },
+          ],
+        }
+      )
+    }
+    
+    // Only Business users get file search feature
+    if (data?.package === 'business') {
+      navItems.push({ path: '/search-file', label: 'Tìm kiếm từ file' })
+    }
+    
+    return navItems
   }
 
+  // Get base navigation items
+  const baseNavItems = getNavItems()
+  
+  // Add dynamic navigation items based on current route
   const dynamicNavItems = []
   if (location.pathname === '/info')
     dynamicNavItems.push({ path: '/info', label: 'Tài khoản của tôi' })
@@ -247,7 +220,26 @@ export default function AdminLayout() {
           </div>
 
           {/* User Info + Actions */}
-          <div className="hidden lg:flex items-center space-x-4">
+          <div className="flex items-center space-x-4">
+            {/* Mobile menu toggle */}
+            <button 
+              className="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-primaryColor"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <svg 
+                className="w-6 h-6" 
+                fill="none" 
+                stroke="currentColor" 
+                viewBox="0 0 24 24"
+              >
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+            
             {data?.name ? (
               <Menu as="div" className="relative">
                 <Menu.Button className="relative font-bold flex items-center space-x-2 hover:text-primaryColor transition">
@@ -255,19 +247,20 @@ export default function AdminLayout() {
                     <Avatar
                       sx={{
                         bgcolor:
-                          data?.package === 'premium' ? '#06B6D4' : '#0E7490',
+                          data?.package === 'premium' ? '#06B6D4' : 
+                          data?.package === 'business' ? '#0E7490' : '#64748B',
                         width: 44,
                         height: 44,
                         fontSize: '1rem',
                         color: '#fff',
                         border:
-                          data?.package === 'premium'
-                            ? '3px solid gold'
-                            : '2px solid #D1D5DB',
+                          data?.package === 'premium' ? '3px solid gold' :
+                          data?.package === 'business' ? '3px solid #3B82F6' :
+                          '2px solid #D1D5DB',
                         boxShadow:
-                          data?.package === 'premium'
-                            ? '0 0 15px rgba(255, 215, 0, 0.9)'
-                            : 'none',
+                          data?.package === 'premium' ? '0 0 15px rgba(255, 215, 0, 0.9)' :
+                          data?.package === 'business' ? '0 0 15px rgba(59, 130, 246, 0.9)' :
+                          'none',
                       }}
                     >
                       {data?.name?.[0]?.toUpperCase() || 'U'}
@@ -294,6 +287,30 @@ export default function AdminLayout() {
                         }}
                       >
                         VIP
+                      </span>
+                    )}
+                    {data?.package === 'business' && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: -2,
+                          right: -6,
+                          backgroundColor: '#3B82F6',
+                          color: 'white',
+                          borderRadius: '50%',
+                          width: 20,
+                          height: 20,
+                          fontSize: 10,
+                          fontWeight: 'bold',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          border: '2px solid white',
+                          boxShadow: '0 0 5px rgba(59, 130, 246, 0.7)',
+                          zIndex: 10,
+                        }}
+                      >
+                        BIZ
                       </span>
                     )}
                   </div>
@@ -345,12 +362,6 @@ export default function AdminLayout() {
             ) : (
               <>
                 <NavLink
-                  to="/sign-up"
-                  className="px-4 py-2 rounded-md font-medium text-primaryColor hover:text-primaryDark transition"
-                >
-                  Đăng ký
-                </NavLink>
-                <NavLink
                   to="/login"
                   className="px-4 py-2 rounded-md font-medium bg-primaryColor text-white hover:bg-primaryDark transition"
                 >
@@ -364,22 +375,48 @@ export default function AdminLayout() {
         {/* Mobile nav */}
         {isMobileMenuOpen && data?.email && (
           <nav className="lg:hidden px-4 pt-2 pb-4 space-y-2 text-base font-medium bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block py-1 ${
-                    isActive
-                      ? 'text-primaryColor font-semibold'
-                      : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {navItems.map((item) => 
+              item.children ? (
+                <div key={item.label} className="py-1">
+                  <div className="font-semibold text-gray-800 dark:text-white mb-1">
+                    {item.label}
+                  </div>
+                  <div className="pl-4 space-y-1">
+                    {item.children.map((subItem) => (
+                      <NavLink
+                        key={subItem.path}
+                        to={subItem.path}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={({ isActive }) =>
+                          `block py-1 ${
+                            isActive
+                              ? 'text-primaryColor font-semibold'
+                              : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                          }`
+                        }
+                      >
+                        {subItem.label}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block py-1 ${
+                      isActive
+                        ? 'text-primaryColor font-semibold'
+                        : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              )
+            )}
           </nav>
         )}
       </header>

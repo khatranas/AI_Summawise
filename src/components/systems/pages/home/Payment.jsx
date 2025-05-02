@@ -8,6 +8,13 @@ import {
   useGetProfileQuery,
 } from '../../../../network/api/authen'
 
+// Define package type mapping
+const PACKAGE_TYPE_MAP = {
+  'Free': 'free',
+  'Vip': 'premium',
+  'Doanh nghiệp': 'business'
+}
+
 export default function Payment() {
   const navigate = useNavigate()
   const { data } = useGetProfileQuery()
@@ -47,17 +54,24 @@ export default function Payment() {
         ]
       }
 
-      return { ...plan, features }
+      return { 
+        ...plan, 
+        features,
+        packageType: PACKAGE_TYPE_MAP[plan.name] || 'free'
+      }
     })
 
     setPlans(plansWithFeatures)
   }, [pricing])
 
-  const onSubmit = async (amount) => {
+  const onSubmit = async (plan) => {
+    const amount = plan.price
+    
     if (!data?._id) {
       toast.error('Bạn phải đăng nhập tài khoản!')
       return
     }
+    
     if (data?.package !== 'free') {
       toast.error('Bạn đã có gói dịch vụ. Không thể mua thêm.')
       return
@@ -72,6 +86,7 @@ export default function Payment() {
       const response = await axiosApi.paymentAccount({
         amount,
         userId: data._id,
+        packageType: plan.packageType // Include the package type in the request
       })
 
       if (response?.paymentUrl) {
@@ -94,7 +109,6 @@ export default function Payment() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {plans.map((plan, index) => {
-            const amount = plan.price
             const isFeatured = index === 1
 
             return (
@@ -170,7 +184,7 @@ export default function Payment() {
                   </ul>
 
                   <button
-                    onClick={() => onSubmit(amount)}
+                    onClick={() => onSubmit(plan)}
                     className={`w-full mt-auto py-3 px-4 rounded-xl font-semibold transition-all duration-300 ease-in-out group-hover:scale-105
                       ${
                         isFeatured
