@@ -59,13 +59,14 @@ export const SearchFile = () => {
         formData.append('files', file); // Thêm từng file vào form data
       });
       formData.append('query', userMessage.text);
-
+        const API_URL = 'https://summawise.site/upload-and-search';
+        console.log("🚀 ~ handleSend ~ API_URL:", API_URL)
       // Make API request
-      const response = await fetch('https://summawise.site/upload-and-search', {
+      const response = await fetch(API_URL, {
         method: 'POST',
         body: formData,
       });
-
+      console.log('Response:', response);
       if (!response.ok) {
         throw new Error('API request failed');
       }
