@@ -454,7 +454,7 @@ export default function QuizFile() {
                     Đang xử lý...
                   </>
                 ) : (
-                  <>
+                  <div className='flex items-center gap-2'>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -471,7 +471,7 @@ export default function QuizFile() {
                       />
                     </svg>{' '}
                     TẠO CÂU HỎI
-                  </>
+                  </div>
                 )}
               </Button>
             </div>
