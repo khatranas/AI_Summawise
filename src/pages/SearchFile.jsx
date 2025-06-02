@@ -14,15 +14,21 @@ import {
   Typography,
 } from '@mui/material';
 import { Trash2, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
+import SpeechToText from '../components/speedTotext/SpeechToText';
 
 export const SearchFile = () => {
-  const [fileNames, setFileNames] = useState([]); // Để lưu nhiều tên file
+  const [fileNames, setFileNames] = useState([]); 
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [fileData, setFileData] = useState([]); // Để lưu nhiều file
-
+  const [fileData, setFileData] = useState([]);
+  
+  // Handle transcript changes from speech recognition
+  const handleTranscriptChange = useCallback((text) => {
+    setInput(text);
+  }, []);
+  
   // Upload file handler
   const handleFileUpload = (e) => {
     const files = Array.from(e.target.files);
@@ -56,17 +62,17 @@ export const SearchFile = () => {
       // Create form data for API request
       const formData = new FormData();
       fileData.forEach(file => {
-        formData.append('files', file); // Thêm từng file vào form data
+        formData.append('files', file);
       });
       formData.append('query', userMessage.text);
-        const API_URL = 'https://summawise.site/upload-and-search';
-        console.log("🚀 ~ handleSend ~ API_URL:", API_URL)
+      const API_URL = 'https://summawise.site/upload-and-search';
+      
       // Make API request
       const response = await fetch(API_URL, {
         method: 'POST',
         body: formData,
       });
-      console.log('Response:', response);
+      
       if (!response.ok) {
         throw new Error('API request failed');
       }
@@ -139,13 +145,14 @@ export const SearchFile = () => {
         </Typography>
 
         {/* Upload file */}
-        <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
           <Button
             component="label"
             variant="outlined"
             sx={{
               color: '#0E7490',
               borderColor: '#0E7490',
+              height: '42px',
               '&:hover': {
                 borderColor: '#06B6D4',
                 backgroundColor: '#0E749010',
@@ -159,7 +166,7 @@ export const SearchFile = () => {
               hidden
               onChange={handleFileUpload}
               accept=".pdf,.docx,.txt"
-              multiple // Cho phép chọn nhiều file
+              multiple
             />
           </Button>
 
@@ -170,6 +177,7 @@ export const SearchFile = () => {
                 color="error"
                 onClick={handleClearChat}
                 startIcon={<Trash2 size={18} />}
+                sx={{ height: '42px' }}
               >
                 Xóa Chat
               </Button>
@@ -248,7 +256,7 @@ export const SearchFile = () => {
           )}
         </Box>
 
-        {/* Input question */}
+        {/* Input question with Speech-to-Text */}
         <Box
           component="form"
           onSubmit={(e) => {
@@ -257,7 +265,8 @@ export const SearchFile = () => {
           }}
           sx={{
             display: 'flex',
-            gap: 1,
+            width: '100%',
+            gap: 2,
           }}
         >
           <TextField
@@ -274,9 +283,19 @@ export const SearchFile = () => {
             sx={{
               '& .MuiOutlinedInput-root': {
                 borderRadius: 3,
+                height: '56px', // Đảm bảo chiều cao đồng nhất
               },
             }}
           />
+          
+          {/* Speech-to-Text Button */}
+          <SpeechToText 
+            onTranscriptChange={handleTranscriptChange} 
+            language="vi" 
+            disabled={fileData.length === 0}
+          />
+          
+          {/* Send Button */}
           <IconButton
             type="submit"
             sx={{
@@ -286,15 +305,18 @@ export const SearchFile = () => {
                 backgroundColor: '#06B6D4',
               },
               borderRadius: 2,
+              minWidth: '56px',
               width: '56px',
               height: '56px',
+              padding: 0,
+              flexShrink: 0,
             }}
             disabled={!input.trim() || loading || fileData.length === 0}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="32"
-              height="32"
+              width="24"
+              height="24"
               viewBox="0 0 21 21"
             >
               <path

@@ -16,13 +16,14 @@ import ReactTypingEffect from 'react-typing-effect'
 import TextArea from '../common/Input/CustomTextArea'
 import { axiosApi } from '../network/api/api'
 import { LANGUAGES, SUMMARY_OPTIONS, TEXT_LIMITS } from '../utils/const'
+import SpeechToText from '../components/speedTotext/SpeechToText'
 
 export const SummaryDocument = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [summary, setSummary] = useState('')
   const [showInstructions, setShowInstructions] = useState(true)
 
-  const { control, handleSubmit, watch, resetField } = useForm({
+  const { control, handleSubmit, watch, resetField, setValue } = useForm({
     defaultValues: {
       content: '',
       language: 'vi',
@@ -51,6 +52,14 @@ export const SummaryDocument = () => {
       isOverLimit: charCount > maxChars,
     }
   }, [content, selectedLanguage])
+
+  // Handler cho việc nhận transcript từ SpeechToText
+  const handleTranscriptChange = useCallback(
+    (text) => {
+      setValue('content', text)
+    },
+    [setValue]
+  )
 
   const handleSummarize = useCallback(
     async (data) => {
@@ -164,6 +173,15 @@ export const SummaryDocument = () => {
                     />
                   )}
                 />
+
+                {/* Speech to Text Integration */}
+                <Box className="mt-3 flex justify-end">
+                  <SpeechToText 
+                    onTranscriptChange={handleTranscriptChange}
+                    language={selectedLanguage}
+                    disabled={isLoading}
+                  />
+                </Box>
 
                 <Box className="flex justify-between mt-6 gap-4">
                   {/* Language Select */}
@@ -333,7 +351,7 @@ export const SummaryDocument = () => {
                     Hướng dẫn tóm tắt 🔎
                   </Typography>
                   <ul className="list-decimal list-inside space-y-2 text-gray-600 text-sm">
-                    <li>Nhập dữ liệu vào ô bên trái</li>
+                    <li>Nhập dữ liệu vào ô bên trái hoặc sử dụng tính năng nhận diện giọng nói</li>
                     <li>Chọn tùy chọn tóm tắt phù hợp</li>
                     <li>
                       Bấm <strong className="text-primaryColor">Tóm Tắt</strong>{' '}
