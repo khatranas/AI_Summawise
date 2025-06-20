@@ -108,7 +108,6 @@ const SpeechToText = ({ onTranscriptChange, language, disabled }) => {
     );
   }
 
-  // Trong SpeechToText component, cập nhật phần return
 return (
   <Box>
     <Tooltip title={isListening ? "Nhấn để dừng" : "Nhấn để nói"}>

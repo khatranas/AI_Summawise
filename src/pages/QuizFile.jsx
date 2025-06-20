@@ -384,7 +384,7 @@ export default function QuizFile() {
                 className="flex items-center justify-center gap-3 bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-400 text-white text-lg font-semibold p-5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
-                  <>
+                  <div className='flex items-center gap-2'>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="32"
@@ -451,8 +451,10 @@ export default function QuizFile() {
                         </path>
                       </g>
                     </svg>
+                    <div>
                     Đang xử lý...
-                  </>
+                    </div>
+                  </div>
                 ) : (
                   <div className='flex items-center gap-2'>
                     <svg

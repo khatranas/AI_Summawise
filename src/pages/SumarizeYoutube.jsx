@@ -113,9 +113,8 @@ export default function SummarizeYoutube() {
               type="button"
               onClick={handleSubmit}
               disabled={isLoading}
-              className={`w-full flex justify-center items-center gap-2 bg-primaryColor hover:bg-primaryDark text-white py-3 rounded-lg font-semibold transition ${
-                isLoading && 'opacity-50 cursor-not-allowed'
-              }`}
+              className={`w-full flex justify-center items-center gap-2 bg-primaryColor hover:bg-primaryDark text-white py-3 rounded-lg font-semibold transition ${isLoading && 'opacity-50 cursor-not-allowed'
+                }`}
             >
               {isLoading ? (
                 <>
@@ -230,9 +229,8 @@ export default function SummarizeYoutube() {
               <div className="text-gray-700 text-sm leading-relaxed max-h-[200px] overflow-y-auto border border-gray-100 rounded-lg p-4 bg-gray-50">
                 {showTranscript
                   ? data.transcript
-                  : `${data.transcript.slice(0, 300)}${
-                      data.transcript.length > 300 ? '...' : ''
-                    }`}
+                  : `${data.transcript.slice(0, 300)}${data.transcript.length > 300 ? '...' : ''
+                  }`}
               </div>
 
               {data.transcript.length > 300 && (
@@ -280,9 +278,37 @@ export default function SummarizeYoutube() {
                 Tóm tắt nội dung
               </h2>
 
-              <p className="text-gray-700 text-sm leading-relaxed">
-                {data.summary?.overview || 'Không có dữ liệu tóm tắt!'}
-              </p>
+              <div className="space-y-4 text-gray-700 text-sm leading-relaxed">
+                {/* Tiêu đề tóm tắt */}
+                {data.summary?.title && (
+                  <h3 className="text-lg font-semibold text-primaryDark">
+                    📌 {data.summary.title}
+                  </h3>
+                )}
+
+                {/* Đoạn overview mở đầu */}
+                {data.summary?.overview && <p>{data.summary.overview}</p>}
+
+                {/* Các phần section */}
+                {Array.isArray(data.summary?.sections) &&
+                  data.summary.sections.map((section, index) => (
+                    <div key={index} className="space-y-1">
+                      <h4 className="font-semibold">
+                        {section.emoji || '📝'} {section.heading}
+                      </h4>
+                      <p>{section.content}</p>
+                    </div>
+                  ))}
+
+                {/* Kết luận */}
+                {data.summary?.conclusion && (
+                  <div className="border-t border-gray-200 pt-4">
+                    <h4 className="font-semibold text-primaryDark">📚 Kết luận</h4>
+                    <p>{data.summary.conclusion}</p>
+                  </div>
+                )}
+              </div>
+
 
               <div className="flex justify-end">
                 <button

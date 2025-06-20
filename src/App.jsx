@@ -20,6 +20,7 @@ import SumarizeYoutube from './pages/SumarizeYoutube'
 import { SummaryDocument } from './pages/SummaryDocument'
 import { SummaryFile } from './pages/SummaryFile'
 import SummaryImage from './pages/SummaryImage'
+import ForgotPassWord from './pages/ForgotPassWord'
 
 export default function App() {
   return (
@@ -46,6 +47,8 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
           <Route path="/result-sing-up" element={<ResultSignUp />} />
+          <Route path="/forgot-password" element={<ForgotPassWord />} />
+          
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

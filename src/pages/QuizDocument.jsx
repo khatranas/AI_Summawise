@@ -64,7 +64,7 @@ export default function QuizDocument() {
     Object.keys(selectedAnswers).length === questions.length
 
   return (
-    <Box className="min-h-screen flex justify-center items-center bg-gradient-to-r from-cyan-50 to-blue-100 p-10 font-sans">
+    <Box className=" flex justify-center items-center bg-gradient-to-r from-cyan-50 to-blue-100 p-10 font-sans min-h-[800px]">
       {isLoading && (
         <div className="fixed inset-0 bg-black/30 z-50 flex items-center justify-center">
           <CircularProgress size={50} thickness={5} color="info" />
@@ -72,7 +72,7 @@ export default function QuizDocument() {
       )}
       <Paper
         elevation={4}
-        className="max-w-7xl mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
+        className="w-[800px] mx-auto rounded-3xl p-8 shadow-lg bg-white border border-cyan-200 transition-all"
       >
         {questions.length > 0 ? (
           <>
@@ -109,7 +109,7 @@ export default function QuizDocument() {
             </div>
 
             {/* Current Question */}
-            <div className="bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 border border-gray-200">
+            <div className="bg-white p-8 rounded-3xl shadow-lg transition-all duration-300 border border-gray-200 min-h-[300px]">
               <p className="font-semibold text-2xl mb-6 text-gray-900">
                 {`Câu ${currentQuestionIndex + 1}: `}
                 <span className="text-primaryColor">
@@ -292,7 +292,7 @@ export default function QuizDocument() {
                 className="flex items-center justify-center gap-3 bg-gradient-to-r from-primaryColor via-primaryDark to-cyan-400 text-white text-lg font-semibold p-5 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
-                  <>
+                  <div className='flex items-center gap-2'>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="32"
@@ -359,8 +359,10 @@ export default function QuizDocument() {
                         </path>
                       </g>
                     </svg>
+                    <div>
                     Đang xử lý...
-                  </>
+                    </div>
+                  </div>
                 ) : (
                   <div className='flex items-center gap-2'>
                     <svg
