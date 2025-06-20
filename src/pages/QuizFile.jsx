@@ -21,9 +21,6 @@ export default function QuizFile() {
   const [fileContent, setFileContent] = useState('')
   const [updateIMG] = usePostImgMutation()
 
-  useEffect(() => {
-    setQuestions('')
-  }, [setQuestions])
 
   const navigate = useNavigate()
   const handleSelect = (questionId, selectedOptionId) => {
@@ -60,6 +57,10 @@ export default function QuizFile() {
     }
     setIsLoading(false)
   }
+
+    useEffect(() => {
+      setSelectedAnswers({})
+    }, [])
   // Hàm tạo FormData
   const createFormData = (file, fieldName) => {
     const formData = new FormData()
@@ -138,13 +139,12 @@ export default function QuizFile() {
                 return (
                   <div
                     key={index}
-                    className={`flex items-center justify-center w-12 h-12 text-base font-semibold rounded-full cursor-pointer border-2 transition-all duration-300 ${
-                      isCurrent
+                    className={`flex items-center justify-center w-12 h-12 text-base font-semibold rounded-full cursor-pointer border-2 transition-all duration-300 ${isCurrent
                         ? 'bg-primaryColor text-white border-primaryColor scale-110 shadow-md'
                         : isSelected
-                        ? 'bg-primaryDark/20 text-primaryDark border-primaryDark/30'
-                        : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100'
-                    } hover:scale-105`}
+                          ? 'bg-primaryDark/20 text-primaryDark border-primaryDark/30'
+                          : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-100'
+                      } hover:scale-105`}
                     onClick={() => setCurrentQuestionIndex(index)}
                   >
                     {index + 1}
@@ -179,13 +179,12 @@ export default function QuizFile() {
                     key={option.id}
                     value={option.id}
                     className={`block w-full p-5 rounded-xl border-2 text-lg cursor-pointer transition-all duration-300 relative overflow-hidden
-                        ${
-                          selectedAnswers[
-                            questions[currentQuestionIndex].id
-                          ] === option.id
-                            ? 'border-primaryColor bg-primaryColor/10 text-primaryColor'
-                            : 'border-gray-200 bg-white hover:border-primaryDark/40 hover:shadow-md'
-                        }`}
+                        ${selectedAnswers[
+                        questions[currentQuestionIndex].id
+                      ] === option.id
+                        ? 'border-primaryColor bg-primaryColor/10 text-primaryColor'
+                        : 'border-gray-200 bg-white hover:border-primaryDark/40 hover:shadow-md'
+                      }`}
                   >
                     {option.text}
                   </Radio>
@@ -452,7 +451,7 @@ export default function QuizFile() {
                       </g>
                     </svg>
                     <div>
-                    Đang xử lý...
+                      Đang xử lý...
                     </div>
                   </div>
                 ) : (
