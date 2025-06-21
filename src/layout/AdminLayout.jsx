@@ -358,7 +358,7 @@ export default function AdminLayout() {
             ) : (
               <div className="flex items-center space-x-2">
                 <NavLink
-                  to="/register"
+                  to="/sign-up"
                   className="px-4 py-2 rounded-md font-medium bg-white text-neutral-800 border border-neutral-300 hover:bg-neutral-100 transition"
                 >
                   Đăng ký
