@@ -27,9 +27,9 @@ export default function App() {
   return (
     <RecoilRoot>
       <Routes>
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AdminLayout />}>
-            <Route path="/" element={<Home />} />
+        <Route element={<AdminLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route element={<ProtectedRoute />}>
             <Route path="/info" element={<Profile />} />
             <Route path="/result" element={<ResultQuiz />} />
             <Route path="/summary-doc" element={<SummaryDocument />} />

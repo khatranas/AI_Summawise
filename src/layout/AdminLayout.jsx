@@ -23,7 +23,7 @@ export default function AdminLayout() {
   const hasCheckedPayment = useRef(false)
   const [loadingPayment, setLoadingPayment] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  
+
   useEffect(() => {
     const vnpTxnRef = searchParams.get('vnp_TxnRef')
     const vnpSecureHash = searchParams.get('vnp_SecureHash')
@@ -78,7 +78,7 @@ export default function AdminLayout() {
     const navItems = [
       { path: '/', label: 'Trang chủ' }
     ]
-    
+
     // All users get access to the summary features
     navItems.push({
       label: 'Tóm tắt',
@@ -89,7 +89,7 @@ export default function AdminLayout() {
         { path: '/sumarize-youtube', label: 'Tóm tắt từ youtube' },
       ],
     })
-    
+
     // Premium and Business users get quiz and document reading features
     if (data?.package === 'premium' || data?.package === 'business') {
       navItems.push(
@@ -111,18 +111,18 @@ export default function AdminLayout() {
         }
       )
     }
-    
+
     // Only Business users get file search feature
     if (data?.package === 'business') {
       navItems.push({ path: '/search-file', label: 'Tìm kiếm từ file' })
     }
-    
+
     return navItems
   }
 
   // Get base navigation items
   const baseNavItems = getNavItems()
-  
+
   // Add dynamic navigation items based on current route
   const dynamicNavItems = []
   if (location.pathname === '/info')
@@ -185,11 +185,10 @@ export default function AdminLayout() {
                               {({ active }) => (
                                 <NavLink
                                   to={subItem.path}
-                                  className={`block px-4 py-2 text-sm ${
-                                    active
+                                  className={`block px-4 py-2 text-sm ${active
                                       ? 'bg-gray-100 dark:bg-gray-700 text-primaryColor'
                                       : 'text-gray-700 dark:text-gray-200'
-                                  }`}
+                                    }`}
                                 >
                                   {subItem.label}
                                 </NavLink>
@@ -204,10 +203,9 @@ export default function AdminLayout() {
                       key={item.path}
                       to={item.path}
                       className={({ isActive }) =>
-                        `transition-colors duration-300 pb-1 ${
-                          isActive
-                            ? 'text-primaryColor border-b-2 border-primaryColor'
-                            : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                        `transition-colors duration-300 pb-1 ${isActive
+                          ? 'text-primaryColor border-b-2 border-primaryColor'
+                          : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
                         }`
                       }
                     >
@@ -222,14 +220,14 @@ export default function AdminLayout() {
           {/* User Info + Actions */}
           <div className="flex items-center space-x-4">
             {/* Mobile menu toggle */}
-            <button 
+            <button
               className="lg:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-primaryColor"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              <svg 
-                className="w-6 h-6" 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
               >
                 {isMobileMenuOpen ? (
@@ -239,7 +237,7 @@ export default function AdminLayout() {
                 )}
               </svg>
             </button>
-            
+
             {data?.name ? (
               <Menu as="div" className="relative">
                 <Menu.Button className="relative font-bold flex items-center space-x-2 hover:text-primaryColor transition">
@@ -247,20 +245,20 @@ export default function AdminLayout() {
                     <Avatar
                       sx={{
                         bgcolor:
-                          data?.package === 'premium' ? '#06B6D4' : 
-                          data?.package === 'business' ? '#0E7490' : '#64748B',
+                          data?.package === 'premium' ? '#06B6D4' :
+                            data?.package === 'business' ? '#0E7490' : '#64748B',
                         width: 44,
                         height: 44,
                         fontSize: '1rem',
                         color: '#fff',
                         border:
                           data?.package === 'premium' ? '3px solid gold' :
-                          data?.package === 'business' ? '3px solid #3B82F6' :
-                          '2px solid #D1D5DB',
+                            data?.package === 'business' ? '3px solid #3B82F6' :
+                              '2px solid #D1D5DB',
                         boxShadow:
                           data?.package === 'premium' ? '0 0 15px rgba(255, 215, 0, 0.9)' :
-                          data?.package === 'business' ? '0 0 15px rgba(59, 130, 246, 0.9)' :
-                          'none',
+                            data?.package === 'business' ? '0 0 15px rgba(59, 130, 246, 0.9)' :
+                              'none',
                       }}
                     >
                       {data?.name?.[0]?.toUpperCase() || 'U'}
@@ -332,11 +330,10 @@ export default function AdminLayout() {
                       {({ active }) => (
                         <NavLink
                           to="/info"
-                          className={`block px-4 py-2 font-medium ${
-                            active
+                          className={`block px-4 py-2 font-medium ${active
                               ? 'bg-gray-100 dark:bg-gray-700 text-primaryColor'
                               : 'text-gray-700 dark:text-white'
-                          }`}
+                            }`}
                         >
                           Tài khoản của tôi
                         </NavLink>
@@ -346,11 +343,10 @@ export default function AdminLayout() {
                       {({ active }) => (
                         <button
                           onClick={handleLogout}
-                          className={`block w-full text-left px-4 py-2 font-medium ${
-                            active
+                          className={`block w-full text-left px-4 py-2 font-medium ${active
                               ? 'bg-gray-100 dark:bg-gray-700 text-primaryColor'
                               : 'text-gray-700 dark:text-white'
-                          }`}
+                            }`}
                         >
                           Đăng xuất
                         </button>
@@ -360,14 +356,21 @@ export default function AdminLayout() {
                 </Transition>
               </Menu>
             ) : (
-              <>
+              <div className="flex items-center space-x-2">
+                <NavLink
+                  to="/register"
+                  className="px-4 py-2 rounded-md font-medium bg-white text-neutral-800 border border-neutral-300 hover:bg-neutral-100 transition"
+                >
+                  Đăng ký
+                </NavLink>
                 <NavLink
                   to="/login"
                   className="px-4 py-2 rounded-md font-medium bg-primaryColor text-white hover:bg-primaryDark transition"
                 >
                   Đăng nhập
                 </NavLink>
-              </>
+              </div>
+
             )}
           </div>
         </div>
@@ -375,7 +378,7 @@ export default function AdminLayout() {
         {/* Mobile nav */}
         {isMobileMenuOpen && data?.email && (
           <nav className="lg:hidden px-4 pt-2 pb-4 space-y-2 text-base font-medium bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
-            {navItems.map((item) => 
+            {navItems.map((item) =>
               item.children ? (
                 <div key={item.label} className="py-1">
                   <div className="font-semibold text-gray-800 dark:text-white mb-1">
@@ -388,10 +391,9 @@ export default function AdminLayout() {
                         to={subItem.path}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={({ isActive }) =>
-                          `block py-1 ${
-                            isActive
-                              ? 'text-primaryColor font-semibold'
-                              : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                          `block py-1 ${isActive
+                            ? 'text-primaryColor font-semibold'
+                            : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
                           }`
                         }
                       >
@@ -406,10 +408,9 @@ export default function AdminLayout() {
                   to={item.path}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `block py-1 ${
-                      isActive
-                        ? 'text-primaryColor font-semibold'
-                        : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
+                    `block py-1 ${isActive
+                      ? 'text-primaryColor font-semibold'
+                      : 'text-gray-600 dark:text-gray-300 hover:text-primaryColor'
                     }`
                   }
                 >
